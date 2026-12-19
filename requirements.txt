@@ -1,5 +1,4 @@
 google-genai>=3.12
 requests>=2.32
-cryptography>=44
 pillow>=11
 imageio-ffmpeg>=0.6

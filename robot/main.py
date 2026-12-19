@@ -1,4 +1,4 @@
-"""The daily robot.  python -m robot.main <morning | inbox | post | weekly | test-email>
+"""The daily robot.  python -m robot.main <morning | inbox | post | weekly | test-email | check>
 
 morning : learn from numbers -> agents debate -> 3 pictures (start/middle/end) -> email
 inbox   : read your YES/NO -> make the video / new pictures -> preview email -> (YES) approved
@@ -370,7 +370,26 @@ def test_email() -> None:
     mailer.send("[Tishzo] Test email ✅", email_shell("<p>The robot can send you email. All good.</p>"))
 
 
-COMMANDS = {"morning": morning, "inbox": inbox, "post": post, "weekly": weekly, "test-email": test_email}
+def check() -> None:
+    """Check every key without spending money: Instagram, Gemini, Claude, email."""
+    from . import gemini, instagram
+    lines = []
+    acct = instagram.account()
+    lines.append(f"Instagram: @{acct['username']} ({acct['followers']} followers, {acct['media_count']} posts)")
+    media = instagram._get(f"{acct['user_id']}/media", fields="id,media_type", limit=1)["data"]
+    if media:
+        metrics = instagram._insights(media[0]["id"])
+        lines.append(f"Instagram insights: {len(metrics)} numbers readable")
+    names = [m.name for m in gemini.client().models.list()]
+    lines.append(f"Gemini: key works ({len(names)} models visible)")
+    answer = claude.ask("Reply with exactly: OK").strip()
+    lines.append(f"Claude: {answer[:40]}")
+    print("\n".join(lines))
+    mailer.send("[Tishzo] All keys work ✅", email_shell("<p>" + "<br>".join(esc(l) for l in lines) + "</p>"))
+
+
+COMMANDS = {"morning": morning, "inbox": inbox, "post": post, "weekly": weekly,
+            "test-email": test_email, "check": check}
 
 if __name__ == "__main__":
     name = sys.argv[1] if len(sys.argv) > 1 else ""

@@ -1,4 +1,7 @@
-"""Instagram API with Instagram Login: token refresh, posting reels, reading insights."""
+"""Instagram API (Facebook Login for Business, system-user token): posting reels, reading insights.
+
+The token comes from a Meta Business "system user", so it never expires and needs no refresh.
+"""
 import datetime as dt
 import time
 
@@ -6,58 +9,14 @@ import requests
 
 from . import config, store
 
-API = "https://graph.instagram.com/v27.0"
+API = "https://graph.facebook.com/v25.0"
 REEL_METRICS = ["views", "reach", "likes", "comments", "saved", "shares", "total_interactions",
                 "ig_reels_avg_watch_time", "ig_reels_video_view_total_time", "reels_skip_rate"]
 CHECKPOINTS = [("24h", 24), ("72h", 72), ("7d", 168)]
 
 
-# --- token (refreshed weekly, kept encrypted in the repo) --------------------
-def _fernet():
-    """Key for the saved token: STATE_KEY if set, else made from the (secret) Gemini key."""
-    import base64
-    import hashlib
-    from cryptography.fernet import Fernet
-    if config.STATE_KEY:
-        return Fernet(config.STATE_KEY.encode())
-    seed = hashlib.sha256(("tishzo-token:" + config.need("GEMINI_API_KEY")).encode()).digest()
-    return Fernet(base64.urlsafe_b64encode(seed))
-
-
-_TOKEN = None
-
-
 def token() -> str:
-    global _TOKEN
-    if _TOKEN:
-        return _TOKEN
-    saved = store.load(config.TOKEN_FILE.with_suffix(".json"), None)
-    tok = None
-    if config.TOKEN_FILE.exists():
-        try:
-            tok = _fernet().decrypt(config.TOKEN_FILE.read_bytes()).decode()
-        except Exception:                    # key changed: fall back to the saved secret
-            saved = None
-    tok = tok or config.need("IG_TOKEN")
-    refreshed_at = dt.datetime.fromisoformat(saved["refreshed_at"]) if saved else None
-    if refreshed_at is None or config.now_ist() - refreshed_at > dt.timedelta(days=7):
-        tok = _refresh(tok) or tok
-    _TOKEN = tok
-    return tok
-
-
-def _refresh(tok: str) -> str | None:
-    r = requests.get("https://graph.instagram.com/refresh_access_token",
-                     params={"grant_type": "ig_refresh_token", "access_token": tok}, timeout=30)
-    if not r.ok:
-        print("Token refresh skipped:", r.status_code, r.text[:200])
-        return None
-    new = r.json()["access_token"]
-    config.TOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
-    config.TOKEN_FILE.write_bytes(_fernet().encrypt(new.encode()))
-    store.save(config.TOKEN_FILE.with_suffix(".json"),
-               {"refreshed_at": config.now_ist().isoformat(timespec="minutes")})
-    return new
+    return config.need("IG_TOKEN")
 
 
 def _get(path: str, **params) -> dict:
@@ -77,7 +36,10 @@ def _post(path: str, **data) -> dict:
 
 
 def account() -> dict:
-    return _get("me", fields="user_id,username")
+    """The Tishzo Instagram account: {"user_id", "username", "followers"}."""
+    info = _get(config.IG_USER_ID, fields="id,username,followers_count,media_count")
+    return {"user_id": info["id"], "username": info.get("username"),
+            "followers": info.get("followers_count"), "media_count": info.get("media_count")}
 
 
 # --- posting ------------------------------------------------------------------

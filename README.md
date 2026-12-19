@@ -36,21 +36,22 @@ GitHub, Instagram and Gmail are free. A hard monthly cap stops all paid work at 
 3. **Gemini API key**: aistudio.google.com/apikey, turn on billing, and set a budget alert in
    Google Cloud billing.
 4. **Claude token**: in a terminal run `claude setup-token` and sign in with your Pro account.
-5. **Instagram token**: developers.facebook.com → Create app → use case "Manage messaging & content
-   on Instagram" → API setup with Instagram login → add the tishzo account (must be a Professional
-   account) → Generate token. Permissions: instagram_business_basic,
-   instagram_business_content_publish, instagram_business_manage_insights,
-   instagram_business_manage_comments.
+5. **Instagram token** (never expires): developers.facebook.com → Create app → use case "Manage
+   messaging & content on Instagram" → create a business portfolio. Then business.facebook.com →
+   Settings → Instagram accounts → Add @tishzo; System users → Add (Employee) → Assign assets (the
+   app: Develop app; @tishzo: Content, Community activity, Insights) → Generate token, expiry
+   Never, permissions instagram_basic, instagram_content_publish, instagram_manage_comments,
+   instagram_manage_insights.
 6. **Save the keys**: `gh auth login`, then `python setup/set_secrets.py` (you type each key;
    it is never shown or written to a file).
-7. **Test**: GitHub → Actions → Tishzo robot → Run workflow → `test-email`. Then `morning`.
+7. **Test**: GitHub → Actions → Tishzo robot → Run workflow → `test-email`. Then `check` (tests every key without spending). Then `morning`.
 
 To pause the robot: Actions → Tishzo robot → ⋯ → Disable workflow.
 To practise without spending or posting: add the repository variable `DRY_RUN` = `1`.
 
 ## Files
 - `robot/main.py` daily flow · `robot/claude.py` Claude Code (headless) · `robot/gemini.py` pictures
-  and video · `robot/instagram.py` post + numbers + token refresh · `robot/mailer.py` emails and
+  and video · `robot/instagram.py` post + numbers · `robot/mailer.py` emails and
   replies · `robot/video.py` finishing · `robot/media.py` public video links
 - `prompts/` what each agent is told (`rules.md` = the page rules) · `playbook.md` what it learned
 - `data/` numbers, plans, spend · `reports/` report cards · `research/` debates · `state/` today

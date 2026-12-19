@@ -6,7 +6,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "work"            # scratch files for one run (not committed)
 STATE_FILE = ROOT / "state" / "today.json"
-TOKEN_FILE = ROOT / "state" / "ig_token.enc"
 HISTORY_FILE = ROOT / "data" / "history.json"
 SPEND_FILE = ROOT / "data" / "spend.json"
 PLAYBOOK = ROOT / "playbook.md"
@@ -32,8 +31,8 @@ def need(name: str) -> str:
 OWNER_EMAIL = env("OWNER_EMAIL")            # your Gmail address (sends + receives)
 GMAIL_APP_PASSWORD = env("GMAIL_APP_PASSWORD")
 GEMINI_API_KEY = env("GEMINI_API_KEY")
-IG_TOKEN = env("IG_TOKEN")                  # first long-lived Instagram token
-STATE_KEY = env("STATE_KEY")                # encrypts the refreshed IG token in the repo
+IG_TOKEN = env("IG_TOKEN")                  # Meta system-user token (never expires)
+IG_USER_ID = env("IG_USER_ID", "17841467231040754")  # the @tishzo Instagram account id
 GITHUB_TOKEN = env("GITHUB_TOKEN")
 GITHUB_REPOSITORY = env("GITHUB_REPOSITORY")  # owner/repo, set by GitHub Actions
 

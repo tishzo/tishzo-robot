@@ -1,0 +1,76 @@
+name: Tishzo robot
+
+on:
+  schedule:
+    - cron: "30 3 * * *"        # 9:00 AM IST  -> morning: learn, debate, pictures
+    - cron: "*/20 4-17 * * *"   # every 20 min, 9:30 AM - 11:20 PM IST -> read your replies
+    - cron: "30 13 * * *"       # 7:00 PM IST  -> post the approved reel
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "morning | inbox | post | weekly | test-email"
+        required: true
+        default: test-email
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tishzo-robot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          npm install -g @anthropic-ai/claude-code
+          sudo apt-get install -y fonts-dejavu-core >/dev/null || true
+
+      - name: Pick the job
+        id: pick
+        run: |
+          case "${{ github.event.schedule }}" in
+            "30 3 * * *")      echo "cmd=morning" >> "$GITHUB_OUTPUT" ;;
+            "30 13 * * *")     echo "cmd=post" >> "$GITHUB_OUTPUT" ;;
+            "*/20 4-17 * * *") echo "cmd=inbox" >> "$GITHUB_OUTPUT" ;;
+            *)                 echo "cmd=${{ github.event.inputs.command }}" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Run robot
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          STATE_KEY: ${{ secrets.STATE_KEY }}
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MONTHLY_BUDGET_INR: ${{ vars.MONTHLY_BUDGET_INR }}
+          DRY_RUN: ${{ vars.DRY_RUN }}
+        run: python -m robot.main "${{ steps.pick.outputs.cmd }}"
+
+      - name: Save what the robot learned
+        if: always()
+        run: |
+          git config user.name "tishzo-robot"
+          git config user.email "robot@users.noreply.github.com"
+          git add state data reports research playbook.md
+          if ! git diff --cached --quiet; then
+            git commit -q -m "robot: ${{ steps.pick.outputs.cmd }} $(date -u +%F)"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi

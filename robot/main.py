@@ -126,6 +126,50 @@ def learn() -> str:
                       tools=claude.READ_ONLY + claude.EDIT)
 
 
+def md_to_html(text: str) -> str:
+    """Tiny markdown -> email HTML (headings, bullets, bold)."""
+    import re
+    out = []
+    for line in text.splitlines():
+        line = esc(line.strip())
+        line = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", line)
+        if not line:
+            continue
+        if line.startswith("#"):
+            out.append(f"<p style='margin:12px 0 4px'><b>{line.lstrip('#').strip()}</b></p>")
+        elif line.startswith(("- ", "* ")):
+            out.append(f"<div style='margin-left:12px'>• {line[2:]}</div>")
+        else:
+            out.append(f"<p style='margin:4px 0'>{line}</p>")
+    return "\n".join(out)
+
+
+def daily_report(lesson: str) -> None:
+    """Morning email: latest numbers for recent reels + today's lesson."""
+    history = store.load(config.HISTORY_FILE, {"reels": {}})
+    reels = sorted(history.get("reels", {}).values(), key=lambda r: r.get("posted", ""), reverse=True)[:8]
+    cols = [("views", "Views"), ("likes", "Likes"), ("comments", "Comments"), ("shares", "Shares"),
+            ("saved", "Saves"), ("avg_watch_seconds", "Avg watch (s)"), ("reels_skip_rate", "Skip %")]
+    cell = "style='padding:4px 8px;border-bottom:1px solid #eee;text-align:right'"
+    rows = ""
+    for r in reels:
+        m = r.get("latest", {})
+        when = (r.get("posted") or "")[:10]
+        link = f"<a href='{esc(r.get('permalink'))}'>{when}</a>" if r.get("permalink") else when
+        rows += (f"<tr><td style='padding:4px 8px;border-bottom:1px solid #eee'>{link}</td>"
+                 + "".join(f"<td {cell}>{esc(m.get(k, '-'))}</td>" for k, _ in cols) + "</tr>")
+    table = ("<table style='border-collapse:collapse;font-size:13px'><tr><th style='text-align:left;"
+             "padding:4px 8px'>Posted</th>" + "".join(f"<th style='padding:4px 8px'>{n}</th>" for _, n in cols)
+             + f"</tr>{rows}</table>") if rows else "<p>No reel numbers yet.</p>"
+    card = config.ROOT / "reports" / f"{config.today_str()}.md"
+    card_html = md_to_html(card.read_text(encoding="utf-8")) if card.exists() else ""
+    body = (f"<h2>Tishzo daily report · {config.today_str()}</h2>"
+            f"<p style='font-size:16px'><b>Lesson:</b> {esc(lesson.strip()[:400])}</p>"
+            f"{table}{card_html}"
+            f"<p style='color:#666;font-size:13px'>Today's reel pictures come in a separate email.</p>")
+    mailer.send(f"[Tishzo] Daily report {config.today_str()}", email_shell(body))
+
+
 def debate() -> dict:
     context = dict(date=config.today_str(), playbook=config.PLAYBOOK.read_text(encoding="utf-8"),
                    history=history_for_prompt(), recent=recent_plans(), feedback=recent_feedback())
@@ -201,6 +245,10 @@ def morning() -> None:
         old["stage"] = "skipped"
         log_plan(old)
     lesson = learn()
+    try:
+        daily_report(lesson)
+    except Exception as exc:                 # a report problem must not stop today's reel
+        print("Daily report failed:", exc)
     state = {"date": config.today_str(), "stage": "planning", "lesson": lesson, "feedback": [],
              "image_rounds": 0, "video_makes": 0}
     state["plan"] = debate()

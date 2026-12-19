@@ -14,8 +14,14 @@ CHECKPOINTS = [("24h", 24), ("72h", 72), ("7d", 168)]
 
 # --- token (refreshed weekly, kept encrypted in the repo) --------------------
 def _fernet():
+    """Key for the saved token: STATE_KEY if set, else made from the (secret) Gemini key."""
+    import base64
+    import hashlib
     from cryptography.fernet import Fernet
-    return Fernet(config.need("STATE_KEY").encode())
+    if config.STATE_KEY:
+        return Fernet(config.STATE_KEY.encode())
+    seed = hashlib.sha256(("tishzo-token:" + config.need("GEMINI_API_KEY")).encode()).digest()
+    return Fernet(base64.urlsafe_b64encode(seed))
 
 
 _TOKEN = None
@@ -26,10 +32,13 @@ def token() -> str:
     if _TOKEN:
         return _TOKEN
     saved = store.load(config.TOKEN_FILE.with_suffix(".json"), None)
+    tok = None
     if config.TOKEN_FILE.exists():
-        tok = _fernet().decrypt(config.TOKEN_FILE.read_bytes()).decode()
-    else:
-        tok = config.need("IG_TOKEN")
+        try:
+            tok = _fernet().decrypt(config.TOKEN_FILE.read_bytes()).decode()
+        except Exception:                    # key changed: fall back to the saved secret
+            saved = None
+    tok = tok or config.need("IG_TOKEN")
     refreshed_at = dt.datetime.fromisoformat(saved["refreshed_at"]) if saved else None
     if refreshed_at is None or config.now_ist() - refreshed_at > dt.timedelta(days=7):
         tok = _refresh(tok) or tok

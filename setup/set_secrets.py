@@ -37,9 +37,6 @@ def main() -> None:
         value = ask(f"{question}\n  {name} (Enter to skip): ").strip().replace(" ", "" if hidden else " ")
         if value:
             set_secret(name, value)
-    if input("Create the token-encryption key STATE_KEY now? Only needed once. [y/N]: ").lower() == "y":
-        from cryptography.fernet import Fernet
-        set_secret("STATE_KEY", Fernet.generate_key().decode())
     print("Done. Next: run the 'test-email' job (see README).")
 
 

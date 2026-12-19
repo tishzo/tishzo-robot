@@ -549,6 +549,13 @@ def check() -> None:
     if media:
         metrics = instagram._insights(media[0]["id"])
         lines.append(f"Instagram insights: {len(metrics)} numbers readable")
+    try:
+        from . import crosspost
+        page_id, _ = crosspost._page()
+        lines.append(f"Facebook Page: connected (id {page_id})")
+    except Exception as exc:
+        lines.append("Facebook Page: NOT connected - " + config.scrub(str(exc))[:150])
+    lines.append("YouTube: " + ("key added" if config.env("YT_AUTH") else "not set up yet"))
     names = [m.name for m in gemini.client().models.list()]
     lines.append(f"Gemini: key works ({len(names)} models visible)")
     answer = claude.ask("Reply with exactly: OK").strip()

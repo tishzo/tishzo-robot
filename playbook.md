@@ -14,6 +14,7 @@
   2 posts a day (no proof, over budget).
 
 ## Open hypotheses
+- 12-19 data: the 8 s loop reels had watch % ~67% and ~134% and skip 43.6% and 19.8%; the 13-14 s episodes had ~31-62% and skip 40-53%. Short loops look better, but there is no fair test yet, so this is only a hypothesis.
 - ONE data point: the ~2,008-view reel (jelly creature under a hydraulic press) won because of the
   character, the press, the short single shot, or luck. Test now: mascot vs plain jelly (Exp 1).
 - Tension in the first frame lowers the skip rate (small accounts lose ~2 in 3 plays in 3 s).

@@ -1,0 +1,16 @@
+[
+  {
+    "date": "2026-12-19",
+    "title": "Tishzo vs the Snow Press",
+    "format": "press",
+    "mascot": true,
+    "viewer_idea": "",
+    "variable_tested": "New machine and texture: a flat steel plunger pressing Tishzo into a bed of powdery December snow instead of a hydraulic press on bare steel. The mascot, the 8 s loop, tension in frame 1, the big squish at second 5 and the exact-start ending all stay the same as the best formula.",
+    "machine": "snow press plunger",
+    "setting": "frosty steel table",
+    "test_var": null,
+    "test_arm": null,
+    "stage": "awaiting_images",
+    "feedback": []
+  }
+]

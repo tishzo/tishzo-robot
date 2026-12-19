@@ -2,11 +2,11 @@
   "date": "2026-12-19",
   "feedback": [],
   "image_rounds": 1,
-  "video_makes": 0,
+  "video_makes": 1,
   "morning_tries": 1,
   "reports_sent": true,
-  "stage": "awaiting_images",
-  "stage_at": "2026-12-19T17:29:21+05:30",
+  "stage": "awaiting_video",
+  "stage_at": "2026-12-19T17:33:27+05:30",
   "lesson": "The 8-second loop reel with the jelly creature under the hydraulic press (about 134% watch, 19.8% skip) clearly beat the others, but it's one reel with 0 shares. Treat it as a hypothesis until the mascot-vs-plain test (Exp 1) has run.",
   "plan": {
     "title": "Tishzo vs the Snow Press",
@@ -47,5 +47,21 @@
     ]
   },
   "images_sha": "dd1469794edbb330947b70fdd6302ac276449f66",
-  "code": "TZ1219-B8A7"
+  "code": "TZ1219-4DD2",
+  "actual_seconds": 8.04,
+  "check": {
+    "ok": true,
+    "score": 7,
+    "issues": [
+      "The squish is mild. At 4.5-5.0s Tishzo only flattens a little and never becomes the 'flat pancake' in the plan, so the big moment at second 5 is weak.",
+      "The machine looks like a hydraulic press piston with a round plunger disc, not a distinct snow press. The look barely changes from the best formula.",
+      "The camera or machine framing shifts between 2.5s and 3.0s. The plunger rises and the background changes, which reads as a slight jump, not smooth motion.",
+      "The hook text disappears after 2.5s. Hook words only in the first seconds is fine.",
+      "At 4.5s the snow puff is a spray of particles in front of the jelly, not a soft ring. It also briefly hides the face and looks a bit noisy.",
+      "The last frame (7.5s) matches the first closely, so the loop works. The plunger and jelly are back in the start position and Tishzo is whole and unharmed."
+    ],
+    "best_cover_second": 4.5,
+    "summary": "A clean, glitch-free loop with worried Tishzo, motion from the start and an unharmed finish, but the squish is mild and the plunger looks like the old hydraulic press."
+  },
+  "video_sha": "43c5bad1b106e28836cdcaa75c722dfce79775c7"
 }

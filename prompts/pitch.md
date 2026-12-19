@@ -13,8 +13,9 @@ Recent reels and numbers:
 {{history}}
 ```
 
-Ideas used in the last 14 days (do not copy one exactly; repeating the jelly-baby FORMAT with a new
-machine or object is good):
+Ideas used in the last 14 days (do not copy one exactly; repeating the Tishzo mascot FORMAT with a new
+machine, setting or texture is good; do not reuse a machine from the last 3 reels unless today's slot
+says to repeat yesterday's):
 {{recent}}
 
 Today's slot: {{slot}}

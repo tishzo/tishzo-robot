@@ -11,6 +11,7 @@ SPEND_FILE = ROOT / "data" / "spend.json"
 PLAYBOOK = ROOT / "playbook.md"
 PROMPTS = ROOT / "prompts"
 ASSETS = ROOT / "assets"
+EXPERIMENT_FILE = ROOT / "data" / "experiment.json"   # the current fair A/B test
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
@@ -69,6 +70,7 @@ LAST_REPLY_HOUR_IST = int(env("LAST_REPLY_HOUR_IST", "23"))
 # --- safety limits -------------------------------------------------------
 MAX_IMAGE_ROUNDS = int(env("MAX_IMAGE_ROUNDS", "3"))   # NO -> new images, at most 3 sets a day
 MAX_VIDEO_MAKES = int(env("MAX_VIDEO_MAKES", "2"))     # at most 2 videos a day (incl. auto-retry)
+SEAM_LIMIT = float(env("SEAM_LIMIT", "0"))   # loop-gap limit for an auto remake; 0 = only report it
 MONTHLY_BUDGET_INR = float(env("MONTHLY_BUDGET_INR", "2500"))
 USD_TO_INR = float(env("USD_TO_INR", "90"))
 

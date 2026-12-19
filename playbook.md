@@ -1,18 +1,31 @@
 # Tishzo playbook
 
 ## Proven rules
-- (none yet: a rule needs at least 3 reels that support it)
+- (none yet. A rule needs a fair test: 5+ reels with it vs 5+ without on alternating days, winning
+  on median watch % and skip rate and in at least 4 of 5 pairs.)
+- Platform facts we always follow (from Instagram/Meta/Google, not our data): AI label on; max 5
+  hashtags; no other apps' watermarks; never re-post the same video; never ask for votes, tags or
+  shares; every video request asks for one continuous shot in 9:16.
 
 ## Failed ideas
-- Mangu story episodes (Ep 2 rolling pin: 168 views, Ep 3 Doomsday blender: 184 views). Likely reasons: 13-14 s long, slow first second, "EP 3" tag means nothing to new viewers, story is harder to get instantly.
+- Mangu story episodes (Ep 2: 168 views, Ep 3: 184). Episodes mean nothing to strangers. The gap
+  between Ep 2 and Ep 3 is noise, so it says nothing about speed ramps.
+- Not doing: 20-60 s stitched Instagram reels (Instagram compares same-length reels; 3-5x cost) and
+  2 posts a day (no proof, over budget).
 
 ## Open hypotheses
-- Short single-shot "will it survive?" reels beat multi-part stories. Best so far: scared glossy orange jelly-fruit baby under a hydraulic press (~2,008 views).
-- A cute, scared jelly character adds emotion that plain fruit may not; test plain fruit vs character.
-- Tension visible in the first second lowers the skip rate.
-- Seamless loops raise watch % above 100% (replays), which Instagram rewards.
-- A recurring mascot turns one-time viewers into followers.
-- Familiar fruit + extreme machine (press, slicer, crusher) is instantly understood.
+- ONE data point: the ~2,008-view reel (jelly creature under a hydraulic press) won because of the
+  character, the press, the short single shot, or luck. Test now: mascot vs plain jelly (Exp 1).
+- Tension in the first frame lowers the skip rate (small accounts lose ~2 in 3 plays in 3 s).
+- Seamless loops raise watch % through replays.
+- Hook text in the first 2.6 s lowers the skip rate (Exp 4).
+- The big squish at ~3-4 s holds more viewers than at ~5 s (Exp 3).
+- A named recurring mascot turns viewers into followers (watch follows per reel).
+- A weekly YouTube compilation gains more subscribers than daily Shorts alone (Exp 2).
 
 ## Current best formula
-One continuous 8-second LOOP: the Tishzo jelly baby (glossy orange jelly-fruit character, big worried eyes) meets a new extreme machine, tension in second 1, satisfying squish/burst around second 5, then it wobbles back to the exact starting position so the reel replays seamlessly, crisp sound. About 4 in 5 reels use this; 1 in 5 explores.
+One continuous 8-second loop, 9:16, locked-off camera. Tishzo (a small glossy translucent orange
+jelly-fruit creature, gelatin candy, big cartoon eyes) meets a new machine. The machine already
+touches it in frame 1, slow steady pressure, the big squish around second 5, then it wobbles back
+whole and unharmed to exactly the starting pose by second 8. Sound: close-mic ASMR foley only, no
+music, no voices. On test days follow the test slot; otherwise about 4 in 5 reels star Tishzo.

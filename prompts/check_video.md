@@ -12,7 +12,8 @@ Look at every frame carefully and check:
 - Does second 1 already show motion/tension?
 - Glitches: melting or extra objects, shapes that morph wrongly, flicker, objects popping in/out,
   a jump between frames, warped background.
-- Anything banned: hands, people, faces, a real-looking baby, logos, brand names, readable text in
+- Does the creature end whole and unharmed (no cracks, leaks, tears or lasting damage)?
+- Anything banned: hands, people, human faces, a realistic human or child, logos, brand names, readable text in
   the scene (our Tishzo logo pill top-right and the hook words near the top are fine).
 - Does it LOOP: is the last frame almost the same as the first frame, reached by smooth motion (no
   frozen hold at the end, no sudden jump in the last second)?

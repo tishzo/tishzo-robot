@@ -17,12 +17,14 @@ from PIL import Image, ImageDraw
 from . import claude, config, mailer, media, store, video
 
 ROLES = {
-    "Data Agent": "You trust only Tishzo's own numbers. Push what the data says works: shares per reach, "
-                  "watch % and replays, low skip rate, then views. Distrust hype. Our only hit so far is the "
-                  "scared jelly baby under a press: repeating a hit is good, not lazy.",
+    "Data Agent": "You trust only Tishzo's own numbers, and you know they are few: one reel is never "
+                  "proof. Push what the data says: watch % and replays, low skip rate, shares, then views. "
+                  "Distrust hype. Our best reel so far (~2,000 views) was the worried jelly creature under "
+                  "a press: a good lead, not a law.",
     "Trend Agent": "Use WebSearch to find what satisfying / ASMR / oddly-satisfying AI reels are trending "
                    "on Instagram and YouTube Shorts this week, and any seasonal moment (festivals, "
-                   "weather, big releases) we can ride WITHOUT using brands or characters.",
+                   "weather, big releases) we can ride WITHOUT using brands or characters, and never name "
+                   "or copy toy or sweet brands (no NeeDoh, no Jelly Babies).",
     "Viewer Agent": "You are a bored 19-year-old scrolling Reels at 11 PM. You decide in one second. You "
                     "only stop for something instantly clear, tense and satisfying, and you share what "
                     "makes you go 'no way'.",
@@ -80,7 +82,9 @@ def log_plan(state: dict) -> None:
     plan = state.get("plan", {})
     plans.append({"date": state["date"], "title": plan.get("title"), "format": plan.get("format"),
                   "mascot": plan.get("mascot"), "viewer_idea": plan.get("viewer_idea"),
-                  "variable_tested": plan.get("variable_tested"), "stage": state.get("stage"),
+                  "variable_tested": plan.get("variable_tested"), "machine": plan.get("machine"),
+                  "setting": plan.get("setting"), "test_var": plan.get("test_var"),
+                  "test_arm": plan.get("test_arm"), "stage": state.get("stage"),
                   "feedback": state.get("feedback", [])})
     store.save(path, plans)
 
@@ -147,8 +151,10 @@ def learn() -> str:
     except Exception as exc:                 # keep going with the numbers we already have
         print("Could not read Instagram numbers:", exc)
     report = f"reports/{config.today_str()}.md"
+    followers = dict(list(store.load(config.HISTORY_FILE, {}).get("followers", {}).items())[-14:])
     return claude.ask(claude.prompt("learn", date=config.today_str(), history=history_for_prompt(),
-                                    feedback=recent_feedback(), report_path=report),
+                                    feedback=recent_feedback(), report_path=report,
+                                    followers=followers or "(not recorded yet)"),
                       tools=claude.READ_ONLY + claude.EDIT)
 
 
@@ -197,12 +203,45 @@ def daily_report(lesson: str) -> None:
     mailer.send(f"[Tishzo] Daily report {config.today_str()}", email_shell(body))
 
 
+def test_today() -> dict:
+    """If a fair A/B test is running (data/experiment.json), today's arm. Days alternate A/B, the
+    order flips every pair, and both days of a pair use the same machine."""
+    import datetime as dt
+    exp = store.load(config.EXPERIMENT_FILE, {})
+    today = config.now_ist().date()
+    if not exp or not exp["start"] <= today.isoformat() <= exp["end"]:
+        return {}
+    day = (today - dt.date.fromisoformat(exp["start"])).days
+    first = "A" if (day // 2) % 2 == 0 else "B"
+    arm = first if day % 2 == 0 else ("B" if first == "A" else "A")
+    return {"test_var": exp["name"], "test_arm": arm, "arm_text": exp["arms"][arm],
+            "pair_start": day % 2 == 0}
+
+
+def apply_test(plan: dict, test: dict) -> dict:
+    """Stamp the test arm on the plan (also after a revise), so the numbers can be compared later."""
+    if test:
+        plan["test_var"], plan["test_arm"] = test["test_var"], test["test_arm"]
+        if test["test_arm"] == "B" and test["test_var"] == "mascot_vs_plain":
+            plan["mascot"] = False
+    return plan
+
+
 def debate() -> dict:
-    explore = config.now_ist().timetuple().tm_yday % 5 == 0    # 1 day in 5 tries something new
-    slot = ("EXPLORE day: try something new (a different character, object or satisfying action) "
-            "while keeping the loop and the first-second tension." if explore else
-            "MASCOT day: the reel MUST star the Tishzo jelly baby (see rules) facing a new machine, "
-            "object or situation. Do not repeat the exact same machine as the last 3 reels.")
+    test = test_today()
+    if test:
+        slot = (f"TEST day ({test['test_var']}, arm {test['test_arm']}): {test['arm_text']}. Change nothing "
+                "else. " + ("Use a NEW machine and setting today (not one from the last 3 reels)."
+                            if test["pair_start"] else
+                            "Use the SAME machine and setting as yesterday's reel (see recent ideas)."))
+    elif config.now_ist().timetuple().tm_yday % 5 == 0:       # 1 day in 5 tries something new
+        slot = ("EXPLORE day: try something new (a different character, object or satisfying action) "
+                "while keeping the loop and the first-second tension.")
+    else:
+        slot = ("MASCOT day: the reel MUST star Tishzo (see rules) facing a new machine. Do not reuse a "
+                "machine from the last 3 reels. Every few days also change the setting or texture "
+                "(frosty steel table, honey drip, slime vat, candy-shop counter, December snow). "
+                "Avoid plain glass-fruit cutting, lava eating and keyboard ASMR.")
     context = dict(date=config.today_str(), playbook=config.PLAYBOOK.read_text(encoding="utf-8"),
                    history=history_for_prompt(), recent=recent_plans(), feedback=recent_feedback(),
                    slot=slot)
@@ -234,7 +273,7 @@ def debate() -> dict:
     with ThreadPoolExecutor(3) as pool:
         attacks = [a for a in pool.map(attack, ROLES) if a]
 
-    plan = ask_plan(claude.prompt("judge", pitches=pitches, attacks=attacks, **context))
+    plan = apply_test(ask_plan(claude.prompt("judge", pitches=pitches, attacks=attacks, **context)), test)
     notes = "\n\n".join(p.get("research_notes", "") for p in pitches if p.get("research_notes"))
     log = [f"# Research and debate {config.today_str()}", "## Trend notes", notes or "-", "## Pitches"]
     log += [f"- **{p['agent']}**: {p.get('title')} — {p.get('why')}" for p in pitches]
@@ -331,13 +370,19 @@ def make_video(state: dict, feedback: str = "") -> None:
     plan, folder = state["plan"], work()
     frames = {n: media.fetch(state["images_sha"], f"{n}.jpg", folder / f"{n}.jpg")
               for n in ("start", "middle", "end")}
-    prompt = (f"{plan['video_prompt']}\n\nOne continuous {config.VIDEO_SECONDS}-second vertical shot that "
-              f"starts on the image and returns to exactly the same image at the end, so the video loops "
-              f"seamlessly. The big satisfying moment happens around second 5; around then it looks like: "
-              f"{plan['middle_image_prompt']}\nIn the last 2 seconds everything flows back to the starting "
-              f"position (it wobbles, reforms or resets) with no pause and no frozen frame. Normal "
-              f"real-time speed, smooth steady camera, no cuts, no slow motion, no people, no hands, no "
-              f"text, no logos. Crisp realistic sound effects that match the action.")
+    # Omni makes several shots and adds music unless told otherwise, so say it first and plainly.
+    prompt = (
+        f"Single continuous unbroken shot, no cuts, locked-off static camera, vertical 9:16, "
+        f"{config.VIDEO_SECONDS} seconds at normal real-time speed.\n"
+        f"The first image is the opening frame and the second image is the identical closing frame; "
+        f"the scene ends in exactly the same visual state as it begins, reached by smooth motion "
+        f"with no pause and no frozen frame.\n"
+        f"{plan['video_prompt']}\n"
+        f"At the big moment the scene looks like this: {plan['middle_image_prompt']}\n"
+        f"Only the jelly creature and the machine are in the scene: plain unbranded metal surfaces "
+        f"and a clean seamless studio backdrop.\n"
+        f"Audio: close-mic ASMR foley only, matching the action. Ambient noise: quiet studio room "
+        f"tone. No music. No dialogue. No voices.")
     avoid = [feedback] if feedback else []
     import time as _time
     started = _time.time()
@@ -348,7 +393,8 @@ def make_video(state: dict, feedback: str = "") -> None:
             break                            # no time left in this run for an automatic remake
         state["video_makes"] += 1
         set_stage(state, "making_video")     # saved BEFORE paying, so a crash never pays twice
-        full_prompt = prompt + (f"\nAvoid: {'; '.join(avoid)}" if avoid else "")
+        full_prompt = prompt + (f"\nThe last attempt had these problems; this time get them right: "
+                                f"{'; '.join(avoid)}" if avoid else "")
         raw = folder / "raw.mp4"
         if config.DRY_RUN:
             sample = config.ROOT / "work" / "sample.mp4"
@@ -366,6 +412,16 @@ def make_video(state: dict, feedback: str = "") -> None:
             check = {"ok": True, "summary": "Automatic check unavailable today - please look closely.",
                      "issues": []}
         check["ok"] = check.get("ok") is True or str(check.get("ok")).lower() == "true"
+        state["actual_seconds"] = round(video.duration(raw), 2)
+        try:                                 # free pixel check: does the last frame match the first?
+            gap = video.seam_gap(raw)
+            check["seam_gap"] = gap
+            if config.SEAM_LIMIT and gap > config.SEAM_LIMIT:
+                check["ok"] = False
+                check.setdefault("issues", []).append(
+                    "the last frame does not match the first frame, so the loop jumps")
+        except Exception as exc:
+            print("Seam check failed:", config.scrub(str(exc)))
         state["check"] = check
         if check["ok"] or attempt == 1:
             break
@@ -380,7 +436,8 @@ def make_video(state: dict, feedback: str = "") -> None:
     body = (f"<h2>Video ready: {esc(plan['title'])}</h2>"
             f"<p>The video is attached. Below is one frame every half second.</p>"
             f"<img src='{{img0}}' width='600' style='border-radius:8px'>"
-            f"<p><b>Robot's check:</b> {esc(check.get('summary'))} (score {esc(check.get('score'))}/10)</p>"
+            f"<p><b>Robot's check:</b> {esc(check.get('summary'))} (score {esc(check.get('score'))}/10, "
+            f"loop gap {esc(check.get('seam_gap', '?'))})</p>"
             + (f"<ul>{issues}</ul>" if issues else "") +
             f"<p><b>Caption:</b> {esc(caption_text(plan))}</p>"
             f"<p style='font-size:17px'>Reply <b>YES</b> to post at "
@@ -395,6 +452,16 @@ def inbox() -> None:
     state = store.load_state()
     now = config.now_ist()
     hour = now.hour
+    if hour >= config.POST_HOUR_IST + 1 and state.get("collected_on") != config.today_str() \
+            and state.get("date") == config.today_str():
+        # Numbers are also read in the evening, so "24h" really means ~24 hours (not ~38).
+        try:
+            from . import instagram
+            instagram.collect()
+        except Exception as exc:
+            print("Evening numbers failed:", config.scrub(str(exc)))
+        state["collected_on"] = config.today_str()
+        store.save_state(state)
     if state.get("date") != config.today_str() or (
             state.get("stage") == "failed" and state.get("failed_in") == "morning"):
         # The morning run failed or never ran (GitHub delay): try again, up to twice, before 1 PM.
@@ -449,9 +516,13 @@ def inbox() -> None:
             make_video(state)
         elif state["image_rounds"] < config.MAX_IMAGE_ROUNDS:
             set_stage(state, "making_images")
+            old_plan = state["plan"]
             state["plan"] = {**ask_plan(claude.prompt("revise", what="pictures", feedback=words,
-                                                      plan=state["plan"])),
-                             "debate": state["plan"].get("debate", [])}
+                                                      plan=old_plan)),
+                             "debate": old_plan.get("debate", [])}
+            if old_plan.get("test_var"):
+                apply_test(state["plan"], {"test_var": old_plan["test_var"],
+                                           "test_arm": old_plan.get("test_arm")})
             make_images(state)
         else:
             skip(state, "You said NO to 3 sets of pictures, so today is skipped. Fresh ideas tomorrow.")
@@ -496,7 +567,11 @@ def post() -> None:
         store.save_state(state)
     history = store.load(config.HISTORY_FILE, {"reels": {}})
     history.setdefault("robot_posts", {})[result["media_id"]] = {
-        k: plan.get(k) for k in ("title", "format", "variable_tested", "idea", "hook_text", "caption")}
+        **{k: plan.get(k) for k in ("title", "format", "variable_tested", "idea", "hook_text", "caption",
+                                    "mascot", "machine", "setting", "test_var", "test_arm", "yt_title")},
+        "hook_text_present": bool((plan.get("hook_text") or "").strip()),
+        "actual_seconds": state.get("actual_seconds") or config.VIDEO_SECONDS,
+        "crosspost": extra}
     store.save(config.HISTORY_FILE, history)
     store.save_state(state)
     log_plan(state)

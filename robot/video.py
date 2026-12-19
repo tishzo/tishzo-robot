@@ -95,6 +95,15 @@ def frame(path: Path, at: float, out: Path) -> Path:
     return out
 
 
+def seam_gap(path: Path) -> float:
+    """How different the last frame is from the first (0 = identical). Used on the RAW clip."""
+    from PIL import ImageChops, ImageStat
+    a = Image.open(frame(path, 0.0, path.parent / "_seam_a.jpg")).convert("L").resize((72, 128))
+    b = Image.open(frame(path, max(duration(path) - 0.05, 0), path.parent / "_seam_b.jpg")
+                   ).convert("L").resize((72, 128))
+    return round(ImageStat.Stat(ImageChops.difference(a, b)).mean[0], 1)
+
+
 def contact_sheet(path: Path, out: Path, every: float = 0.5) -> Path:
     """One picture with a frame every half second, so Claude can check the whole video."""
     length = duration(path)

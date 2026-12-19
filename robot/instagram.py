@@ -11,7 +11,8 @@ from . import config, store
 
 API = "https://graph.facebook.com/v25.0"
 REEL_METRICS = ["views", "reach", "likes", "comments", "saved", "shares", "total_interactions",
-                "ig_reels_avg_watch_time", "ig_reels_video_view_total_time", "reels_skip_rate"]
+                "ig_reels_avg_watch_time", "ig_reels_video_view_total_time", "reels_skip_rate",
+                "follows", "profile_visits"]
 CHECKPOINTS = [("24h", 24), ("72h", 72), ("7d", 168)]
 
 
@@ -102,8 +103,8 @@ def _insights(media_id: str) -> dict:
 
 def _comments(media_id: str) -> list[str]:
     try:
-        data = _get(f"{media_id}/comments", fields="text,timestamp")["data"]
-        return [c["text"] for c in data][:20]
+        data = _get(f"{media_id}/comments", fields="text,timestamp,username")["data"]
+        return [(f"@{c['username']}: " if c.get("username") else "") + c["text"] for c in data][:20]
     except RuntimeError:
         return []
 
@@ -111,7 +112,9 @@ def _comments(media_id: str) -> list[str]:
 def collect() -> dict:
     """Update data/history.json with fresh numbers for every recent reel."""
     history = store.load(config.HISTORY_FILE, {"reels": {}})
-    ig_id = account()["user_id"]
+    acct = account()
+    ig_id = acct["user_id"]
+    history.setdefault("followers", {})[config.today_str()] = acct["followers"]
     media = _get(f"{ig_id}/media", fields="id,media_type,permalink,timestamp,like_count,comments_count",
                  limit=40)["data"]
     now = dt.datetime.now(dt.timezone.utc)
@@ -120,15 +123,17 @@ def collect() -> dict:
             continue
         posted = dt.datetime.fromisoformat(item["timestamp"].replace("+0000", "+00:00"))
         age_h = (now - posted).total_seconds() / 3600
-        if age_h > 24 * 30:                  # stop tracking after 30 days
-            continue
+        if age_h > 24 * 30 and item["id"] in history["reels"]:   # stop tracking after 30 days
+            continue                         # (older reels are still read once, as a baseline)
         reel = history["reels"].setdefault(item["id"], {"permalink": item.get("permalink"),
                                                        "posted": item["timestamp"]})
         metrics = _insights(item["id"])
         if metrics.get("views") and metrics.get("ig_reels_avg_watch_time") is not None:
             metrics["avg_watch_seconds"] = round(metrics["ig_reels_avg_watch_time"] / 1000, 2)
-            if item["id"] in history.get("robot_posts", {}):     # robot reels have a known length
-                metrics["watch_pct"] = round(100 * metrics["avg_watch_seconds"] / config.VIDEO_SECONDS)
+            length = (history.get("robot_posts", {}).get(item["id"], {}).get("actual_seconds")
+                      or reel.get("length_seconds"))           # true length, not the setting
+            if length:
+                metrics["watch_pct"] = round(100 * metrics["avg_watch_seconds"] / length)
         reach = metrics.get("reach") or 0
         if reach:                            # what Instagram rewards: per 100 people reached
             for key, name in (("shares", "share_rate"), ("saved", "save_rate"), ("likes", "like_rate")):

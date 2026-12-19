@@ -84,12 +84,21 @@ def youtube_short(video: Path, title: str, description: str) -> str:
 
 
 # --- both ----------------------------------------------------------------------------
+def yt_description(plan: dict) -> str:
+    """First caption line (search words) + a plain note + 2 hashtags. No Instagram question."""
+    first = (plan.get("caption") or "").strip().splitlines()[0] if plan.get("caption") else ""
+    tags = [t if t.startswith("#") else f"#{t}" for t in plan.get("hashtags", [])
+            if t.lstrip("#").lower() != "asmr"][:1]
+    return f"{first}\n\nA new satisfying AI-made ASMR loop every day.\n\n{' '.join(tags + ['#asmr'])}"
+
+
 def everywhere(video: Path, plan: dict, caption: str) -> dict:
     """Post to every extra platform that has a key. Returns {platform: link or 'failed: ...'}."""
     results = {}
     jobs = {"Facebook": lambda: facebook_reel(video, caption)}
     if config.env("YT_AUTH"):
-        jobs["YouTube"] = lambda: youtube_short(video, plan.get("title", "Tishzo"), caption)
+        jobs["YouTube"] = lambda: youtube_short(video, plan.get("yt_title") or plan.get("title", "Tishzo"),
+                                                yt_description(plan))
     for name, job in jobs.items():
         try:
             results[name] = job()

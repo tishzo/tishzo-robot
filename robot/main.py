@@ -555,7 +555,15 @@ def check() -> None:
         lines.append(f"Facebook Page: connected (id {page_id})")
     except Exception as exc:
         lines.append("Facebook Page: NOT connected - " + config.scrub(str(exc))[:150])
-    lines.append("YouTube: " + ("key added" if config.env("YT_AUTH") else "not set up yet"))
+    if config.env("YT_AUTH"):
+        try:
+            from . import crosspost
+            crosspost._youtube_token()
+            lines.append("YouTube: key works (can upload Shorts)")
+        except Exception as exc:
+            lines.append("YouTube: key NOT working - " + config.scrub(str(exc))[:150])
+    else:
+        lines.append("YouTube: not set up yet")
     names = [m.name for m in gemini.client().models.list()]
     lines.append(f"Gemini: key works ({len(names)} models visible)")
     answer = claude.ask("Reply with exactly: OK").strip()

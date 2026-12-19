@@ -484,15 +484,29 @@ def post() -> None:
                                      media.url(state["video_sha"], "cover.jpg"))
     state["post"] = result
     set_stage(state, "posted")
+    extra = {}
+    if config.CROSSPOST and not config.DRY_RUN:   # Instagram is done; the rest can't undo it
+        from . import crosspost
+        try:
+            reel = media.fetch(state["video_sha"], "reel.mp4", work() / "reel_post.mp4")
+            extra = crosspost.everywhere(reel, plan, caption)
+        except Exception as exc:
+            extra = {"Facebook/YouTube": "failed: " + config.scrub(str(exc))[:200]}
+        state["crosspost"] = extra
+        store.save_state(state)
     history = store.load(config.HISTORY_FILE, {"reels": {}})
     history.setdefault("robot_posts", {})[result["media_id"]] = {
         k: plan.get(k) for k in ("title", "format", "variable_tested", "idea", "hook_text", "caption")}
     store.save(config.HISTORY_FILE, history)
     store.save_state(state)
     log_plan(state)
+    links = "".join(
+        f"<br>{esc(name)}: " + (f"<a href='{esc(link)}'>open</a>" if str(link).startswith("http")
+                                else f"<span style='color:#b00'>{esc(link)}</span>")
+        for name, link in extra.items())
     mailer.send(f"[Tishzo] Posted ✅ {plan['title']}",
                 email_shell(f"<h2>Posted ✅</h2><p>{esc(plan['title'])}</p>"
-                            f"<p><a href='{esc(result.get('permalink'))}'>Open the reel</a></p>"))
+                            f"<p>Instagram: <a href='{esc(result.get('permalink'))}'>open</a>{links}</p>"))
 
 
 # --- weekly -----------------------------------------------------------------------

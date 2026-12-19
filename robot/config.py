@@ -37,7 +37,9 @@ GITHUB_TOKEN = env("GITHUB_TOKEN")
 GITHUB_REPOSITORY = env("GITHUB_REPOSITORY")  # owner/repo, set by GitHub Actions
 
 SECRET_NAMES = ("IG_TOKEN", "GEMINI_API_KEY", "GMAIL_APP_PASSWORD", "GITHUB_TOKEN",
-                "CLAUDE_CODE_OAUTH_TOKEN", "STATE_KEY")
+                "CLAUDE_CODE_OAUTH_TOKEN", "STATE_KEY", "YT_AUTH")
+FB_PAGE_ID = env("FB_PAGE_ID")             # optional: which Facebook Page (else the robot's only Page)
+CROSSPOST = env("CROSSPOST", "1") != "0"   # also post to the Facebook Page and YouTube Shorts
 
 
 def scrub(text: str) -> str:

@@ -70,8 +70,8 @@ def make_video(prompt: str, first: Path, last: Path, out: Path) -> Path:
         background=True,
         timeout=600,
     )
+    store.record_spend(f"video {out.name}", cost)   # counted as soon as it is ordered
     interaction = _wait(interaction, 20)
-    store.record_spend(f"video {out.name}", cost)
     video = interaction.output_video
     if video is None:
         raise RuntimeError("Gemini returned no video (it may have been blocked by a safety filter).")

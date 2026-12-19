@@ -19,20 +19,25 @@ def token() -> str:
     return config.need("IG_TOKEN")
 
 
-def _get(path: str, **params) -> dict:
-    params["access_token"] = token()
-    r = requests.get(f"{API}/{path}", params=params, timeout=60)
+def _call(method: str, path: str, timeout: int, **kwargs) -> dict:
+    # The token goes in a header, never in the URL, so it can't leak into error messages.
+    headers = {"Authorization": f"Bearer {token()}"}
+    try:
+        r = requests.request(method, f"{API}/{path}", headers=headers, timeout=timeout, **kwargs)
+    except requests.RequestException as exc:
+        raise RuntimeError(config.scrub(f"Instagram {method} {path} could not connect: "
+                                        f"{type(exc).__name__}")) from None
     if not r.ok:
-        raise RuntimeError(f"Instagram GET {path} failed: {r.status_code} {r.text[:300]}")
+        raise RuntimeError(config.scrub(f"Instagram {method} {path} failed: {r.status_code} {r.text[:300]}"))
     return r.json()
+
+
+def _get(path: str, **params) -> dict:
+    return _call("GET", path, 60, params=params)
 
 
 def _post(path: str, **data) -> dict:
-    data["access_token"] = token()
-    r = requests.post(f"{API}/{path}", data=data, timeout=120)
-    if not r.ok:
-        raise RuntimeError(f"Instagram POST {path} failed: {r.status_code} {r.text[:300]}")
-    return r.json()
+    return _call("POST", path, 120, data=data)
 
 
 def account() -> dict:
@@ -60,21 +65,34 @@ def post_reel(video_url: str, caption: str, cover_url: str | None = None) -> dic
     else:
         raise RuntimeError("Instagram took too long to process the video.")
     media_id = _post(f"{ig_id}/media_publish", creation_id=container)["id"]
-    info = _get(media_id, fields="id,permalink,timestamp")
-    return {"media_id": media_id, "permalink": info.get("permalink"), "timestamp": info.get("timestamp")}
+    try:                                     # the reel is live now: never fail after this point
+        info = _get(media_id, fields="id,permalink,timestamp")
+    except RuntimeError:
+        info = {}
+    return {"media_id": media_id, "permalink": info.get("permalink") or "https://instagram.com/tishzo",
+            "timestamp": info.get("timestamp")}
 
 
 # --- insights -----------------------------------------------------------------
+_WORKING_METRICS = None      # learned once per run, so a bad metric doesn't cost 10 calls per reel
+
+
 def _insights(media_id: str) -> dict:
+    global _WORKING_METRICS
+    metrics = _WORKING_METRICS or REEL_METRICS
     try:
-        rows = _get(f"{media_id}/insights", metric=",".join(REEL_METRICS))["data"]
-    except RuntimeError:                    # one bad metric fails the batch: ask one by one
-        rows = []
+        rows = _get(f"{media_id}/insights", metric=",".join(metrics))["data"]
+    except RuntimeError:                    # one bad metric fails the batch: find the good ones once
+        if _WORKING_METRICS is not None:
+            return {}
+        rows, good = [], []
         for metric in REEL_METRICS:
             try:
                 rows += _get(f"{media_id}/insights", metric=metric)["data"]
+                good.append(metric)
             except RuntimeError:
                 pass
+        _WORKING_METRICS = good or None
     out = {}
     for row in rows:
         values = row.get("values") or [{}]
@@ -109,6 +127,13 @@ def collect() -> dict:
         metrics = _insights(item["id"])
         if metrics.get("views") and metrics.get("ig_reels_avg_watch_time") is not None:
             metrics["avg_watch_seconds"] = round(metrics["ig_reels_avg_watch_time"] / 1000, 2)
+            if item["id"] in history.get("robot_posts", {}):     # robot reels have a known length
+                metrics["watch_pct"] = round(100 * metrics["avg_watch_seconds"] / config.VIDEO_SECONDS)
+        reach = metrics.get("reach") or 0
+        if reach:                            # what Instagram rewards: per 100 people reached
+            for key, name in (("shares", "share_rate"), ("saved", "save_rate"), ("likes", "like_rate")):
+                if metrics.get(key) is not None:
+                    metrics[name] = round(100 * metrics[key] / reach, 2)
         reel["latest"] = {"age_hours": round(age_h, 1), **metrics}
         for label, hours in CHECKPOINTS:
             if age_h >= hours and label not in reel.setdefault("checkpoints", {}):

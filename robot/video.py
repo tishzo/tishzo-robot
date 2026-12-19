@@ -67,20 +67,21 @@ def finish(raw: Path, out: Path, hook_text: str = "") -> Path:
     inputs = ["-i", str(raw), "-i", str(logo)]
     graph = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
              f"crop={W}:{H},setsar=1[base];"
-             f"[base][1:v]overlay=W-w-35:170[v1]")
+             f"[base][1:v]overlay=W-w-35:290[v1]")
     last = "v1"
     if hook_text.strip():
         inputs += ["-i", str(hook_png(hook_text, work / "hook.png"))]
         graph += f";[v1][2:v]overlay=0:0:enable='lt(t,2.6)'[v2]"
         last = "v2"
     if has_audio(raw):
-        audio = (f"[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.05,"
-                 f"afade=t=out:st={max(length - 0.25, 0):.2f}:d=0.25[a]")
+        # tiny 30 ms fades only (no audible fade-out), so the sound flows when the reel loops
+        audio = (f"[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.03,"
+                 f"afade=t=out:st={max(length - 0.03, 0):.2f}:d=0.03[a]")
     else:                                   # no sound: add silence so Instagram accepts it
         audio = f"anullsrc=r=48000:cl=stereo,atrim=0:{length:.2f}[a]"
     cmd = [ffmpeg(), "-y", *inputs, "-filter_complex", graph + ";" + audio,
            "-map", f"[{last}]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "19",
-           "-pix_fmt", "yuv420p", "-maxrate", "7M", "-bufsize", "14M", "-c:a", "aac", "-b:a", "192k",
+           "-pix_fmt", "yuv420p", "-maxrate", "7M", "-bufsize", "14M", "-c:a", "aac", "-b:a", "128k",
            "-ar", "48000", "-shortest", "-movflags", "+faststart", str(out)]
     run = subprocess.run(cmd, capture_output=True, text=True)
     if run.returncode != 0:

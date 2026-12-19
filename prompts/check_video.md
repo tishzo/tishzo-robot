@@ -13,8 +13,9 @@ Look at every frame carefully and check:
 - Glitches: melting or extra objects, shapes that morph wrongly, flicker, objects popping in/out,
   a jump between frames, warped background.
 - Anything banned: hands, people, faces, a real-looking baby, logos, brand names, readable text in
-  the scene (our Tishzo logo pill top-right and the hook words at the top are fine).
-- Does it end cleanly (no frozen hold, no sudden change in the last second)?
+  the scene (our Tishzo logo pill top-right and the hook words near the top are fine).
+- Does it LOOP: is the last frame almost the same as the first frame, reached by smooth motion (no
+  frozen hold at the end, no sudden jump in the last second)?
 - Is it actually satisfying, and does it match the plan?
 
 Reply with only this JSON:

@@ -36,6 +36,22 @@ IG_USER_ID = env("IG_USER_ID", "17841467231040754")  # the @tishzo Instagram acc
 GITHUB_TOKEN = env("GITHUB_TOKEN")
 GITHUB_REPOSITORY = env("GITHUB_REPOSITORY")  # owner/repo, set by GitHub Actions
 
+SECRET_NAMES = ("IG_TOKEN", "GEMINI_API_KEY", "GMAIL_APP_PASSWORD", "GITHUB_TOKEN",
+                "CLAUDE_CODE_OAUTH_TOKEN", "STATE_KEY")
+
+
+def scrub(text: str) -> str:
+    """Remove every secret (and any access_token=...) from text before it is saved or emailed."""
+    import re
+    text = str(text)
+    for name in SECRET_NAMES:
+        value = os.environ.get(name)
+        if value and len(value) > 6:
+            text = text.replace(value, f"[{name}]")
+    text = re.sub(r"(access_token=)[^&\s'\"]+", r"\1[hidden]", text)
+    return re.sub(r"x-access-token:[^@\s]+@", "x-access-token:[hidden]@", text)
+
+
 # --- models --------------------------------------------------------------
 IMAGE_MODEL = env("IMAGE_MODEL", "gemini-nano-banana-3")
 VIDEO_MODEL = env("VIDEO_MODEL", "gemini-omni-1.2-flash")

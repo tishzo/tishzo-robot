@@ -17,7 +17,9 @@ LOCAL = config.ROOT / "work" / "media_local"   # used when testing on a PC
 
 
 def _git(*args, cwd):
-    subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
+    run = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    if run.returncode != 0:                  # never show the token-bearing command line
+        raise RuntimeError(config.scrub(f"git {args[0]} failed: {run.stderr.strip()[:300]}"))
 
 
 def save(files: list[Path], fresh: bool) -> str:

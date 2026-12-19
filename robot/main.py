@@ -17,8 +17,9 @@ from PIL import Image, ImageDraw
 from . import claude, config, mailer, media, store, video
 
 ROLES = {
-    "Data Agent": "You trust only Tishzo's own numbers. Push what the data says works (views, watch "
-                  "time, shares, low skip rate). Distrust hype.",
+    "Data Agent": "You trust only Tishzo's own numbers. Push what the data says works: shares per reach, "
+                  "watch % and replays, low skip rate, then views. Distrust hype. Our only hit so far is the "
+                  "scared jelly baby under a press: repeating a hit is good, not lazy.",
     "Trend Agent": "Use WebSearch to find what satisfying / ASMR / oddly-satisfying AI reels are trending "
                    "on Instagram and YouTube Shorts this week, and any seasonal moment (festivals, "
                    "weather, big releases) we can ride WITHOUT using brands or characters.",
@@ -27,7 +28,10 @@ ROLES = {
                     "makes you go 'no way'.",
 }
 SKIPPED_STAGES = ("posted", "skipped", "failed")
-PLAN_KEYS = ["title", "idea", "start_image_prompt", "middle_image_prompt", "end_image_prompt",
+BUSY_STAGES = ("planning", "making_images", "making_video", "publishing")   # paid / risky work running
+LAST_PAID_HOUR_IST = 22        # no new paid work after 10 PM: it could not be approved in time
+STUCK_MINUTES = 70             # a busy stage older than this means the job was killed
+PLAN_KEYS = ["title", "idea", "start_image_prompt", "middle_image_prompt",
              "video_prompt", "caption", "hashtags"]
 
 
@@ -75,6 +79,7 @@ def log_plan(state: dict) -> None:
     plans = [p for p in store.load(path, []) if p["date"] != state["date"]]
     plan = state.get("plan", {})
     plans.append({"date": state["date"], "title": plan.get("title"), "format": plan.get("format"),
+                  "mascot": plan.get("mascot"), "viewer_idea": plan.get("viewer_idea"),
                   "variable_tested": plan.get("variable_tested"), "stage": state.get("stage"),
                   "feedback": state.get("feedback", [])})
     store.save(path, plans)
@@ -82,6 +87,27 @@ def log_plan(state: dict) -> None:
 
 def recent_feedback() -> list:
     return [f for p in recent_plans() for f in p.get("feedback", [])][-8:]
+
+
+def set_stage(state: dict, stage: str) -> None:
+    """Change the stage and save at once, so a crash never repeats paid work."""
+    state["stage"] = stage
+    state["stage_at"] = config.now_ist().isoformat(timespec="seconds")
+    store.save_state(state)
+
+
+def minutes_in_stage(state: dict) -> float:
+    import datetime as dt
+    at = state.get("stage_at")
+    if not at:
+        return 0.0
+    return (config.now_ist() - dt.datetime.fromisoformat(at)).total_seconds() / 60
+
+
+def caption_text(plan: dict) -> str:
+    """Caption + at most 5 hashtags (Instagram's limit)."""
+    tags = [t if t.startswith("#") else f"#{t}" for t in plan.get("hashtags", [])][:5]
+    return f"{plan.get('caption', '')}\n\n{' '.join(tags)}".strip()
 
 
 def esc(text) -> str:
@@ -149,7 +175,8 @@ def daily_report(lesson: str) -> None:
     history = store.load(config.HISTORY_FILE, {"reels": {}})
     reels = sorted(history.get("reels", {}).values(), key=lambda r: r.get("posted", ""), reverse=True)[:8]
     cols = [("views", "Views"), ("likes", "Likes"), ("comments", "Comments"), ("shares", "Shares"),
-            ("saved", "Saves"), ("avg_watch_seconds", "Avg watch (s)"), ("reels_skip_rate", "Skip %")]
+            ("share_rate", "Share %"), ("saved", "Saves"), ("avg_watch_seconds", "Avg watch (s)"),
+            ("watch_pct", "Watch %"), ("reels_skip_rate", "Skip %")]
     cell = "style='padding:4px 8px;border-bottom:1px solid #eee;text-align:right'"
     rows = ""
     for r in reels:
@@ -171,25 +198,41 @@ def daily_report(lesson: str) -> None:
 
 
 def debate() -> dict:
+    explore = config.now_ist().timetuple().tm_yday % 5 == 0    # 1 day in 5 tries something new
+    slot = ("EXPLORE day: try something new (a different character, object or satisfying action) "
+            "while keeping the loop and the first-second tension." if explore else
+            "MASCOT day: the reel MUST star the Tishzo jelly baby (see rules) facing a new machine, "
+            "object or situation. Do not repeat the exact same machine as the last 3 reels.")
     context = dict(date=config.today_str(), playbook=config.PLAYBOOK.read_text(encoding="utf-8"),
-                   history=history_for_prompt(), recent=recent_plans(), feedback=recent_feedback())
+                   history=history_for_prompt(), recent=recent_plans(), feedback=recent_feedback(),
+                   slot=slot)
 
     def pitch(role):
         tools = claude.READ_ONLY + (claude.WEB if role == "Trend Agent" else [])
-        p = claude.ask_json(claude.prompt("pitch", role=role, role_brief=ROLES[role], **context), tools)
+        try:
+            p = claude.ask_json(claude.prompt("pitch", role=role, role_brief=ROLES[role], **context), tools)
+        except Exception as exc:             # one agent failing must not lose the day
+            print(f"{role} pitch failed:", config.scrub(str(exc)))
+            return None
         p["agent"] = role
         return p
 
     with ThreadPoolExecutor(3) as pool:
-        pitches = list(pool.map(pitch, ROLES))
+        pitches = [p for p in pool.map(pitch, ROLES) if p]
+    if len(pitches) < 2:
+        raise RuntimeError("Fewer than 2 agents could pitch an idea today.")
 
     def attack(role):
-        a = claude.ask_json(claude.prompt("attack", role=role, role_brief=ROLES[role], pitches=pitches))
+        try:
+            a = claude.ask_json(claude.prompt("attack", role=role, role_brief=ROLES[role], pitches=pitches))
+        except Exception as exc:
+            print(f"{role} attack failed:", config.scrub(str(exc)))
+            return None
         a["agent"] = role
         return a
 
     with ThreadPoolExecutor(3) as pool:
-        attacks = list(pool.map(attack, ROLES))
+        attacks = [a for a in pool.map(attack, ROLES) if a]
 
     plan = ask_plan(claude.prompt("judge", pitches=pitches, attacks=attacks, **context))
     notes = "\n\n".join(p.get("research_notes", "") for p in pitches if p.get("research_notes"))
@@ -209,8 +252,10 @@ def make_images(state: dict) -> None:
     plan, folder = state["plan"], work()
     same = (" Same object, same background, same lighting and same camera angle as the reference image. "
             "Vertical 9:16.")
-    shots = [("start", plan["start_image_prompt"]), ("middle", plan["middle_image_prompt"] + same),
-             ("end", plan["end_image_prompt"] + same)]
+    # The reel loops: it ends exactly where it starts, so END is the START picture (no extra cost).
+    shots = [("start", plan["start_image_prompt"]), ("middle", plan["middle_image_prompt"] + same)]
+    state["image_rounds"] = state.get("image_rounds", 0) + 1
+    set_stage(state, "making_images")
     paths = []
     for name, prompt in shots:
         out = folder / f"{name}.jpg"
@@ -219,10 +264,11 @@ def make_images(state: dict) -> None:
         else:
             from . import gemini
             paths.append(gemini.make_image(prompt, out, references=paths[:1]))
+    import shutil
+    paths.append(Path(shutil.copy(paths[0], folder / "end.jpg")))
     state["images_sha"] = media.save(paths, fresh=True)
-    state["image_rounds"] = state.get("image_rounds", 0) + 1
     state["code"] = new_code()
-    state["stage"] = "awaiting_images"
+    set_stage(state, "awaiting_images")
     debate_line = " · ".join(f"{d['agent']}: {esc(d['title'])}" for d in plan.get("debate", []))
     body = (f"<h2>Today's reel: {esc(plan['title'])}</h2>"
             f"<p><b>Why it won:</b> {esc(plan.get('why_it_won'))}</p>"
@@ -230,9 +276,10 @@ def make_images(state: dict) -> None:
             f"<table><tr>" + "".join(
                 f"<td style='text-align:center;padding:4px'><b>{label}</b><br>"
                 f"<img src='{{img{i}}}' width='190' style='border-radius:8px'></td>"
-                for i, label in enumerate(["START", "MIDDLE", "END"])) + "</tr></table>"
+                for i, label in enumerate(["START", "MIDDLE", "END (= start, so it loops)"]))
+            + "</tr></table>"
             f"<p><b>What happens:</b> {esc(plan.get('idea'))}</p>"
-            f"<p><b>Caption:</b> {esc(plan.get('caption'))} {esc(' '.join(plan.get('hashtags', [])))}</p>"
+            f"<p><b>Caption:</b> {esc(caption_text(plan))}</p>"
             f"<p style='font-size:17px'>Reply <b>YES</b> to make the video, or <b>NO</b> + what to change "
             f"for new pictures.</p>")
     mailer.send(f"[Tishzo {state['code']}] Pictures ready: {plan['title']} — YES or NO?",
@@ -241,23 +288,42 @@ def make_images(state: dict) -> None:
 
 def morning() -> None:
     old = store.load_state()
-    if old and old.get("date") != config.today_str() and old.get("stage") not in SKIPPED_STAGES:
+    today = config.today_str()
+    if old.get("date") == today:
+        retry = old.get("stage") == "failed" and old.get("failed_in") == "morning" \
+            and old.get("morning_tries", 0) < 2
+        if not retry:
+            print("Morning already ran today; nothing to do.")
+            return
+    if old and old.get("date") != today and old.get("stage") not in SKIPPED_STAGES:
         old["stage"] = "skipped"
         log_plan(old)
-    lesson = learn()
+    tries = (old.get("morning_tries", 0) if old.get("date") == today else 0) + 1
+    state = {"date": today, "feedback": [], "image_rounds": 0, "video_makes": 0, "morning_tries": tries,
+             "reports_sent": old.get("reports_sent", False) if old.get("date") == today else False}
+    set_stage(state, "planning")
     try:
-        daily_report(lesson)
-    except Exception as exc:                 # a report problem must not stop today's reel
-        print("Daily report failed:", exc)
-    state = {"date": config.today_str(), "stage": "planning", "lesson": lesson, "feedback": [],
-             "image_rounds": 0, "video_makes": 0}
+        lesson = learn()
+    except Exception as exc:                 # no lesson today is fine; keep going
+        print("Learning step failed:", config.scrub(str(exc)))
+        lesson = "(Could not analyse the numbers today.)"
+    state["lesson"] = lesson
+    if not state["reports_sent"]:
+        try:
+            daily_report(lesson)
+        except Exception as exc:             # a report problem must not stop today's reel
+            print("Daily report failed:", config.scrub(str(exc)))
+        if config.now_ist().weekday() == 6:  # Sunday
+            try:
+                weekly()
+            except Exception as exc:
+                print("Weekly report failed:", config.scrub(str(exc)))
+        state["reports_sent"] = True
+        store.save_state(state)
     state["plan"] = debate()
     store.save_state(state)
     make_images(state)
-    store.save_state(state)
     log_plan(state)
-    if config.now_ist().weekday() == 6:      # Sunday
-        weekly()
 
 
 # --- video ------------------------------------------------------------------------
@@ -266,14 +332,22 @@ def make_video(state: dict, feedback: str = "") -> None:
     frames = {n: media.fetch(state["images_sha"], f"{n}.jpg", folder / f"{n}.jpg")
               for n in ("start", "middle", "end")}
     prompt = (f"{plan['video_prompt']}\n\nOne continuous {config.VIDEO_SECONDS}-second vertical shot that "
-              f"starts exactly on the first image and ends exactly on the second image. Around the middle "
-              f"it looks like: {plan['middle_image_prompt']}\nNormal real-time speed, smooth steady camera, "
-              f"no cuts, no slow motion, no people, no hands, no text, no logos. Crisp realistic sound "
-              f"effects that match the action.")
+              f"starts on the image and returns to exactly the same image at the end, so the video loops "
+              f"seamlessly. The big satisfying moment happens around second 5; around then it looks like: "
+              f"{plan['middle_image_prompt']}\nIn the last 2 seconds everything flows back to the starting "
+              f"position (it wobbles, reforms or resets) with no pause and no frozen frame. Normal "
+              f"real-time speed, smooth steady camera, no cuts, no slow motion, no people, no hands, no "
+              f"text, no logos. Crisp realistic sound effects that match the action.")
     avoid = [feedback] if feedback else []
+    import time as _time
+    started = _time.time()
     for attempt in range(2):
         if state["video_makes"] >= config.MAX_VIDEO_MAKES:
             break
+        if attempt == 1 and _time.time() - started > 20 * 60:
+            break                            # no time left in this run for an automatic remake
+        state["video_makes"] += 1
+        set_stage(state, "making_video")     # saved BEFORE paying, so a crash never pays twice
         full_prompt = prompt + (f"\nAvoid: {'; '.join(avoid)}" if avoid else "")
         raw = folder / "raw.mp4"
         if config.DRY_RUN:
@@ -282,20 +356,25 @@ def make_video(state: dict, feedback: str = "") -> None:
         else:
             from . import gemini
             gemini.make_video(full_prompt, frames["start"], frames["end"], raw)
-        state["video_makes"] += 1
         final = video.finish(raw, folder / "reel.mp4", plan.get("hook_text", ""))
         sheet = video.contact_sheet(final, folder / "sheet.jpg")
-        check = claude.ask_json(claude.prompt("check_video", sheet="work/sheet.jpg", plan=plan),
-                                tools=claude.READ_ONLY)
+        try:
+            check = claude.ask_json(claude.prompt("check_video", sheet="work/sheet.jpg", plan=plan),
+                                    tools=claude.READ_ONLY, timeout=420)
+        except Exception as exc:             # the checker failing must not waste the paid video
+            print("Video check failed:", config.scrub(str(exc)))
+            check = {"ok": True, "summary": "Automatic check unavailable today - please look closely.",
+                     "issues": []}
+        check["ok"] = check.get("ok") is True or str(check.get("ok")).lower() == "true"
         state["check"] = check
-        if check.get("ok") or attempt == 1:
+        if check["ok"] or attempt == 1:
             break
         avoid += check.get("issues", [])     # one automatic remake if the checker found a problem
     cover_at = float(state["check"].get("best_cover_second") or 0)
     cover = video.frame(final, min(cover_at, config.VIDEO_SECONDS - 0.5), folder / "cover.jpg")
     state["video_sha"] = media.save([final, sheet, cover], fresh=False)
     state["code"] = new_code()
-    state["stage"] = "awaiting_video"
+    set_stage(state, "awaiting_video")
     check = state["check"]
     issues = "".join(f"<li>{esc(i)}</li>" for i in check.get("issues", []))
     body = (f"<h2>Video ready: {esc(plan['title'])}</h2>"
@@ -303,7 +382,7 @@ def make_video(state: dict, feedback: str = "") -> None:
             f"<img src='{{img0}}' width='600' style='border-radius:8px'>"
             f"<p><b>Robot's check:</b> {esc(check.get('summary'))} (score {esc(check.get('score'))}/10)</p>"
             + (f"<ul>{issues}</ul>" if issues else "") +
-            f"<p><b>Caption:</b> {esc(plan.get('caption'))} {esc(' '.join(plan.get('hashtags', [])))}</p>"
+            f"<p><b>Caption:</b> {esc(caption_text(plan))}</p>"
             f"<p style='font-size:17px'>Reply <b>YES</b> to post at "
             f"{config.POST_HOUR_IST % 12 or 12} PM, or <b>NO</b> + what to change.</p>")
     attach = [final] if final.stat().st_size < 24 * 1024 * 1024 else []
@@ -314,52 +393,78 @@ def make_video(state: dict, feedback: str = "") -> None:
 # --- inbox ------------------------------------------------------------------------
 def inbox() -> None:
     state = store.load_state()
-    if not state or state.get("date") != config.today_str() or state.get("stage") in SKIPPED_STAGES:
+    now = config.now_ist()
+    hour = now.hour
+    if state.get("date") != config.today_str() or (
+            state.get("stage") == "failed" and state.get("failed_in") == "morning"):
+        # The morning run failed or never ran (GitHub delay): try again, up to twice, before 1 PM.
+        if hour < 13 and (state.get("date") != config.today_str() or state.get("morning_tries", 0) < 2):
+            morning()
         return
-    hour = config.now_ist().hour
-    if state["stage"] == "approved":
+    stage = state.get("stage")
+    if stage in BUSY_STAGES:
+        if minutes_in_stage(state) > STUCK_MINUTES:   # the job was killed mid-way: stop and tell
+            set_stage(state, "failed")
+            log_plan(state)
+            mailer.send("[Tishzo] ⚠️ Today stopped", email_shell(
+                f"<p>The robot was cut off while '{esc(stage)}' and stopped safely. Nothing was posted. "
+                f"It starts fresh tomorrow.</p>"))
+        return
+    if stage in SKIPPED_STAGES:
+        return
+    if stage == "approved":
         if hour >= config.POST_HOUR_IST:
             post()
         return
-    if state["stage"] not in ("awaiting_images", "awaiting_video"):
+    if stage not in ("awaiting_images", "awaiting_video"):
         return
     answer, words = mailer.find_reply(state["code"])
+    if answer == "unclear":
+        if state.get("unclear_code") != state["code"]:
+            state["unclear_code"] = state["code"]
+            store.save_state(state)
+            mailer.send(f"[Tishzo {state['code']}] Sorry, I didn't understand",
+                        email_shell(f"<p>I read your reply as: <i>{esc(words[:200])}</i></p>"
+                                    f"<p>Please reply to the earlier email starting with just <b>YES</b> "
+                                    f"or <b>NO</b> (you can add what to change after NO).</p>"))
+        answer = None
     if answer is None:
         if hour >= config.LAST_REPLY_HOUR_IST:
-            state["stage"] = "skipped"
-            store.save_state(state)
+            set_stage(state, "skipped")
             log_plan(state)
         return
     if words:
-        state["feedback"].append(f"{state['stage']}: {answer.upper()} {words}")
-    if state["stage"] == "awaiting_images":
+        state["feedback"].append(f"{stage}: {answer.upper()} {words}")
+    if stage == "awaiting_video" and answer == "yes":
+        set_stage(state, "approved")
+        log_plan(state)
+        if hour >= config.POST_HOUR_IST:
+            post()                           # post() reads and saves the state itself
+        return
+    if hour >= LAST_PAID_HOUR_IST:            # too late to make something new and approve it
+        skip(state, "Your reply came after 10 PM, too late to make new pictures/video today. "
+                    "Fresh ideas tomorrow.")
+    elif stage == "awaiting_images":
         if answer == "yes":
-            state["stage"] = "making_video"
-            store.save_state(state)
             make_video(state)
         elif state["image_rounds"] < config.MAX_IMAGE_ROUNDS:
+            set_stage(state, "making_images")
             state["plan"] = {**ask_plan(claude.prompt("revise", what="pictures", feedback=words,
                                                       plan=state["plan"])),
                              "debate": state["plan"].get("debate", [])}
             make_images(state)
         else:
             skip(state, "You said NO to 3 sets of pictures, so today is skipped. Fresh ideas tomorrow.")
+    elif state["video_makes"] < config.MAX_VIDEO_MAKES:
+        make_video(state, feedback=words or "owner rejected the last video")
     else:
-        if answer == "yes":
-            state["stage"] = "approved"
-            store.save_state(state)
-            if hour >= config.POST_HOUR_IST:
-                post()
-        elif state["video_makes"] < config.MAX_VIDEO_MAKES:
-            make_video(state, feedback=words or "owner rejected the last video")
-        else:
-            skip(state, "No more video remakes today (daily limit), so today is skipped.")
+        skip(state, "No more video remakes today (daily limit), so today is skipped.")
     store.save_state(state)
     log_plan(state)
 
 
 def skip(state: dict, reason: str) -> None:
-    state["stage"] = "skipped"
+    set_stage(state, "skipped")
     mailer.send(f"[Tishzo] Skipped today", email_shell(f"<p>{esc(reason)}</p>"))
 
 
@@ -370,13 +475,15 @@ def post() -> None:
         return
     from . import instagram
     plan = state["plan"]
-    caption = f"{plan.get('caption', '')}\n\n{' '.join(plan.get('hashtags', []))}".strip()
+    set_stage(state, "publishing")           # a crash from here on can never post twice
+    caption = caption_text(plan)
     if config.DRY_RUN:
         result = {"media_id": "dry-run", "permalink": "(dry run, not posted)"}
     else:
         result = instagram.post_reel(media.url(state["video_sha"], "reel.mp4"), caption,
                                      media.url(state["video_sha"], "cover.jpg"))
-    state["stage"], state["post"] = "posted", result
+    state["post"] = result
+    set_stage(state, "posted")
     history = store.load(config.HISTORY_FILE, {"reels": {}})
     history.setdefault("robot_posts", {})[result["media_id"]] = {
         k: plan.get(k) for k in ("title", "format", "variable_tested", "idea", "hook_text", "caption")}
@@ -448,14 +555,18 @@ if __name__ == "__main__":
     except Exception as exc:
         traceback.print_exc()
         state = store.load_state()
-        message = f"{name}: {exc}"[:1500]
-        first_time = message not in state.get("errors", [])
+        message = config.scrub(f"{name}: {exc}")[:1500]
+        key = f"{config.today_str()} {name} {type(exc).__name__}"
+        first_time = key not in state.get("error_keys", [])
         if state.get("date") == config.today_str():
-            if state.get("stage") == "making_video":
+            if state.get("stage") in BUSY_STAGES:
+                early = state["stage"] == "planning" or (state["stage"] == "making_images"
+                                                         and state.get("image_rounds", 0) <= 1)
+                state["failed_in"] = "morning" if early else state["stage"]
                 state["stage"] = "failed"        # stop safely; never retry paid work in a loop
-            state.setdefault("errors", []).append(message)
+            state["error_keys"] = (state.get("error_keys", []) + [key])[-20:]
             store.save_state(state)
-        if first_time:                            # one email per problem, not every 20 minutes
+        if first_time:                            # one email per kind of problem per day
             try:
                 mailer.send(f"[Tishzo] ⚠️ Problem in {name}",
                             email_shell(f"<p>The robot hit a problem and stopped safely. Nothing was "

@@ -10,6 +10,6 @@ Today's plan:
 
 Fix the plan so it answers the owner's feedback. Keep the same JSON keys. If the feedback asks for a
 different idea, change the idea; otherwise improve the image and video prompts (clearer subject,
-better lighting, stronger first-second tension, cleaner end frame).
+better lighting, stronger first-second tension, a START position the motion can cleanly loop back to).
 
 Reply with only the full updated JSON plan.

@@ -22,9 +22,12 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main                    # always the newest state, even for a delayed run
+          persist-credentials: false   # the robot's code can't see the push token
 
       - uses: actions/setup-python@v5
         with:
@@ -71,5 +74,11 @@ jobs:
           git add state data reports research playbook.md
           if ! git diff --cached --quiet; then
             git commit -q -m "robot: ${{ steps.pick.outputs.cmd }} $(date -u +%F)"
-            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+            git remote set-url origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+            for i in 1 2 3; do
+              # on a clash, keep this run's newer state/spend files
+              if git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; then break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
           fi

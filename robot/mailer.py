@@ -82,6 +82,7 @@ def find_reply(code: str) -> tuple[str | None, str]:
         imap.login(owner, config.need("GMAIL_APP_PASSWORD"))
         imap.select("INBOX")
         _, ids = imap.search(None, f'(SUBJECT "{code}")')
+        unclear = None
         for num in reversed(ids[0].split()):
             _, data = imap.fetch(num, "(RFC822)")
             msg = email.message_from_bytes(data[0][1])
@@ -92,4 +93,8 @@ def find_reply(code: str) -> tuple[str | None, str]:
             answer, words = parse_reply(_text_of(msg))
             if answer:
                 return answer, words
+            if unclear is None and words:
+                unclear = words                    # the newest reply we could not read
+    if unclear is not None:
+        return "unclear", unclear
     return None, ""

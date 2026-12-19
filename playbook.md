@@ -10,7 +10,9 @@
 - Short single-shot "will it survive?" reels beat multi-part stories. Best so far: scared glossy orange jelly-fruit baby under a hydraulic press (~2,008 views).
 - A cute, scared jelly character adds emotion that plain fruit may not; test plain fruit vs character.
 - Tension visible in the first second lowers the skip rate.
+- Seamless loops raise watch % above 100% (replays), which Instagram rewards.
+- A recurring mascot turns one-time viewers into followers.
 - Familiar fruit + extreme machine (press, slicer, crusher) is instantly understood.
 
 ## Current best formula
-One continuous 8-second shot: a cute glossy jelly-fruit character (or juicy fruit) meets an extreme machine, tension in second 1, satisfying burst or transformation, clean calm last frame, crisp sound.
+One continuous 8-second LOOP: the Tishzo jelly baby (glossy orange jelly-fruit character, big worried eyes) meets a new extreme machine, tension in second 1, satisfying squish/burst around second 5, then it wobbles back to the exact starting position so the reel replays seamlessly, crisp sound. About 4 in 5 reels use this; 1 in 5 explores.

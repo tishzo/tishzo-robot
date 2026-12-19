@@ -13,23 +13,32 @@ Recent reels and numbers:
 {{history}}
 ```
 
-Ideas used in the last 14 days (do not repeat one unless it is a proven winner, then say so):
+Ideas used in the last 14 days (do not copy one exactly; repeating the jelly-baby FORMAT with a new
+machine or object is good):
 {{recent}}
+
+Today's slot: {{slot}}
+
+Viewers' comments are in "comments" above. If a viewer suggested an object or machine, strongly prefer
+it (it makes people comment and follow) and set "viewer_idea" to that comment.
 
 Owner's recent feedback: {{feedback}}
 
 ## Your task
-Pitch ONE reel idea that you believe will get the most views today. Change only one main thing
-compared with our best formula, and name it.
+Pitch ONE looping reel idea that you believe will get the most shares and views today. Say what
+is new compared with our best formula.
 
 Reply with only this JSON:
 ```json
 {
   "title": "short name",
   "format": "press | slice | squish | melt | crush | pour | pop | character | trend | other",
-  "idea": "what happens in the 8 seconds, second by second",
+  "idea": "what happens in the 8 seconds, second by second, ending back where it started (loop)",
+  "mascot": true,
+  "viewer_idea": "the viewer comment this came from, or empty",
   "first_second": "exactly what the viewer sees in second 1 that stops the scroll",
-  "variable_tested": "the one thing we change vs the best formula",
+  "variable_tested": "what is new today vs the best formula",
+  "share_moment": "the exact moment that makes someone send it to a friend",
   "why": "your strongest argument, with evidence",
   "research_notes": "trends or facts you found (Trend Agent only, else empty)"
 }

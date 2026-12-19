@@ -1,5 +1,6 @@
 """Runs Claude Code in headless mode (uses the Claude Pro subscription token)."""
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -39,10 +40,15 @@ def ask(text: str, tools: list[str] | None = None, timeout: int = 900) -> str:
     cmd = [_cli(), "-p", "--output-format", "json", "--model", config.CLAUDE_MODEL]
     if tools:
         cmd += ["--allowedTools", ",".join(tools)]
+    # Claude gets only its own login token: no Instagram/Gemini/GitHub/Gmail secrets, so nothing
+    # it reads on the web or in comments can trick it into leaking them.
+    env = {k: v for k, v in os.environ.items()
+           if k == "CLAUDE_CODE_OAUTH_TOKEN" or not any(w in k.upper() for w in
+                                                        ("TOKEN", "KEY", "PASSWORD", "SECRET", "EMAIL"))}
     run = subprocess.run(cmd, input=text, capture_output=True, text=True, encoding="utf-8",
-                         cwd=config.ROOT, timeout=timeout)
+                         cwd=config.ROOT, timeout=timeout, env=env)
     if run.returncode != 0 and not run.stdout.strip():
-        raise RuntimeError(f"Claude failed: {run.stderr.strip()[:500]}")
+        raise RuntimeError(config.scrub(f"Claude failed: {run.stderr.strip()[:500]}"))
     try:
         out = json.loads(run.stdout)
     except json.JSONDecodeError:

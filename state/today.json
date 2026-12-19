@@ -5,8 +5,8 @@
   "video_makes": 1,
   "morning_tries": 1,
   "reports_sent": true,
-  "stage": "approved",
-  "stage_at": "2026-12-19T17:36:51+05:30",
+  "stage": "posted",
+  "stage_at": "2026-12-19T17:44:55+05:30",
   "lesson": "The 8-second loop reel with the jelly creature under the hydraulic press (about 134% watch, 19.8% skip) clearly beat the others, but it's one reel with 0 shares. Treat it as a hypothesis until the mascot-vs-plain test (Exp 1) has run.",
   "plan": {
     "title": "Tishzo vs the Snow Press",
@@ -63,5 +63,14 @@
     "best_cover_second": 4.5,
     "summary": "A clean, glitch-free loop with worried Tishzo, motion from the start and an unharmed finish, but the squish is mild and the plunger looks like the old hydraulic press."
   },
-  "video_sha": "43c5bad1b106e28836cdcaa75c722dfce79775c7"
+  "video_sha": "43c5bad1b106e28836cdcaa75c722dfce79775c7",
+  "post": {
+    "media_id": "18138446200668868",
+    "permalink": "https://www.instagram.com/reel/DhITY1ourkR/",
+    "timestamp": "2026-12-19T12:14:45+0000"
+  },
+  "crosspost": {
+    "Facebook": "https://www.facebook.com/reel/1955119005932164",
+    "YouTube": "https://youtube.com/shorts/wi_XhTfBQu8"
+  }
 }

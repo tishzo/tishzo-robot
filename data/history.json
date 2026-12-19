@@ -219,5 +219,27 @@
   "followers": {
     "2026-12-19": 1
   },
-  "updated": "2026-12-19T17:27+05:30"
+  "updated": "2026-12-19T17:27+05:30",
+  "robot_posts": {
+    "18138446200668868": {
+      "title": "Tishzo vs the Snow Press",
+      "format": "press",
+      "variable_tested": "New machine and texture: a flat steel plunger pressing Tishzo into a bed of powdery December snow instead of a hydraulic press on bare steel. The mascot, the 8 s loop, tension in frame 1, the big squish at second 5 and the exact-start ending all stay the same as the best formula.",
+      "idea": "Tishzo (a small, glossy, translucent orange jelly-fruit creature, gelatin candy, big round cartoon eyes, tiny mouth) sits in a shallow dark steel tray on a frosty steel table, lightly dusted with fine powdery snow. A flat steel plunger already touches the top of Tishzo, which looks up with worried cartoon eyes. The plunger presses down slowly and steadily. Tishzo bulges at the sides and the snow crunches and squeaks. At about second 5 Tishzo squishes flat into a glossy orange pancake and a soft ring of snow powder puffs outward. Then the plunger lifts, Tishzo wobbles and springs back whole and unharmed, and the powder settles back into place. The last frame matches the first: plunger touching Tishzo's top, worried eyes, same snow. The orange jelly stays clear against the dark tray and the grey backdrop. Locked-off camera, one continuous shot, normal speed.",
+      "hook_text": "Snow crunch vs jelly",
+      "caption": "Satisfying snow press vs jelly fruit ASMR\nThat crunch, then that bounce back 🌨️🍊\nWhat should go under the press next? 👇",
+      "mascot": true,
+      "machine": "snow press plunger",
+      "setting": "frosty steel table",
+      "test_var": null,
+      "test_arm": null,
+      "yt_title": "Jelly creature vs snow press | Satisfying crunch ASMR",
+      "hook_text_present": true,
+      "actual_seconds": 8.04,
+      "crosspost": {
+        "Facebook": "https://www.facebook.com/reel/1955119005932164",
+        "YouTube": "https://youtube.com/shorts/wi_XhTfBQu8"
+      }
+    }
+  }
 }

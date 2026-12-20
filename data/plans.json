@@ -15,16 +15,18 @@
   },
   {
     "date": "2026-12-20",
-    "title": "Tishzo vs the Spinning Pottery Wheel",
+    "title": "Peachy vs the Giant Hydraulic Press",
     "format": "squish",
     "mascot": true,
     "viewer_idea": "",
-    "variable_tested": "mascot_vs_plain, arm A: Tishzo stars and nothing else about the formula changes. The machine (pottery wheel with a side paddle) and the setting are new.",
-    "machine": "pottery wheel",
+    "variable_tested": "mascot_vs_plain, arm A: a new cute face character stars (a glossy peach gummy this time) with the shared cute face style. The machine is now a big hydraulic press, and the middle picture is squished totally flat.",
+    "machine": "hydraulic press",
     "setting": "grey studio",
     "test_var": "mascot_vs_plain",
     "test_arm": "A",
     "stage": "awaiting_images",
-    "feedback": []
+    "feedback": [
+      "awaiting_images: NO New cute character, big hydraulic press, middle picture squished totally flat. More expressive"
+    ]
   }
 ]

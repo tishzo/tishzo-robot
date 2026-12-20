@@ -4,7 +4,7 @@
       "permalink": "https://www.instagram.com/reel/DhD-MsfhgeB/",
       "posted": "2026-12-17T19:52:08+0000",
       "latest": {
-        "age_hours": 67.8,
+        "age_hours": 71.7,
         "views": 187,
         "reach": 154,
         "likes": 3,
@@ -45,7 +45,7 @@
       "permalink": "https://www.instagram.com/reel/Dg-ZaHOP9Y0/",
       "posted": "2026-12-15T15:54:28+0000",
       "latest": {
-        "age_hours": 119.7,
+        "age_hours": 123.7,
         "views": 172,
         "reach": 118,
         "likes": 1,
@@ -103,7 +103,7 @@
       "permalink": "https://www.instagram.com/reel/Dg7vF0ztc-X/",
       "posted": "2026-12-14T15:06:13+0000",
       "latest": {
-        "age_hours": 144.6,
+        "age_hours": 148.5,
         "views": 2011,
         "reach": 1095,
         "likes": 7,
@@ -161,7 +161,7 @@
       "permalink": "https://www.instagram.com/reel/Dg5U07qBj69/",
       "posted": "2026-12-13T16:38:13+0000",
       "latest": {
-        "age_hours": 167.0,
+        "age_hours": 171.0,
         "views": 1373,
         "reach": 1076,
         "likes": 6,
@@ -211,6 +211,23 @@
           "share_rate": 0.0,
           "save_rate": 0.0,
           "like_rate": 0.56
+        },
+        "7d": {
+          "age_hours": 171.0,
+          "views": 1373,
+          "reach": 1076,
+          "likes": 6,
+          "comments": 0,
+          "saved": 0,
+          "shares": 0,
+          "total_interactions": 6,
+          "ig_reels_avg_watch_time": 5364,
+          "ig_reels_video_view_total_time": 5836721,
+          "reels_skip_rate": 43.6,
+          "avg_watch_seconds": 5.36,
+          "share_rate": 0.0,
+          "save_rate": 0.0,
+          "like_rate": 0.56
         }
       },
       "comments": []
@@ -219,7 +236,7 @@
       "permalink": "https://www.instagram.com/reel/DhITY1ourkR/",
       "posted": "2026-12-19T12:14:45+0000",
       "latest": {
-        "age_hours": 27.4,
+        "age_hours": 31.4,
         "views": 238,
         "reach": 176,
         "likes": 0,
@@ -261,9 +278,10 @@
   },
   "followers": {
     "2026-12-19": 1,
-    "2026-12-20": 1
+    "2026-12-20": 1,
+    "2026-12-21": 1
   },
-  "updated": "2026-12-20T21:09+05:30",
+  "updated": "2026-12-21T01:06+05:30",
   "robot_posts": {
     "18138446200668868": {
       "title": "Tishzo vs the Snow Press",

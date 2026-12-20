@@ -1,74 +1,53 @@
 {
-  "date": "2026-12-20",
-  "feedback": [
-    "awaiting_images: NO New cute character, big hydraulic press, middle picture squished totally flat. More expressive",
-    "awaiting_images: NO Press plate has a grid of small holes. Peachy oozes up through the holes as glossy rainbow noodle strands, with a rainbow layered centre. Pastel pink background"
-  ],
-  "image_rounds": 3,
-  "video_makes": 1,
+  "date": "2026-12-21",
+  "feedback": [],
+  "image_rounds": 1,
+  "video_makes": 0,
   "morning_tries": 1,
   "reports_sent": true,
-  "stage": "awaiting_video",
-  "stage_at": "2026-12-20T21:10:55+05:30",
-  "lesson": "The Snow Press reel kept viewers watching (about 82% watch) but didn't hook them early (43.9% skip against the best reel's 19.8%). It's a single reel at 16.5h, so it's only a hypothesis.",
+  "stage": "awaiting_images",
+  "stage_at": "2026-12-21T01:08:41+05:30",
+  "lesson": "The Snow Press reel held viewers (81% watch) but lost 44% of them in the first 3 seconds, so the grey, dark first frame likely needs a bigger, brighter, pastel hook. That is one reel with 176 reach, so it is a hypothesis.",
   "plan": {
-    "title": "Peachy vs the Press Plate of Rainbow Noodles",
+    "title": "Jelly Cube vs the Rainbow Noodle Press",
     "format": "squish",
-    "variable_tested": "mascot_vs_plain, arm A: a new cute face character stars (a glossy peach gummy) with the shared cute face style. The machine is a big hydraulic press with a grid-holed plate, the satisfying moment is rainbow noodle strands oozing through the holes, and the background is soft pastel pink.",
-    "idea": "One continuous locked-off 8-second shot on a soft pastel pink background. Peachy, a small, glossy, squishy peach-gummy candy character, sits on a steel press bed. It has big glossy round eyes with white sparkle highlights, soft pink blush cheeks and a tiny soft mouth. A huge, heavy hydraulic press plate, full of a neat grid of small round holes, is already touching the top of Peachy in frame 1. Peachy looks up with wide, worried cartoon eyes and a wobbling little mouth. The press pushes down slowly and powerfully. Peachy bulges at the sides, then at about second 5 the plate squeezes down and Peachy's glossy peach jelly oozes up through every small hole in the plate as thick, shiny rainbow noodle strands (pink, orange, yellow, mint, blue, lilac) that curl and wiggle upward. Where the body is squeezed, a rainbow-layered centre shows at the edges of the squished jelly. The plate lifts, the noodle strands slide back down through the holes, and Peachy springs back whole and unharmed into its round shape with a happy jiggle. It ends in exactly the starting pose, with the same worried eyes and the plate touching its top.",
-    "mascot": true,
-    "machine": "hydraulic press with a grid-holed plate",
+    "variable_tested": "cute_face_vs_plain, arm B: NO FACE. The star is a plain glossy raspberry jelly cube with no eyes, mouth or blush. The machine (hydraulic press with a holed plate), the pastel pink studio, the rainbow noodle ooze, the 8 s loop and the big squish at second 5 match yesterday's plan. Only the face is removed.",
+    "idea": "Pastel pink studio, locked-off 9:16, one continuous 8 s shot. A glossy translucent raspberry-jelly cube with a smooth, plain surface sits on a brushed steel bed. A faint rainbow-layered core shows inside it. A huge hydraulic press with a grid-holed steel plate already touches the top of the cube in frame 1, and the cube's sides already bulge. 0-2 s: slow, steady, heavy pressure. The cube trembles and bulges, and small glossy beads push into the first holes. 2-4 s: the plate sinks and the jelly climbs into the holes. 4-5.5 s: the big moment. The cube squashes totally flat and spreads wide, and thick glossy noodle strands in three colours (pink, yellow, mint) pour up through the holes. The rainbow-layered centre shows in the flat slab. 5.5-7 s: the plate lifts, the noodles slurp back down through the holes and the jelly wobbles back together. 7-8 s: the cube settles into the exact starting cube, whole and unharmed, with the plate touching its top as in frame 1, so the loop is seamless.",
+    "mascot": false,
+    "machine": "hydraulic press",
     "setting": "pastel pink studio",
-    "yt_title": "Peach gummy jelly noodles through press plate | Satisfying ASMR",
+    "yt_title": "Jelly cube vs hydraulic press rainbow noodles | Satisfying ASMR",
     "viewer_idea": "",
-    "why_it_won": "The owner asked for a specific idea: a press plate with a grid of small holes, peachy jelly oozing up as glossy rainbow noodle strands, a rainbow layered centre and a pastel pink background. This plan follows it exactly. It keeps the proven shape of our best reel (big hydraulic press touching a worried glossy character in frame 1, a huge squish at second 5, a spring-back loop) and adds a strong satisfying texture moment that a stranger understands in one glance.",
-    "start_image_prompt": "Peachy, a small, glossy, squishy peach-gummy candy character with big glossy round eyes with white sparkle highlights, soft pink blush cheeks and a tiny soft mouth, sits in the centre of a heavy brushed-steel hydraulic press bed. Its eyes are wide and worried, looking up, its eyebrows are raised, and its tiny mouth wobbles. A huge, thick, heavy steel press plate with big hydraulic pistons comes from the top. The plate is full of a neat, even grid of small round holes and already touches the top of Peachy. Vertical 9:16, close-up, 85mm lens, shallow depth of field, photorealistic product-commercial footage, soft key light with strong backlight glowing through the translucent peach gummy, subtle subsurface scattering, faint natural film grain, smooth seamless pastel pink studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the character and the press, character centered in the middle third, empty space at the top and bottom edges.",
-    "middle_image_prompt": "The same scene on the pastel pink backdrop: the huge steel hydraulic press plate with its neat grid of small round holes is fully down, squeezing Peachy, the small glossy peach-gummy candy character with big glossy round eyes with white sparkle highlights, soft pink blush cheeks and a tiny soft mouth. Peachy is squashed wide and thin on the steel bed, with the face still visible and cute at the edge, stretched-wide sparkly eyes and a tiny round 'o' mouth in funny cartoon surprise (no pain, no cracks, no leaking). Thick, glossy rainbow noodle strands in pink, orange, yellow, mint, blue and lilac ooze up through every small hole in the plate and curl upward like colourful spaghetti. The squeezed edges of the jelly show a rainbow-layered centre. Vertical 9:16, close-up, 85mm lens, shallow depth of field, photorealistic product-commercial footage, soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, smooth seamless pastel pink studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the character and the press, centered in the middle third, empty space at the top and bottom edges.",
-    "video_prompt": "[0-1s] the huge steel hydraulic press plate with a grid of small round holes is already touching the top of Peachy and starts pushing down at once. Peachy's glossy gummy body trembles, its big sparkly eyes look up wide and worried, and its tiny mouth wobbles. [1-4s] the plate presses down at a steady, heavy, powerful speed. Peachy bulges wider at the sides and its eyes get bigger. [4-5s] the plate slams the last distance down and Peachy is squeezed wide and flat. [5-6s] thick glossy rainbow noodle strands in pink, orange, yellow, mint, blue and lilac ooze up through every hole in the plate, growing long and curling and wiggling, while a rainbow-layered centre shows at the squeezed edges. [6-8s] the plate rises smoothly, the noodle strands slide back down through the holes, and Peachy wobbles and springs back whole and unharmed with a happy jiggle into exactly its starting round shape and position. Its eyes return to the same worried look, and the plate is touching the top of Peachy again, matching the first frame. Smooth seamless pastel pink background throughout. One continuous locked-off shot, normal speed, no cuts. SFX: low hydraulic hum and pump from 0s, a deep heavy press thump at 5s with soft wet squelchy noodle sounds, a glossy jiggle boing at 6-7s.",
-    "hook_text": "Rainbow noodles?!",
-    "caption": "Satisfying hydraulic press vs peach gummy rainbow noodles ASMR\nWatch the jelly ooze out as glossy rainbow strands 🍑🌈\nWhat should go under the press next? 👇",
+    "why_it_won": "It is the only pitch with a brand-new object, so it respects the new-character rule. It runs the clean no-face test on a bright pastel first frame with a big holed press. I cut the noodles to three colours so the AI render stays clear.",
+    "start_image_prompt": "A plump glossy translucent raspberry-red jelly cube with a smooth plain surface and a faint rainbow-layered core glowing inside, sitting on a brushed steel bed. A huge hydraulic press with a grid-holed steel plate is already touching the top of the cube, and the cube's sides bulge slightly under the pressure. Soft pastel pink studio backdrop. Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, brushed steel machine with tiny scratches, clean seamless matte soft pastel pink studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the jelly cube and the machine, cube centered in the middle third, machine entering from the top, empty space at the top and bottom edges.",
+    "middle_image_prompt": "The same glossy raspberry-red jelly cube, now squashed totally flat into a wide shiny slab under the same huge hydraulic press, with its rainbow-layered centre visible along the flattened edges. Dozens of thick glossy jelly noodle strands in pink, yellow and mint pour up through every hole of the grid-holed steel plate. Same brushed steel bed, same soft pastel pink studio backdrop. Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, brushed steel machine with tiny scratches, clean seamless matte soft pastel pink studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the jelly and the machine, jelly centered in the middle third, machine entering from the top, empty space at the top and bottom edges.",
+    "video_prompt": "[0-2s] the hydraulic press plate, already touching the jelly cube, presses down slowly at a steady speed; the glossy translucent jelly trembles and bulges at the sides, and small glossy beads of jelly push into the first holes of the plate. [2-4s] slow, heavy, viscous squish; the plate sinks and the jelly climbs up into the holes of the grid and spreads wide. [4-5s] the cube is squashed totally flat into a wide glossy slab, and thick glossy pink, yellow and mint jelly noodles pour up through every hole of the plate at once, with the rainbow-layered centre visible in the slab. [5-6s] the noodles keep growing in thick glossy strands, then the plate begins to lift. [6-8s] the plate rises until it touches the top of the cube again; the noodles slurp back down through the holes and the jelly wobbles and reforms into exactly its starting cube shape and position, whole and unharmed. Locked-off camera, one continuous shot, normal speed. SFX: low hydraulic hiss under the whole shot, soft wet gelatin squelch with glossy noodle pops at 5s, wet slurp and gentle jelly jiggle wobble at 6-7s. No music, no voices.",
+    "hook_text": "Watch the rainbow noodles",
+    "caption": "Satisfying hydraulic press vs jelly cube rainbow noodles ASMR\nWhat is hiding inside this jelly? 🌈 Wait for the noodles 🍬\nWhat should go under the press next? 👇",
     "hashtags": [
       "#satisfying",
       "#asmr",
       "#hydraulicpress",
-      "#oddlysatisfying",
-      "#gummy"
+      "#jelly",
+      "#oddlysatisfying"
     ],
-    "test_var": "mascot_vs_plain",
-    "test_arm": "A",
+    "test_var": "cute_face_vs_plain",
+    "test_arm": "B",
     "debate": [
       {
         "agent": "Data Agent",
-        "title": "Tishzo vs the Spinning Pottery Wheel"
+        "title": "Jelly Cube vs the Rainbow Noodle Press"
       },
       {
         "agent": "Trend Agent",
-        "title": "Tishzo vs the Kinetic Sand Cutter"
+        "title": "Rainbow Noodle Press: Faceless Jelly Dome"
       },
       {
         "agent": "Viewer Agent",
-        "title": "Tishzo vs the Pasta Roller"
+        "title": "Plain Peach Gummy vs the Rainbow Noodle Press"
       }
     ]
   },
-  "images_sha": "223a0f112d170f06ff639d4bff4e4005fe16b479",
-  "code": "TZ1220-FFC7",
-  "collected_on": "2026-12-20",
-  "actual_seconds": 8.04,
-  "check": {
-    "ok": true,
-    "score": 7,
-    "issues": [
-      "The rainbow noodles hang down from the underside of the plate and drape over Peachy's head. The plan had them oozing up through the holes and curling upward, so the texture moment looks slightly wrong physically.",
-      "At 7.0s the noodles are a blurry, tangled clump at the plate, with motion smear and a sudden change from the neat strands at 6.5s.",
-      "Between 2.5s and 3.0s the framing seems to shift, with the pistons and plate looking different. This reads as a small camera or perspective jump, not a smooth press-down.",
-      "The squish is only moderate. Peachy bulges wide and shorter, but the press barely moves down and Peachy is never squashed totally flat.",
-      "Peachy is orange and looks very close to our previous best orange jelly-fruit character, so it is not strongly distinct.",
-      "The hook text is gone by 3.0s, which is fine, and no banned content appears.",
-      "The loop works. Peachy ends whole, unharmed and worried, with the plate touching its top as in frame 1. It is a close but not exact match, because Peachy looks slightly taller at 7.5s. Motion in the first second is small (a wobble and the eyes looking up) but present."
-    ],
-    "best_cover_second": 5.5,
-    "summary": "A cute, mostly clean reel: worried Peachy gets pressed, rainbow noodles pour out of the plate and a rainbow layered centre shows, then Peachy springs back whole. It loses points for noodles hanging down instead of curling up, a blurry tangle at 7s and a small framing shift around 3s."
-  },
-  "video_sha": "cf2f781a5bee60996adc09271126701258edff1f"
+  "images_sha": "b44218b527c81b1c1662ffa979c7b20c46c651f8",
+  "code": "TZ1221-2701"
 }

@@ -15,9 +15,11 @@
 
 ## Open hypotheses
 - 12-19 data: the 8 s loop reels had watch % ~67% and ~134% and skip 43.6% and 19.8%; the 13-14 s episodes had ~31-62% and skip 40-53%. Short loops look better, but there is no fair test yet, so this is only a hypothesis.
-- 12-20 early read (16.5h, not a checkpoint): Snow Press (new machine, snow bed) got watch ~82% but
-  skip 43.9%, so it holds viewers but hooks them less than the hydraulic press (skip 19.8%). One
-  reel; recheck at 72h. Hypothesis: a bright, high-contrast first frame lowers skip.
+- 12-21 Snow Press 24h (reach 176): watch 81%, skip 44.2%, 0 shares. It holds viewers but hooks
+  them less than the hydraulic press (skip 19.8%). One reel; recheck at 72h. Hypothesis: a bright
+  pastel, high-contrast first frame and an obviously huge machine lower skip (grey/dark setup did not).
+- Owner feedback 12-20: wants a new cute character, a big hydraulic press, a totally flat middle,
+  more expressive faces, a holed press plate with glossy rainbow noodle ooze, pastel pink background.
 - ONE data point: the ~2,008-view reel (jelly creature under a hydraulic press) won because of the
   character, the press, the short single shot, or luck. Test now: cute face vs no face (Exp 1).
 - Tension in the first frame lowers the skip rate (small accounts lose ~2 in 3 plays in 3 s).

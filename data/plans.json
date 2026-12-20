@@ -24,10 +24,24 @@
     "setting": "pastel pink studio",
     "test_var": "mascot_vs_plain",
     "test_arm": "A",
-    "stage": "awaiting_video",
+    "stage": "skipped",
     "feedback": [
       "awaiting_images: NO New cute character, big hydraulic press, middle picture squished totally flat. More expressive",
       "awaiting_images: NO Press plate has a grid of small holes. Peachy oozes up through the holes as glossy rainbow noodle strands, with a rainbow layered centre. Pastel pink background"
     ]
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Jelly Cube vs the Rainbow Noodle Press",
+    "format": "squish",
+    "mascot": false,
+    "viewer_idea": "",
+    "variable_tested": "cute_face_vs_plain, arm B: NO FACE. The star is a plain glossy raspberry jelly cube with no eyes, mouth or blush. The machine (hydraulic press with a holed plate), the pastel pink studio, the rainbow noodle ooze, the 8 s loop and the big squish at second 5 match yesterday's plan. Only the face is removed.",
+    "machine": "hydraulic press",
+    "setting": "pastel pink studio",
+    "test_var": "cute_face_vs_plain",
+    "test_arm": "B",
+    "stage": "awaiting_images",
+    "feedback": []
   }
 ]

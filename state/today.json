@@ -1,77 +1,53 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "feedback": [],
   "image_rounds": 1,
-  "video_makes": 1,
+  "video_makes": 0,
   "morning_tries": 1,
   "reports_sent": true,
-  "stage": "posted",
-  "stage_at": "2026-12-19T17:44:55+05:30",
-  "lesson": "The 8-second loop reel with the jelly creature under the hydraulic press (about 134% watch, 19.8% skip) clearly beat the others, but it's one reel with 0 shares. Treat it as a hypothesis until the mascot-vs-plain test (Exp 1) has run.",
+  "stage": "awaiting_images",
+  "stage_at": "2026-12-20T10:14:38+05:30",
+  "lesson": "The Snow Press reel kept viewers watching (about 82% watch) but didn't hook them early (43.9% skip against the best reel's 19.8%). It's a single reel at 16.5h, so it's only a hypothesis.",
   "plan": {
-    "title": "Tishzo vs the Snow Press",
-    "format": "press",
-    "variable_tested": "New machine and texture: a flat steel plunger pressing Tishzo into a bed of powdery December snow instead of a hydraulic press on bare steel. The mascot, the 8 s loop, tension in frame 1, the big squish at second 5 and the exact-start ending all stay the same as the best formula.",
-    "idea": "Tishzo (a small, glossy, translucent orange jelly-fruit creature, gelatin candy, big round cartoon eyes, tiny mouth) sits in a shallow dark steel tray on a frosty steel table, lightly dusted with fine powdery snow. A flat steel plunger already touches the top of Tishzo, which looks up with worried cartoon eyes. The plunger presses down slowly and steadily. Tishzo bulges at the sides and the snow crunches and squeaks. At about second 5 Tishzo squishes flat into a glossy orange pancake and a soft ring of snow powder puffs outward. Then the plunger lifts, Tishzo wobbles and springs back whole and unharmed, and the powder settles back into place. The last frame matches the first: plunger touching Tishzo's top, worried eyes, same snow. The orange jelly stays clear against the dark tray and the grey backdrop. Locked-off camera, one continuous shot, normal speed.",
+    "title": "Tishzo vs the Spinning Pottery Wheel",
+    "format": "squish",
+    "variable_tested": "mascot_vs_plain, arm A: Tishzo stars and nothing else about the formula changes. The machine (pottery wheel with a side paddle) and the setting are new.",
+    "idea": "One continuous locked-off 8-second shot. Tishzo (a small, glossy, translucent orange jelly-fruit creature, gelatin candy, big round cartoon eyes, tiny mouth) sits in the centre of a wet, glossy, dark slate-blue clay wheel head that turns at a steady normal speed. Tishzo's face stays turned toward the camera. A smooth wide brushed-steel paddle enters from the top and is already touching Tishzo's side in frame 1, and Tishzo looks up at it with worried cartoon eyes. The paddle presses in slowly and steadily. Tishzo stretches into a tall, wobbly column, then at about second 5 it squishes into a wide, flat, glossy orange disc while a ring of water beads flicks outward. The paddle slides away, Tishzo wobbles and springs back whole and unharmed into its round shape, and the last frame matches the first: same spot, same worried eyes, paddle touching its side.",
     "mascot": true,
-    "machine": "snow press plunger",
-    "setting": "frosty steel table",
-    "yt_title": "Jelly creature vs snow press | Satisfying crunch ASMR",
+    "machine": "pottery wheel",
+    "setting": "grey studio",
+    "yt_title": "Jelly creature vs spinning pottery wheel | Satisfying ASMR",
     "viewer_idea": "",
-    "why_it_won": "It keeps our one proven structure (worried Tishzo, a machine touching it in frame 1, a big squish at second 5, an exact-start loop) and changes only the machine and the snow texture. I made the snow a thin powder bed that puffs and settles instead of a block that resets, so the loop is easier to render and the orange jelly stays visible.",
-    "start_image_prompt": "A small, glossy, translucent orange jelly-fruit creature (gelatin candy) with big round cartoon eyes and a tiny mouth, sitting in a shallow dark steel tray lightly covered with fine powdery white snow, looking up with worried cartoon eyes. A flat brushed-steel plunger comes from the top and already touches the top of the creature. Fine snow dust on the tray rim and the frosty steel table. Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, brushed steel machine with tiny scratches, clean seamless matte grey studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the creature and the machine, creature centered in the middle third, machine entering from the top, empty space at the top and bottom edges.",
-    "middle_image_prompt": "The same small, glossy, translucent orange jelly-fruit creature (gelatin candy) with big round cartoon eyes, now squished into a wide flat glossy orange pancake in the same shallow dark steel tray, pressed under the same flat brushed-steel plunger lowered to the bottom of its travel. A soft ring of fine white snow powder puffs outward around the pancake. Same frosty steel table, same light, same camera. Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, brushed steel machine with tiny scratches, clean seamless matte grey studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the creature and the machine, creature centered in the middle third, machine entering from the top, empty space at the top and bottom edges.",
-    "video_prompt": "[0-2s] the steel plunger, already touching the jelly, presses down slowly at a steady speed; the glossy orange jelly trembles and bulges at the sides, its worried eyes wide, and the powdery snow compresses with tiny crunches. [2-5s] slow, heavy, viscous squish; the jelly spreads wider and flatter, glossy and translucent, while the snow packs and squeaks around it. [5-6s] the plunger bottoms out, the jelly is a flat glossy orange pancake and a soft ring of fine snow powder puffs outward. [6-8s] the plunger lifts at a smooth steady speed; the jelly wobbles and reforms into exactly its starting round shape and position, whole and unharmed, the snow powder settles back into its starting layer, and the plunger comes to rest touching the top of the jelly again. SFX: soft snow crunch and squeak from 0-4s, low hydraulic hiss, wet gelatin squelch at 5s, glossy jiggle wobble at 6-7s. No music, no voices.",
-    "hook_text": "Snow crunch vs jelly",
-    "caption": "Satisfying snow press vs jelly fruit ASMR\nThat crunch, then that bounce back 🌨️🍊\nWhat should go under the press next? 👇",
+    "why_it_won": "It scored highest in the debate (18 points, against 17 for the pasta roller and 15 for the sand cutter). It also copies the structure of our best reel: a machine already touching the worried creature in frame 1, a big squish at second 5, and a spring-back. The bright orange creature on dark clay tests our skip-rate idea, and a round creature at the wheel's centre should loop cleanly.",
+    "start_image_prompt": "Tishzo, a small, glossy, translucent orange jelly-fruit creature (gelatin candy) with big round cartoon eyes and a tiny mouth, sits in the centre of a round wet glossy dark slate-blue clay wheel head, its worried eyes looking up. A smooth wide brushed-steel paddle enters from the top and already touches Tishzo's side, with a few tiny water beads on the clay. Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, brushed steel machine with tiny scratches, clean seamless matte grey studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the creature and the machine, creature centered in the middle third, machine entering from the top, empty space at the top and bottom edges.",
+    "middle_image_prompt": "The same scene: Tishzo, a small, glossy, translucent orange jelly-fruit creature (gelatin candy) with big round cartoon eyes, is squished into a wide, flat, glossy orange disc in the centre of the wet glossy dark slate-blue clay wheel head. The smooth wide brushed-steel paddle from the top is pressed against it. A clean ring of tiny water beads flies outward around it. Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, brushed steel machine with tiny scratches, clean seamless matte grey studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the creature and the machine, creature centered in the middle third, machine entering from the top, empty space at the top and bottom edges.",
+    "video_prompt": "[0-1s] the clay wheel head turns at a steady normal speed; the steel paddle is already touching Tishzo's side and pushes in slowly; Tishzo's glossy jelly trembles and its worried cartoon eyes look up at the paddle. [1-4s] the paddle presses at a steady slow speed; the jelly stretches into a tall, wobbly glossy orange column that turns with the wheel; small water beads flick off the wet clay. [4-5s] the column leans and compresses, bulging at the sides. [5-6s] slow, heavy, viscous squish; Tishzo spreads into a wide, flat, glossy orange disc and a clean ring of water beads sprays outward. [6-8s] the paddle slides away; the jelly wobbles and springs back into exactly its starting round shape and position, whole and unharmed; the beads settle and the paddle returns to touch the same spot on its side, matching the first frame. One continuous locked-off shot, normal speed, no cuts. SFX: soft wet clay squeak and low wheel hum from 0s, soft wet gelatin squelch at 5s, glossy jiggle wobble at 6-7s.",
+    "hook_text": "Will it bounce back?",
+    "caption": "Satisfying pottery wheel vs jelly creature ASMR\nWatch the squish and the bounce back 🌀🧡\nWhat should go under the press next? 👇",
     "hashtags": [
       "#satisfying",
       "#asmr",
       "#oddlysatisfying",
       "#jelly",
-      "#hydraulicpress"
+      "#potterywheel"
     ],
+    "test_var": "mascot_vs_plain",
+    "test_arm": "A",
     "debate": [
       {
         "agent": "Data Agent",
-        "title": "Tishzo vs the Rotary Cheese Grater (Snow Drift Loop)"
+        "title": "Tishzo vs the Spinning Pottery Wheel"
       },
       {
         "agent": "Trend Agent",
-        "title": "Tishzo vs the Snow Compactor"
+        "title": "Tishzo vs the Kinetic Sand Cutter"
       },
       {
         "agent": "Viewer Agent",
-        "title": "Tishzo vs the Snow Globe Shaker"
+        "title": "Tishzo vs the Pasta Roller"
       }
     ]
   },
-  "images_sha": "dd1469794edbb330947b70fdd6302ac276449f66",
-  "code": "TZ1219-4DD2",
-  "actual_seconds": 8.04,
-  "check": {
-    "ok": true,
-    "score": 7,
-    "issues": [
-      "The squish is mild. At 4.5-5.0s Tishzo only flattens a little and never becomes the 'flat pancake' in the plan, so the big moment at second 5 is weak.",
-      "The machine looks like a hydraulic press piston with a round plunger disc, not a distinct snow press. The look barely changes from the best formula.",
-      "The camera or machine framing shifts between 2.5s and 3.0s. The plunger rises and the background changes, which reads as a slight jump, not smooth motion.",
-      "The hook text disappears after 2.5s. Hook words only in the first seconds is fine.",
-      "At 4.5s the snow puff is a spray of particles in front of the jelly, not a soft ring. It also briefly hides the face and looks a bit noisy.",
-      "The last frame (7.5s) matches the first closely, so the loop works. The plunger and jelly are back in the start position and Tishzo is whole and unharmed."
-    ],
-    "best_cover_second": 4.5,
-    "summary": "A clean, glitch-free loop with worried Tishzo, motion from the start and an unharmed finish, but the squish is mild and the plunger looks like the old hydraulic press."
-  },
-  "video_sha": "43c5bad1b106e28836cdcaa75c722dfce79775c7",
-  "post": {
-    "media_id": "18138446200668868",
-    "permalink": "https://www.instagram.com/reel/DhITY1ourkR/",
-    "timestamp": "2026-12-19T12:14:45+0000"
-  },
-  "crosspost": {
-    "Facebook": "https://www.facebook.com/reel/1955119005932164",
-    "YouTube": "https://youtube.com/shorts/wi_XhTfBQu8"
-  },
-  "collected_on": "2026-12-19"
+  "images_sha": "0e4f0c6355dc3173fe28b1ef970537122c780ad8",
+  "code": "TZ1220-C3E4"
 }

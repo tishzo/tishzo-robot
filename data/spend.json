@@ -17,6 +17,18 @@
       "what": "video raw.mp4",
       "usd": 0.56,
       "inr": 50.4
+    },
+    {
+      "at": "2026-12-20T10:14+05:30",
+      "what": "image start.jpg",
+      "usd": 0.0504,
+      "inr": 4.54
+    },
+    {
+      "at": "2026-12-20T10:14+05:30",
+      "what": "image middle.jpg",
+      "usd": 0.0504,
+      "inr": 4.54
     }
   ]
 }

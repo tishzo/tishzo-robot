@@ -12,5 +12,19 @@
     "test_arm": null,
     "stage": "posted",
     "feedback": []
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Tishzo vs the Spinning Pottery Wheel",
+    "format": "squish",
+    "mascot": true,
+    "viewer_idea": "",
+    "variable_tested": "mascot_vs_plain, arm A: Tishzo stars and nothing else about the formula changes. The machine (pottery wheel with a side paddle) and the setting are new.",
+    "machine": "pottery wheel",
+    "setting": "grey studio",
+    "test_var": "mascot_vs_plain",
+    "test_arm": "A",
+    "stage": "awaiting_images",
+    "feedback": []
   }
 ]

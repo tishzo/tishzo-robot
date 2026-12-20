@@ -5,11 +5,11 @@
     "awaiting_images: NO Press plate has a grid of small holes. Peachy oozes up through the holes as glossy rainbow noodle strands, with a rainbow layered centre. Pastel pink background"
   ],
   "image_rounds": 3,
-  "video_makes": 0,
+  "video_makes": 1,
   "morning_tries": 1,
   "reports_sent": true,
-  "stage": "awaiting_images",
-  "stage_at": "2026-12-20T18:59:06+05:30",
+  "stage": "awaiting_video",
+  "stage_at": "2026-12-20T21:10:55+05:30",
   "lesson": "The Snow Press reel kept viewers watching (about 82% watch) but didn't hook them early (43.9% skip against the best reel's 19.8%). It's a single reel at 16.5h, so it's only a hypothesis.",
   "plan": {
     "title": "Peachy vs the Press Plate of Rainbow Noodles",
@@ -52,5 +52,23 @@
     ]
   },
   "images_sha": "223a0f112d170f06ff639d4bff4e4005fe16b479",
-  "code": "TZ1220-40B2"
+  "code": "TZ1220-FFC7",
+  "collected_on": "2026-12-20",
+  "actual_seconds": 8.04,
+  "check": {
+    "ok": true,
+    "score": 7,
+    "issues": [
+      "The rainbow noodles hang down from the underside of the plate and drape over Peachy's head. The plan had them oozing up through the holes and curling upward, so the texture moment looks slightly wrong physically.",
+      "At 7.0s the noodles are a blurry, tangled clump at the plate, with motion smear and a sudden change from the neat strands at 6.5s.",
+      "Between 2.5s and 3.0s the framing seems to shift, with the pistons and plate looking different. This reads as a small camera or perspective jump, not a smooth press-down.",
+      "The squish is only moderate. Peachy bulges wide and shorter, but the press barely moves down and Peachy is never squashed totally flat.",
+      "Peachy is orange and looks very close to our previous best orange jelly-fruit character, so it is not strongly distinct.",
+      "The hook text is gone by 3.0s, which is fine, and no banned content appears.",
+      "The loop works. Peachy ends whole, unharmed and worried, with the plate touching its top as in frame 1. It is a close but not exact match, because Peachy looks slightly taller at 7.5s. Motion in the first second is small (a wobble and the eyes looking up) but present."
+    ],
+    "best_cover_second": 5.5,
+    "summary": "A cute, mostly clean reel: worried Peachy gets pressed, rainbow noodles pour out of the plate and a rainbow layered centre shows, then Peachy springs back whole. It loses points for noodles hanging down instead of curling up, a blurry tangle at 7s and a small framing shift around 3s."
+  },
+  "video_sha": "cf2f781a5bee60996adc09271126701258edff1f"
 }

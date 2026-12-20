@@ -15,6 +15,11 @@
   roller, giant crusher, heavy stamping machine), never a small hand tool (spatula, paddle, spoon).
   The MIDDLE picture must look completely different from START: the character squished totally flat
   or spread wide. A stranger must understand it in one glance.
+- **Truly satisfying, not just flat**: every reel needs ONE strong satisfying texture moment, e.g. the
+  jelly oozing up through a grid of holes in the press plate as glossy colourful noodle strands; a
+  hidden rainbow-layered or glitter-filled centre revealed; a crunchy sugar shell cracking into
+  shiny pieces; thick glossy drips. Simply going flat like a pancake is NOT enough. Use a soft
+  colourful pastel background (not plain grey) so the reel pops in the feed.
 - **Every reel loops seamlessly**: it ends in exactly the same position as it starts (the jelly squishes,
   bursts or stretches, then wobbles/reforms back; a pressed thing springs back; a new identical one drops
   into place). Big satisfying moment around second 5; back to the start by second 8. No calm or frozen

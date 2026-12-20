@@ -222,7 +222,7 @@ def apply_test(plan: dict, test: dict) -> dict:
     """Stamp the test arm on the plan (also after a revise), so the numbers can be compared later."""
     if test:
         plan["test_var"], plan["test_arm"] = test["test_var"], test["test_arm"]
-        if test["test_arm"] == "B" and test["test_var"] == "mascot_vs_plain":
+        if test["test_arm"] == "B" and test["test_var"] in ("mascot_vs_plain", "cute_face_vs_plain"):
             plan["mascot"] = False
     return plan
 
@@ -238,8 +238,8 @@ def debate() -> dict:
         slot = ("EXPLORE day: try something new (a different character, object or satisfying action) "
                 "while keeping the loop and the first-second tension.")
     else:
-        slot = ("MASCOT day: the reel MUST star Tishzo (see rules) facing a new machine. Do not reuse a "
-                "machine from the last 3 reels. Every few days also change the setting or texture "
+        slot = ("CUTE day: the reel MUST star a NEW cute character (see rules) facing a big new machine. "
+                "Do not reuse a character from the last 7 reels or a machine from the last 3. Every few days also change the setting or texture "
                 "(frosty steel table, honey drip, slime vat, candy-shop counter, December snow). "
                 "Avoid plain glass-fruit cutting, lava eating and keyboard ASMR.")
     context = dict(date=config.today_str(), playbook=config.PLAYBOOK.read_text(encoding="utf-8"),

@@ -28,7 +28,7 @@ AND the last frame, MIDDLE = the big satisfying moment). The video model animate
   only the creature and the machine, creature centered in the middle third, machine entering from
   the top, empty space at the top and bottom edges."
 - START must tell the whole story to a stranger in one glance: the machine already touching the
-  creature (or one finger-width away) and, on mascot days, its worried eyes looking up at it. It must
+  creature (or one finger-width away) and, on cute-face days, its worried sparkly eyes looking up at it. It must
   also be a pose the action can return to.
 - video_prompt uses time stamps and precise physical words (name the material, the speed, how it
   bends; never "morphs", "transforms" or "suddenly"). Pattern:

@@ -13,7 +13,7 @@ Recent reels and numbers:
 {{history}}
 ```
 
-Ideas used in the last 14 days (do not copy one exactly; repeating the Tishzo mascot FORMAT with a new
+Ideas used in the last 14 days (do not copy one exactly; repeating the cute-character FORMAT with a NEW character and a new
 machine, setting or texture is good; do not reuse a machine from the last 3 reels unless today's slot
 says to repeat yesterday's):
 {{recent}}

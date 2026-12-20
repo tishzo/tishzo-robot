@@ -1,9 +1,9 @@
 {
-  "name": "mascot_vs_plain",
+  "name": "cute_face_vs_plain",
   "start": "2026-12-20",
   "end": "2027-01-02",
   "arms": {
-    "A": "MASCOT: star Tishzo, the jelly-fruit creature with big cartoon eyes (see rules)",
-    "B": "PLAIN: the same glossy translucent orange jelly fruit with NO face, NO eyes, NO mouth, same size and colour"
+    "A": "CUTE FACE: a NEW cute food or candy character with the shared cute face style (sparkly eyes, blush, tiny mouth; see rules)",
+    "B": "NO FACE: the same kind of glossy squishy food or candy object with NO face, NO eyes, NO mouth"
   }
 }

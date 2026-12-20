@@ -29,7 +29,7 @@ Do two things with your file tools:
 2. Update `playbook.md` (keep its four sections: Proven rules, Failed ideas, Open hypotheses,
    Current best formula). Only move something to "Proven rules" after a fair test: at least 5 reels with it vs 5 without
    (same test_var, arms A and B), the winner better on median watch_pct AND median skip rate, and
-   winning at least 4 of 5 matched pairs. One hit reel is never proof. Never mark the Tishzo mascot
+   winning at least 4 of 5 matched pairs. One hit reel is never proof. Never mark the cute-face
    format as failed because of one weak reel.
    Keep it under 500 words. Do not edit any other file.
 

@@ -19,17 +19,17 @@
   skip 43.9%, so it holds viewers but hooks them less than the hydraulic press (skip 19.8%). One
   reel; recheck at 72h. Hypothesis: a bright, high-contrast first frame lowers skip.
 - ONE data point: the ~2,008-view reel (jelly creature under a hydraulic press) won because of the
-  character, the press, the short single shot, or luck. Test now: mascot vs plain jelly (Exp 1).
+  character, the press, the short single shot, or luck. Test now: cute face vs no face (Exp 1).
 - Tension in the first frame lowers the skip rate (small accounts lose ~2 in 3 plays in 3 s).
 - Seamless loops raise watch % through replays.
 - Hook text in the first 2.6 s lowers the skip rate (Exp 4).
 - The big squish at ~3-4 s holds more viewers than at ~5 s (Exp 3).
-- A named recurring mascot turns viewers into followers (watch follows per reel).
+- A cute face (same style, new character daily) turns viewers into followers (watch follows per reel).
 - A weekly YouTube compilation gains more subscribers than daily Shorts alone (Exp 2).
 
 ## Current best formula
-One continuous 8-second loop, 9:16, locked-off camera. Tishzo (a small glossy translucent orange
-jelly-fruit creature, gelatin candy, big cartoon eyes) meets a new machine. The machine already
-touches it in frame 1, slow steady pressure, the big squish around second 5, then it wobbles back
-whole and unharmed to exactly the starting pose by second 8. Sound: close-mic ASMR foley only, no
-music, no voices. On test days follow the test slot; otherwise about 4 in 5 reels star Tishzo.
+One continuous 8-second loop, 9:16, locked-off camera. A NEW cute squishy food or candy character every
+day (shared face style: sparkly eyes, pink blush, tiny mouth) meets a BIG heavy machine. The machine
+already touches it in frame 1, slow steady pressure, the big squish around second 5 (totally flat), then
+it wobbles back whole and unharmed to exactly the starting pose by second 8. Sound: close-mic ASMR foley
+only, no music, no voices. On test days follow the test slot.

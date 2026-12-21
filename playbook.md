@@ -14,10 +14,11 @@
   2 posts a day (no proof, over budget).
 
 ## Open hypotheses
-- 12-19 data: the 8 s loop reels had watch % ~67% and ~134% and skip 43.6% and 19.8%; the 13-14 s episodes had ~31-62% and skip 40-53%. Short loops look better, but there is no fair test yet, so this is only a hypothesis.
+- 12-19 data: the 8 s loop reels had watch % ~67% and ~134% and skip 43.6% and 19.8%; the 13-14 s episodes had ~31-62% and skip 40-53%. At 72h the 12-17 episode (~62%, 40.8%, 1 share of 154) was close to the 8 s 12-13 loop (~67%, 43.6%), so length alone does not explain the best reel. Short loops may look better, but there is no fair test yet, so this is only a hypothesis.
 - 12-21 Snow Press 24h (reach 176): watch 81%, skip 44.2%, 0 shares. It holds viewers but hooks
   them less than the hydraulic press (skip 19.8%). One reel; recheck at 72h. Hypothesis: a bright
   pastel, high-contrast first frame and an obviously huge machine lower skip (grey/dark setup did not).
+- Exp 1 (cute face vs no face): no result yet. The 12-21 no-face reel was skipped; keep pairs matched.
 - Owner feedback 12-20: wants a new cute character, a big hydraulic press, a totally flat middle,
   more expressive faces, a holed press plate with glossy rainbow noodle ooze, pastel pink background.
 - ONE data point: the ~2,008-view reel (jelly creature under a hydraulic press) won because of the

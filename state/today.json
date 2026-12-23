@@ -5,8 +5,8 @@
   "video_makes": 0,
   "morning_tries": 1,
   "reports_sent": true,
-  "stage": "awaiting_images",
-  "stage_at": "2026-12-23T16:12:10+05:30",
+  "stage": "skipped",
+  "stage_at": "2026-12-23T23:28:48+05:30",
   "lesson": "**Most important lesson (from one reel, so still a hypothesis):** Snow Press kept viewers watching (81% of the loop) but lost 44% in the first 3 seconds (the best reel lost 20%), so the next first frame needs a bright pastel background, an obviously huge press and an expressive character.",
   "plan": {
     "title": "Cherry Dome vs the Rainbow Noodle Stamper",
@@ -49,5 +49,6 @@
     ]
   },
   "images_sha": "844ebd5f4551f5fbbb17ee7ac49e34cc965785e3",
-  "code": "TZ1223-E2D9"
+  "code": "TZ1223-E2D9",
+  "collected_on": "2026-12-23"
 }

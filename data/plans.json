@@ -57,5 +57,19 @@
     "test_arm": "B",
     "stage": "skipped",
     "feedback": []
+  },
+  {
+    "date": "2026-12-23",
+    "title": "Cherry Dome vs the Rainbow Noodle Stamper",
+    "format": "squish",
+    "mascot": true,
+    "viewer_idea": "",
+    "variable_tested": "cute_face_vs_plain, arm A: CUTE FACE. A new cherry jelly dome with sparkly eyes, pink blush and a tiny mouth, identified by a small flat leaf and stem. The stamping machine, pastel mint studio, holed-plate rainbow noodle ooze, 8 s loop, pressure from frame 1 and flat squish at second 5 match the 12-22 plan. That reel was skipped, so there is no posted no-face partner yet.",
+    "machine": "stamping machine",
+    "setting": "pastel mint studio",
+    "test_var": "cute_face_vs_plain",
+    "test_arm": "A",
+    "stage": "awaiting_images",
+    "feedback": []
   }
 ]

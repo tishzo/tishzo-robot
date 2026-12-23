@@ -1,54 +1,53 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "feedback": [],
   "image_rounds": 1,
   "video_makes": 0,
   "morning_tries": 1,
   "reports_sent": true,
-  "stage": "skipped",
-  "stage_at": "2026-12-22T23:32:27+05:30",
-  "lesson": "Both files are written: today's report card and the playbook update. Nothing was promoted to a proven rule.\n\n**Most important lesson:** the best reel's edge isn't explained by short length alone, since the 72h story episode nearly matched the other 8-second loop, so the next thing to test fairly is the first frame and character, and yesterday's skipped no-face reel means that test has no result yet (hypothesis; weak data).",
+  "stage": "awaiting_images",
+  "stage_at": "2026-12-23T16:12:10+05:30",
+  "lesson": "**Most important lesson (from one reel, so still a hypothesis):** Snow Press kept viewers watching (81% of the loop) but lost 44% in the first 3 seconds (the best reel lost 20%), so the next first frame needs a bright pastel background, an obviously huge press and an expressive character.",
   "plan": {
-    "title": "Strawberry Jelly Dome vs the Rainbow Noodle Stamper",
+    "title": "Cherry Dome vs the Rainbow Noodle Stamper",
     "format": "squish",
-    "variable_tested": "cute_face_vs_plain, arm B: NO FACE. The star is a glossy strawberry-red jelly dome with no eyes, mouth or blush. The 8 s loop, pressure from frame 1, holed-plate noodle ooze and flat squish at second 5 stay the same. The machine (stamping machine) and setting (pastel mint studio) are new, as today's slot requires, so compare this only with a face reel using the same setup.",
-    "idea": "One locked-off 9:16 shot, seen slightly from above, in a pastel mint studio. A plain glossy strawberry-red jelly dome sits under a huge brushed steel stamping machine whose head is a wide plate with a grid of large round holes. The plate is already pressing into the dome in the first frame. It sinks steadily while the sides bulge, and short thick rainbow noodle tips push up through the holes. At second 5 the jelly is totally flat, spreading far beyond the plate, with a crown of glossy rainbow noodles on top. The plate then lifts, the noodles sink back down through the holes, and the dome wobbles back whole into exactly the opening pose.",
-    "mascot": false,
+    "variable_tested": "cute_face_vs_plain, arm A: CUTE FACE. A new cherry jelly dome with sparkly eyes, pink blush and a tiny mouth, identified by a small flat leaf and stem. The stamping machine, pastel mint studio, holed-plate rainbow noodle ooze, 8 s loop, pressure from frame 1 and flat squish at second 5 match the 12-22 plan. That reel was skipped, so there is no posted no-face partner yet.",
+    "idea": "One locked-off 8-second shot in a pastel mint studio. A huge steel stamping machine with a grid of round holes in its thick plate already presses on a glossy cherry-red jelly dome with a cute worried face. The plate pushes down slowly, the dome bulges wide, and at second 5 it is totally flat as rainbow noodle strands stream up through every hole. The face stays visible on the thick front rim, just outside the plate. The plate then lifts, the strands slide back down, and the dome wobbles back whole into exactly its first pose.",
+    "mascot": true,
     "machine": "stamping machine",
     "setting": "pastel mint studio",
-    "yt_title": "Strawberry jelly vs stamping machine | Satisfying ASMR",
+    "yt_title": "Cherry jelly vs stamping machine | Satisfying noodle squish ASMR",
     "viewer_idea": "",
-    "why_it_won": "It has the clearest setup, a giant holed plate already squashing a bright red jelly, and one easy-to-read payoff: rainbow noodles. I dropped the leafy top and hidden layers so the loop has a better chance of coming out clean, and used a steel head so the red jelly stands out.",
-    "start_image_prompt": "Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, locked-off camera angled slightly downward. A plump glossy translucent strawberry-red jelly dome with a completely smooth, uniform surface sits on a pale cream tabletop. A huge heavy brushed steel stamping machine with tiny scratches enters from the top: a thick piston holding a wide flat steel plate drilled with a neat grid of large round holes. The plate is already pressing into the top of the dome, which is clearly dented, with its sides bulging outward and small rounded bumps of jelly rising into the holes. Single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, clean seamless matte pastel mint studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the jelly dome and the machine, jelly dome centered in the middle third, machine entering from the top, empty space at the top and bottom edges.",
-    "middle_image_prompt": "Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, locked-off camera angled slightly downward. The same huge heavy brushed steel stamping machine with tiny scratches, its thick piston and wide flat plate with a neat grid of large round holes, is pressed all the way down to the pale cream tabletop. The same glossy translucent strawberry-red jelly is squished totally flat into a very wide thin glossy disc that spreads far out beyond all edges of the plate. Short thick glossy noodle strands in bright pink, orange, yellow, green, blue and purple stand up through every hole and curl over, forming a dense colourful crown on top of the plate. Single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, clean seamless matte pastel mint studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the jelly and the machine, jelly centered in the middle third, machine entering from the top, empty space at the top and bottom edges.",
-    "video_prompt": "One continuous locked-off shot at normal speed. [0-2s] The steel plate, already touching the strawberry-red jelly dome, presses down slowly at a steady speed; the jelly trembles, dents deeper and bulges at the sides. [2-4s] A slow, heavy, viscous squish; the jelly swells outward and thick glossy rainbow noodle tips push up through the round holes. [4-6s] The plate reaches the tabletop at 5s; the jelly spreads totally flat and wide beyond the plate while dense rainbow noodle strands rise through every hole and curl over. [6-7s] The plate lifts steadily; the noodle strands slide smoothly back down through the holes into the jelly. [7-8s] The elastic jelly draws inward, rises with one soft wobble into exactly its starting dome shape, and the plate settles into exactly its starting position, matching the first frame. SFX: low hydraulic hiss from 0s, soft wet gelatin squelch with tiny noodle squeaks from 3s to 5s, bouncy jiggle wobble at 7s.",
+    "why_it_won": "It changes the least from the 12-22 plan, mainly adding the cute face, and has one clear payoff with fewer moving parts than the other pitches. A worried face under a big machine resembles our best reel, but that is only one reel, so it is a bet and not a proven rule.",
+    "start_image_prompt": "Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, brushed steel machine with tiny scratches, clean seamless matte pastel mint studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the creature and the machine, creature centered in the middle third, machine entering from the top, empty space at the top and bottom edges. Camera at the front, slightly above the creature's eye level. The creature is a plump, glossy, translucent cherry-red jelly dome candy resting on a smooth pastel mint base, with a small flat green candy leaf and short stem on its upper front. It has big round glossy eyes with white sparkle highlights looking up worriedly at the machine, soft pink blush cheeks and a tiny soft mouth, all set low on its front. A huge, heavy stamping machine fills the upper frame, with thick steel pistons and a thick flat steel plate pierced by a neat grid of round holes. The plate already touches the top of the dome, making a slight soft dent.",
+    "middle_image_prompt": "Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, brushed steel machine with tiny scratches, clean seamless matte pastel mint studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the creature and the machine, creature centered in the middle third, machine entering from the top, empty space at the top and bottom edges. Camera at the front, slightly above the creature's eye level. The same huge stamping machine with its thick steel grid-holed plate is pressed low over the same cherry-red jelly candy, which is squished totally flat into a very wide, glossy slab on the smooth pastel mint base, spreading far beyond both sides of the plate. Its thick rounded front rim sits just in front of the plate, showing the same big sparkly eyes, pink blush and tiny round mouth, whole and cute, with the small green candy leaf beside them. Dozens of thick, glossy rainbow jelly noodle strands in pink, orange, yellow, mint and blue stream up through every hole and curl over the top of the plate.",
+    "video_prompt": "One continuous shot, locked-off camera, normal speed. [0-2s] The steel stamping plate, already touching the cherry-red jelly dome, presses down slowly at a steady speed; the jelly trembles and bulges at the sides while its sparkly eyes look up, worried. [2-4s] Slow, heavy, viscous squish; the dome spreads wider, its front rim with the face slides forward just clear of the plate edge, its mouth rounds into a small 'o', and the first rainbow jelly noodle tips rise through the holes. [4-5.5s] The plate reaches its lowest point; the jelly lies totally flat and wide, and thick glossy rainbow noodle strands stream up through every hole, while the face stays clear on the front rim. [5.5-7s] The plate lifts steadily; the soft noodle strands slide smoothly back down through the holes into the jelly. [7-8s] The jelly springs up with a gentle wobble into exactly its starting dome shape and position, whole and unharmed, the plate resting on its top and the eyes looking up exactly as in the first frame. SFX: low hydraulic hiss at 0s, sticky wet gelatin squelch from 3s to 5s, soft glossy jiggle wobble at 7s. No music, no voices.",
     "hook_text": "",
-    "caption": "Satisfying stamping press vs strawberry jelly ASMR\nWait for the rainbow to come through every hole 🍓🌈\nWhat should go under the stamper next? 👇",
+    "caption": "Satisfying stamping machine vs cherry jelly ASMR\nWait for the rainbow noodles 🍒🌈\nWhat should go under the stamper next? 👇",
     "hashtags": [
       "#satisfying",
       "#asmr",
       "#oddlysatisfying",
       "#jelly",
-      "#hydraulicpress"
+      "#squish"
     ],
     "test_var": "cute_face_vs_plain",
-    "test_arm": "B",
+    "test_arm": "A",
     "debate": [
       {
         "agent": "Data Agent",
-        "title": "Strawberry Gummy vs the Rainbow Stamper"
+        "title": "Cherry Dome vs the Rainbow Noodle Stamper"
       },
       {
         "agent": "Trend Agent",
-        "title": "Winter Berry Jelly vs the Giant Roller"
+        "title": "Cherry Pudding vs the Noodle Stamper"
       },
       {
         "agent": "Viewer Agent",
-        "title": "Strawberry Jelly Dome vs Rainbow Noodle Stamper"
+        "title": "Mango Pudding vs the Noodle Stamper"
       }
     ]
   },
-  "images_sha": "1192d76f864a8f42913a90f8b5b9e168db6e6582",
-  "code": "TZ1222-11C6",
-  "collected_on": "2026-12-22"
+  "images_sha": "844ebd5f4551f5fbbb17ee7ac49e34cc965785e3",
+  "code": "TZ1223-E2D9"
 }

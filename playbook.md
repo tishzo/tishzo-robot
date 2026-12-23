@@ -14,15 +14,17 @@
   2 posts a day (no proof, over budget).
 
 ## Open hypotheses
-- 12-19 data: the 8 s loop reels had watch % ~67% and ~134% and skip 43.6% and 19.8%; the 13-14 s episodes had ~31-62% and skip 40-53%. At 72h the 12-17 episode (~62%, 40.8%, 1 share of 154) was close to the 8 s 12-13 loop (~67%, 43.6%), so length alone does not explain the best reel. Short loops may look better, but there is no fair test yet, so this is only a hypothesis.
-- 12-21 Snow Press 24h (reach 176): watch 81%, skip 44.2%, 0 shares. It holds viewers but hooks
-  them less than the hydraulic press (skip 19.8%). One reel; recheck at 72h. Hypothesis: a bright
-  pastel, high-contrast first frame and an obviously huge machine lower skip (grey/dark setup did not).
+- 8 s loops may beat 13-14 s episodes (watch ~67-134% vs ~31-62%), but the 12-17 episode was close
+  to the 12-13 loop at 72h, so length alone does not explain the best reel.
+- 12-19 Snow Press, 72h (reach 176): watch 81%, skip 44.2%, 0 shares, unchanged from 24h. It held
+  viewers but hooked them far less than the hydraulic press (skip 19.8%). One reel. Hypothesis: a
+  bright pastel, high-contrast first frame and an obviously huge machine lower skip.
+- A strong texture moment (noodle ooze, hidden filling, shell crack) earns more shares and saves
+  than going flat alone.
 - Exp 1 (cute face vs no face): no result yet. The 12-21 no-face reel was skipped; keep pairs matched.
-- Owner feedback 12-20: wants a new cute character, a big hydraulic press, a totally flat middle,
-  more expressive faces, a holed press plate with glossy rainbow noodle ooze, pastel pink background.
-- ONE data point: the ~2,008-view reel (jelly creature under a hydraulic press) won because of the
-  character, the press, the short single shot, or luck. Test now: cute face vs no face (Exp 1).
+- Owner wants: new cute character, big press, totally flat middle, expressive face, holed plate
+  with rainbow noodle ooze, pastel pink.
+- The best reel (~2,008 views) may owe its result to the character, press, single shot or luck.
 - Tension in the first frame lowers the skip rate (small accounts lose ~2 in 3 plays in 3 s).
 - Seamless loops raise watch % through replays.
 - Hook text in the first 2.6 s lowers the skip rate (Exp 4).
@@ -34,5 +36,5 @@
 One continuous 8-second loop, 9:16, locked-off camera. A NEW cute squishy food or candy character every
 day (shared face style: sparkly eyes, pink blush, tiny mouth) meets a BIG heavy machine. The machine
 already touches it in frame 1, slow steady pressure, the big squish around second 5 (totally flat), then
-it wobbles back whole and unharmed to exactly the starting pose by second 8. Sound: close-mic ASMR foley
-only, no music, no voices. On test days follow the test slot.
+it wobbles back whole and unharmed to exactly the starting pose by second 8. Soft pastel background and one strong
+texture moment (page rules). Sound: close-mic ASMR foley only, no music, no voices. On test days follow the test slot.

@@ -71,5 +71,19 @@
     "test_arm": "A",
     "stage": "skipped",
     "feedback": []
+  },
+  {
+    "date": "2026-12-24",
+    "title": "Blueberry Mochi vs the Rainbow Noodle Roller",
+    "format": "squish",
+    "mascot": true,
+    "viewer_idea": "",
+    "variable_tested": "cute_face_vs_plain, arm A: CUTE FACE, on a new blueberry mochi. The machine (giant holed roller) and setting (pastel butter-yellow studio) are new, as today's slot requires. The 8 s loop, pressure from frame 1, rainbow noodle ooze and flat squish at second 5 are unchanged. It has no posted no-face partner yet, so it can't answer the face question on its own.",
+    "machine": "giant holed roller",
+    "setting": "butter-yellow studio",
+    "test_var": "cute_face_vs_plain",
+    "test_arm": "A",
+    "stage": "awaiting_images",
+    "feedback": []
   }
 ]

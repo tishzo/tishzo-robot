@@ -21,7 +21,8 @@
   bright pastel, high-contrast first frame and an obviously huge machine lower skip.
 - A strong texture moment (noodle ooze, hidden filling, shell crack) earns more shares and saves
   than going flat alone.
-- Exp 1 (cute face vs no face): no result yet. The 12-21 no-face reel was skipped; keep pairs matched.
+- Exp 1 (cute face vs no face, ends 01-02): no result yet. No reel after 12-19 is in the data (12-24).
+  5+5 needs a post every day from 12-24, or a later end date. Keep pairs matched.
 - Owner wants: new cute character, big press, totally flat middle, expressive face, holed plate
   with rainbow noodle ooze, pastel pink.
 - The best reel (~2,008 views) may owe its result to the character, press, single shot or luck.

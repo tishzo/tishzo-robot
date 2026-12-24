@@ -1,54 +1,53 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "feedback": [],
   "image_rounds": 1,
   "video_makes": 0,
   "morning_tries": 1,
   "reports_sent": true,
-  "stage": "skipped",
-  "stage_at": "2026-12-23T23:28:48+05:30",
-  "lesson": "**Most important lesson (from one reel, so still a hypothesis):** Snow Press kept viewers watching (81% of the loop) but lost 44% in the first 3 seconds (the best reel lost 20%), so the next first frame needs a bright pastel background, an obviously huge press and an expressive character.",
+  "stage": "awaiting_images",
+  "stage_at": "2026-12-24T16:19:44+05:30",
+  "lesson": "Today's report card and the playbook note on the face test are written; I'm giving you the one-line lesson now.\n\nThe most important lesson: no reel after 12-19 appears in the numbers, so post one every day from today, because the face test needs all 10 days through 01-02 to get its 5 vs 5.",
   "plan": {
-    "title": "Cherry Dome vs the Rainbow Noodle Stamper",
+    "title": "Blueberry Mochi vs the Rainbow Noodle Roller",
     "format": "squish",
-    "variable_tested": "cute_face_vs_plain, arm A: CUTE FACE. A new cherry jelly dome with sparkly eyes, pink blush and a tiny mouth, identified by a small flat leaf and stem. The stamping machine, pastel mint studio, holed-plate rainbow noodle ooze, 8 s loop, pressure from frame 1 and flat squish at second 5 match the 12-22 plan. That reel was skipped, so there is no posted no-face partner yet.",
-    "idea": "One locked-off 8-second shot in a pastel mint studio. A huge steel stamping machine with a grid of round holes in its thick plate already presses on a glossy cherry-red jelly dome with a cute worried face. The plate pushes down slowly, the dome bulges wide, and at second 5 it is totally flat as rainbow noodle strands stream up through every hole. The face stays visible on the thick front rim, just outside the plate. The plate then lifts, the strands slide back down, and the dome wobbles back whole into exactly its first pose.",
+    "variable_tested": "cute_face_vs_plain, arm A: CUTE FACE, on a new blueberry mochi. The machine (giant holed roller) and setting (pastel butter-yellow studio) are new, as today's slot requires. The 8 s loop, pressure from frame 1, rainbow noodle ooze and flat squish at second 5 are unchanged. It has no posted no-face partner yet, so it can't answer the face question on its own.",
+    "idea": "One locked-off 8 s shot in a soft butter-yellow studio. A plump, glossy, deep-blue blueberry jelly mochi with big sparkly eyes, pink blush and a tiny mouth sits on a brushed steel plate. A huge, heavy steel roller drum covered in round holes hangs from a thick steel frame and already dents the top of the mochi, which looks up, worried. The turning drum lowers slowly and steadily. At second 5 the mochi is totally flat and spread wide, with its face still clear on the front part that fans out toward the camera, while thick rainbow noodle strands curl out of the holes. Then the drum lifts, the strands slide back, and the mochi wobbles up whole and unharmed into exactly its starting pose.",
     "mascot": true,
-    "machine": "stamping machine",
-    "setting": "pastel mint studio",
-    "yt_title": "Cherry jelly vs stamping machine | Satisfying noodle squish ASMR",
+    "machine": "giant holed roller",
+    "setting": "butter-yellow studio",
+    "yt_title": "Blueberry mochi vs giant roller | Satisfying noodle ASMR",
     "viewer_idea": "",
-    "why_it_won": "It changes the least from the 12-22 plan, mainly adding the cute face, and has one clear payoff with fewer moving parts than the other pitches. A worried face under a big machine resembles our best reel, but that is only one reel, so it is a bet and not a proven rule.",
-    "start_image_prompt": "Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, brushed steel machine with tiny scratches, clean seamless matte pastel mint studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the creature and the machine, creature centered in the middle third, machine entering from the top, empty space at the top and bottom edges. Camera at the front, slightly above the creature's eye level. The creature is a plump, glossy, translucent cherry-red jelly dome candy resting on a smooth pastel mint base, with a small flat green candy leaf and short stem on its upper front. It has big round glossy eyes with white sparkle highlights looking up worriedly at the machine, soft pink blush cheeks and a tiny soft mouth, all set low on its front. A huge, heavy stamping machine fills the upper frame, with thick steel pistons and a thick flat steel plate pierced by a neat grid of round holes. The plate already touches the top of the dome, making a slight soft dent.",
-    "middle_image_prompt": "Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, brushed steel machine with tiny scratches, clean seamless matte pastel mint studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the creature and the machine, creature centered in the middle third, machine entering from the top, empty space at the top and bottom edges. Camera at the front, slightly above the creature's eye level. The same huge stamping machine with its thick steel grid-holed plate is pressed low over the same cherry-red jelly candy, which is squished totally flat into a very wide, glossy slab on the smooth pastel mint base, spreading far beyond both sides of the plate. Its thick rounded front rim sits just in front of the plate, showing the same big sparkly eyes, pink blush and tiny round mouth, whole and cute, with the small green candy leaf beside them. Dozens of thick, glossy rainbow jelly noodle strands in pink, orange, yellow, mint and blue stream up through every hole and curl over the top of the plate.",
-    "video_prompt": "One continuous shot, locked-off camera, normal speed. [0-2s] The steel stamping plate, already touching the cherry-red jelly dome, presses down slowly at a steady speed; the jelly trembles and bulges at the sides while its sparkly eyes look up, worried. [2-4s] Slow, heavy, viscous squish; the dome spreads wider, its front rim with the face slides forward just clear of the plate edge, its mouth rounds into a small 'o', and the first rainbow jelly noodle tips rise through the holes. [4-5.5s] The plate reaches its lowest point; the jelly lies totally flat and wide, and thick glossy rainbow noodle strands stream up through every hole, while the face stays clear on the front rim. [5.5-7s] The plate lifts steadily; the soft noodle strands slide smoothly back down through the holes into the jelly. [7-8s] The jelly springs up with a gentle wobble into exactly its starting dome shape and position, whole and unharmed, the plate resting on its top and the eyes looking up exactly as in the first frame. SFX: low hydraulic hiss at 0s, sticky wet gelatin squelch from 3s to 5s, soft glossy jiggle wobble at 7s. No music, no voices.",
+    "why_it_won": "It has the simplest timeline and the strongest colour contrast, deep blue on butter yellow, with the worried face and huge machine clear in the first frame. I changed the roller to press down from above so the face stays visible when flat; the roller and noodle ooze are still untested in our numbers.",
+    "start_image_prompt": "Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, brushed steel machine with tiny scratches, clean seamless matte pastel butter-yellow studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the creature and the machine, creature centered in the middle third, machine entering from the top, empty space at the top and bottom edges. A plump, round, glossy deep-blue blueberry jelly mochi creature with a small star-shaped blueberry crown on its head, soft squishy translucent candy body, big round glossy eyes with white sparkle highlights, soft pink blush cheeks and a tiny soft worried mouth, eyes looking up. It sits on a polished steel plate. Directly above it, a gigantic heavy steel roller drum lies horizontally, much wider than the creature, its surface covered in a neat grid of round holes, held at both ends by thick steel arms coming from the top. The bottom of the drum already touches the top of the mochi and makes a shallow soft dent. The whole face is clearly visible below the drum. Camera at the creature's eye level, straight on.",
+    "middle_image_prompt": "Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, brushed steel machine with tiny scratches, clean seamless matte pastel butter-yellow studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the creature and the machine, creature centered in the middle third, machine entering from the top, empty space at the top and bottom edges. The same glossy deep-blue blueberry jelly mochi creature, now squished totally flat into a very wide, thin, shiny blue disc spreading across the polished steel plate. The front part of the disc fans out toward the camera in front of the drum, and on it the same face is clearly visible: big round sparkly eyes wide open in cartoon surprise, pink blush cheeks, tiny soft mouth. The small star-shaped blueberry crown rests flat just above the eyes. The same gigantic horizontal steel roller drum with a neat grid of round holes, held by the same thick steel arms, is pressed all the way down onto the back part of the disc. Dozens of thick glossy rainbow jelly noodle strands in pink, orange, yellow, green, turquoise and purple squeeze out through the holes and curl upward and over the front of the drum. Same camera at the same height and angle, straight on.",
+    "video_prompt": "One continuous 8-second shot, locked-off camera, normal speed, steady lighting. [0-1s] the heavy holed steel roller drum is already turning slowly and pressing down on the glossy blue jelly mochi; the top dents, the sides bulge, and its sparkly eyes look up, worried. [1-3s] the drum keeps turning and lowers at a slow steady speed; the mochi spreads wider, its front bulging toward the camera, and the first glossy rainbow jelly strands push out through the round holes. [3-5s] slow, heavy, viscous squish; the mochi flattens into a very wide thin glossy blue disc, its face staying visible on the front part in front of the drum. [5-6s] thick rainbow noodle strands pour out through the whole grid of holes, curl over the drum and jiggle. [6-8s] the drum lifts straight up at a steady speed; the strands slide back down through the holes into the mochi, and the elastic jelly wobbles and rises into exactly its starting shape, face and position, whole and unharmed, with the drum touching its top just as in the first frame. SFX: a low heavy metal roller rumble from 0s, a soft wet gelatin squelch with squishy noodle squeezing at 3-6s, and a bouncy glossy jelly wobble at 7s. Only these close-mic foley sounds.",
     "hook_text": "",
-    "caption": "Satisfying stamping machine vs cherry jelly ASMR\nWait for the rainbow noodles 🍒🌈\nWhat should go under the stamper next? 👇",
+    "caption": "Satisfying giant roller vs blueberry mochi jelly ASMR\nWait for the rainbow noodles 🫐🌈\nWhat should go under the roller next? 👇",
     "hashtags": [
       "#satisfying",
       "#asmr",
       "#oddlysatisfying",
-      "#jelly",
-      "#squish"
+      "#mochi",
+      "#jelly"
     ],
     "test_var": "cute_face_vs_plain",
     "test_arm": "A",
     "debate": [
       {
         "agent": "Data Agent",
-        "title": "Cherry Dome vs the Rainbow Noodle Stamper"
+        "title": "Blueberry Mochi vs the Rainbow Noodle Roller"
       },
       {
         "agent": "Trend Agent",
-        "title": "Cherry Pudding vs the Noodle Stamper"
+        "title": "Mint Mochi vs the Rainbow Noodle Roller"
       },
       {
         "agent": "Viewer Agent",
-        "title": "Mango Pudding vs the Noodle Stamper"
+        "title": "Lemon Pudding vs the Holey Mega Roller"
       }
     ]
   },
-  "images_sha": "844ebd5f4551f5fbbb17ee7ac49e34cc965785e3",
-  "code": "TZ1223-E2D9",
-  "collected_on": "2026-12-23"
+  "images_sha": "fd0eb6528dfc207adddce9b705b46edfbe329176",
+  "code": "TZ1224-1545"
 }

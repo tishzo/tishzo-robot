@@ -14,15 +14,15 @@
   2 posts a day (no proof, over budget).
 
 ## Open hypotheses
-- 8 s loops may beat 13-14 s episodes (watch ~67-134% vs ~31-62%), but the 12-17 episode was close
-  to the 12-13 loop at 72h, so length alone does not explain the best reel.
-- 12-19 Snow Press, 72h (reach 176): watch 81%, skip 44.2%, 0 shares, unchanged from 24h. It held
-  viewers but hooked them far less than the hydraulic press (skip 19.8%). One reel. Hypothesis: a
-  bright pastel, high-contrast first frame and an obviously huge machine lower skip.
+- 8 s loops may beat 13-14 s episodes (watch ~67-134% vs ~30-62%), but the 12-17 episode skipped
+  less than the 12-13 loop (40.8% vs 43.6%, 7d).
+- 12-19 Snow Press, 72h (reach 176): watch 81%, skip 44.2%, 0 shares. It hooked far less than the
+  12-14 hydraulic press (19.8%). One reel. Hypothesis: a bright pastel first frame and a huge
+  machine lower skip.
 - A strong texture moment (noodle ooze, hidden filling, shell crack) earns more shares and saves
   than going flat alone.
-- Exp 1 (cute face vs no face, ends 01-02): no result yet. No reel after 12-19 is in the data (12-24).
-  5+5 needs a post every day from 12-24, or a later end date. Keep pairs matched.
+- Exp 1 (face vs no face, ends 01-02): no result. No reel after 12-19 in the data; 12-24 skipped.
+  5+5 now needs daily posts from 12-25 and an end of 01-03 or later. Keep pairs matched.
 - Owner wants: new cute character, big press, totally flat middle, expressive face, holed plate
   with rainbow noodle ooze, pastel pink.
 - The best reel (~2,008 views) may owe its result to the character, press, single shot or luck.

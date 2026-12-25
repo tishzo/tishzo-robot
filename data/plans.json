@@ -85,5 +85,19 @@
     "test_arm": "A",
     "stage": "skipped",
     "feedback": []
+  },
+  {
+    "date": "2026-12-25",
+    "title": "Grape Gummy vs the Rainbow Noodle Roller",
+    "format": "squish",
+    "mascot": false,
+    "viewer_idea": "",
+    "variable_tested": "cute_face_vs_plain, arm B: NO FACE. Same giant holed roller, butter-yellow studio, 8 s loop, pressure from frame 1, rainbow noodle ooze and flat squish at second 5 as the 12-24 plan. The object is a new grape gummy, to keep the daily-new rule. 12-24 was not posted, so a matching face reel is still needed to complete the pair.",
+    "machine": "holed steel roller",
+    "setting": "butter-yellow studio",
+    "test_var": "cute_face_vs_plain",
+    "test_arm": "B",
+    "stage": "awaiting_images",
+    "feedback": []
   }
 ]

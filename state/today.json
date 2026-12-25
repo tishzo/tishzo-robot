@@ -5,8 +5,8 @@
   "video_makes": 0,
   "morning_tries": 1,
   "reports_sent": true,
-  "stage": "awaiting_images",
-  "stage_at": "2026-12-25T16:29:27+05:30",
+  "stage": "skipped",
+  "stage_at": "2026-12-25T23:26:28+05:30",
   "lesson": "Most important lesson: post every day from today and move the face test's end date to at least 01-03, because with 12-24 skipped, 5 face and 5 no-face reels no longer fit by 01-02.",
   "plan": {
     "title": "Grape Gummy vs the Rainbow Noodle Roller",
@@ -49,5 +49,6 @@
     ]
   },
   "images_sha": "e8e64d8b0351999311a7eedb173f491d4a1654e3",
-  "code": "TZ1225-3D4E"
+  "code": "TZ1225-3D4E",
+  "collected_on": "2026-12-25"
 }

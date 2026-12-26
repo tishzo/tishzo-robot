@@ -83,6 +83,9 @@ def scout() -> dict:
               "read": {p["page"]: len(p["reels"]) for p in pages}, "problems": problems,
               "top": rank(pages, used_links())}
     store.save(OUT, result)
+    raw = {p["page"]: [[r["timestamp"][:16], r["view_count"], r.get("like_count")] for r in p["reels"]
+                       if r.get("view_count")] for p in pages}
+    (config.ROOT / "data" / "scout_times.json").write_text(json.dumps(raw, separators=(",", ":")), encoding="utf-8")
     if not result["top"]:
         raise RuntimeError(f"No reels could be ranked. {list(problems.items())[:2]}")
     print(f"read {len(pages)} pages, {sum(result['read'].values())} reels, {len(problems)} problems")

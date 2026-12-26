@@ -3,25 +3,37 @@ API (Business Discovery): views, likes, comments. Free. Instagram never shows ot
 import datetime as dt
 import json
 import statistics
+import threading
 from concurrent.futures import ThreadPoolExecutor
 
 from . import claude, config, instagram, store
 
-OUT = config.ROOT / "data" / "scout.json"
+OUT = config.ROOT / "data" / "scout.json"        # today's ranking, easy to read
+POOL = config.ROOT / "data" / "pool.json"        # every big reel seen so far, with its story, so nothing is read twice
 MEDIA = "id,caption,media_product_type,like_count,comments_count,view_count,timestamp,permalink,media_url"
 MAX_AGE_DAYS, MIN_AGE_DAYS = 120, 3      # recent enough to matter, old enough to have collected views
-MIN_VIEWS, PER_PAGE, TOP = 500_000, 3, 15
-WATCH, FRAMES = 10, 12                   # the best 10 are looked at, 12 small pictures each
+MIN_VIEWS, PER_PAGE, TOP = 500_000, 3, 20
+WATCH, FRAMES = 10, 12                   # at most 10 new reels are looked at a day, 12 small pictures each
+DEEP_PAGES = 5                           # pages read far back each day (the rest: newest 50 reels). Instagram limits reads per hour
 SAME_PAGE_DAYS = 6                       # never two ideas from one page within a week
 
 
-def read_page(name: str, pages: int = 4) -> dict:
-    """Up to 200 newest reels of one public business/creator page."""
+class LimitReached(RuntimeError):
+    pass
+
+
+def read_page(name: str, deep: bool) -> dict:
+    """The newest 50 (deep: 200) reels of one public business/creator page."""
     reels, after, followers = [], "", None
-    for _ in range(pages):
+    for _ in range(4 if deep else 1):
         cursor = f".after({after})" if after else ""
-        got = instagram._get(config.IG_USER_ID, fields=f"business_discovery.username({name})"
-                             f"{{followers_count,media{cursor}.limit(50){{{MEDIA}}}}}")["business_discovery"]
+        try:
+            got = instagram._get(config.IG_USER_ID, fields=f"business_discovery.username({name})"
+                                 f"{{followers_count,media{cursor}.limit(50){{{MEDIA}}}}}")["business_discovery"]
+        except RuntimeError as exc:
+            if "request limit" in str(exc):
+                raise LimitReached(str(exc)) from None
+            raise
         followers = got.get("followers_count")
         media = got.get("media", {})
         reels += media.get("data", [])
@@ -36,21 +48,28 @@ def _age(item: dict) -> float:
     return (dt.datetime.now(dt.timezone.utc) - posted).total_seconds() / 86400
 
 
-def rank(pages: list[dict], used: set[str], resting: set[str] = frozenset()) -> list[dict]:
-    """The numbers choose: place by views counts double, place by likes counts once."""
-    rows = []
+def add_to_pool(pool: dict, pages: list[dict]) -> None:
+    """Newest numbers for every big reel; its story is kept."""
     for p in pages:
-        seen = [r for r in p["reels"] if r.get("view_count") and MIN_AGE_DAYS <= _age(r) <= MAX_AGE_DAYS]
-        if not seen or p["page"] in resting:
+        seen = [r for r in p["reels"] if r.get("view_count") and r.get("permalink") and MIN_AGE_DAYS <= _age(r) <= MAX_AGE_DAYS]
+        if not seen:
             continue
         normal = statistics.median(r["view_count"] for r in seen)
         for r in seen:
-            if r["view_count"] >= MIN_VIEWS and r.get("permalink") not in used:
-                rows.append({"link": r["permalink"], "page": p["page"], "followers": p["followers"],
-                             "views": r["view_count"], "likes": r.get("like_count"),
-                             "comments": r.get("comments_count"), "posted": r["timestamp"][:10],
-                             "times_normal": round(r["view_count"] / max(normal, 1), 1),
-                             "caption": (r.get("caption") or "")[:220], "_video": r.get("media_url")})
+            if r["view_count"] >= MIN_VIEWS:
+                pool[r["permalink"]] = {**pool.get(r["permalink"], {}),
+                                        "link": r["permalink"], "page": p["page"], "followers": p["followers"],
+                                        "views": r["view_count"], "likes": r.get("like_count"), "comments": r.get("comments_count"),
+                                        "posted": r["timestamp"][:10], "times_normal": round(r["view_count"] / max(normal, 1), 1),
+                                        "caption": (r.get("caption") or "")[:220], "_video": r.get("media_url")}
+    oldest = (config.now_ist().date() - dt.timedelta(days=MAX_AGE_DAYS)).isoformat()
+    for link in [k for k, r in pool.items() if r["posted"] < oldest]:
+        del pool[link]
+
+
+def rank(pool: dict, used: set[str], resting: set[str] = frozenset()) -> list[dict]:
+    """The numbers choose: place by views counts double, place by likes counts once."""
+    rows = [r for r in pool.values() if r["link"] not in used and r["page"] not in resting]
     by_views = {r["link"]: i for i, r in enumerate(sorted(rows, key=lambda r: -r["views"]))}
     by_likes = {r["link"]: i for i, r in enumerate(sorted(rows, key=lambda r: -(r["likes"] or 0)))}
     rows.sort(key=lambda r: 2 * by_views[r["link"]] + by_likes[r["link"]])
@@ -58,7 +77,8 @@ def rank(pages: list[dict], used: set[str], resting: set[str] = frozenset()) -> 
     for r in rows:                            # no single page may fill the list
         if count.get(r["page"], 0) < PER_PAGE:
             count[r["page"]] = count.get(r["page"], 0) + 1
-            out.append({"rank": len(out) + 1, **r})
+            r["rank"] = len(out) + 1
+            out.append(r)
     return out[:TOP]
 
 
@@ -109,20 +129,52 @@ def look(row: dict, folder) -> str | None:
         clip.unlink(missing_ok=True)
 
 
+def scout() -> tuple[dict, list[dict]]:
+    """Read the pages and rank. Returns (all big reels, today's top list). Works from memory if Instagram says no."""
+    names = json.loads((config.ROOT / "prompts" / "pages.json").read_text(encoding="utf-8"))["pages"]
+    pool = store.load(POOL, {})
+    used, resting = used_links(), resting_pages()
+    unknown = list(dict.fromkeys(r["page"] for r in rank(pool, used, resting) if not r.get("story")))
+    first = config.now_ist().toordinal() * 2 % len(names)
+    rotating = (names[first:] + names[:first])[:DEEP_PAGES]
+    deep = set(names) if not pool else set([*unknown, *rotating][:DEEP_PAGES])
+    problems, limit = {}, threading.Event()
+
+    def one(name):
+        if limit.is_set():
+            return None
+        try:
+            return read_page(name, name in deep)
+        except LimitReached as exc:
+            limit.set()
+            problems["limit"] = config.scrub(str(exc))[:260]
+        except Exception as exc:              # a page that is private, renamed or gone must not stop the rest
+            problems[name] = config.scrub(str(exc))[:260]
+
+    with ThreadPoolExecutor(4) as workers:
+        pages = [p for p in workers.map(one, sorted(names, key=lambda n: n not in deep)) if p]
+    add_to_pool(pool, pages)
+    top = rank(pool, used, resting)
+    save_pool(pool)
+    store.save(OUT, {"at": config.now_ist().isoformat(timespec="minutes"), "read": {p["page"]: len(p["reels"]) for p in pages},
+                     "problems": problems, "top": [public(r) for r in top]})
+    print(f"read {len(pages)} pages, {len(pool)} big reels known, problems: {list(problems)}")
+    if not top:
+        raise RuntimeError(f"No reels could be ranked. {list(problems.items())[:2]}")
+    return pool, top
+
+
+def save_pool(pool: dict) -> None:
+    store.save(POOL, {k: {a: b for a, b in public(r).items() if a != "rank"} for k, r in pool.items()})
+
+
 def with_stories(folder) -> list[dict]:
-    """The ranked reels, each with a plain description of what happens in it."""
-    try:
-        rows = scout()["top"]
-    except Exception as exc:                  # Instagram trouble today: use the last good list
-        print("Scout failed:", config.scrub(str(exc)))
-        used, resting = used_links(), resting_pages()
-        rows = [r for r in store.load(OUT, {}).get("top", []) if r["link"] not in used and r["page"] not in resting]
-        if not rows:
-            raise
-    rows = rows[:WATCH]
-    with ThreadPoolExecutor(4) as pool:
-        sheets = dict(zip([r["rank"] for r in rows], pool.map(lambda r: look(r, folder), rows)))
-    seen = [r for r in rows if sheets[r["rank"]]]
+    """The ranked reels, each with a plain description of what happens in it. Each reel is looked at only once, ever."""
+    pool, top = scout()
+    new = [r for r in top if not r.get("story") and r.get("_video")][:WATCH]
+    with ThreadPoolExecutor(4) as workers:
+        sheets = dict(zip([r["rank"] for r in new], workers.map(lambda r: look(r, folder), new)))
+    seen = [r for r in new if sheets[r["rank"]]]
 
     def describe(group):
         try:
@@ -132,36 +184,15 @@ def with_stories(folder) -> list[dict]:
             print("Describing failed:", config.scrub(str(exc)))
             return []
 
-    with ThreadPoolExecutor(2) as pool:
-        told = {str(t.get("rank")): t for part in pool.map(describe, [g for g in (seen[::2], seen[1::2]) if g]) for t in part}
-    for r in rows:
+    with ThreadPoolExecutor(2) as workers:
+        told = {str(t.get("rank")): t for part in workers.map(describe, [g for g in (seen[::2], seen[1::2]) if g]) for t in part}
+    for r in seen:
         t = told.get(str(r["rank"]), {})
-        r["story"] = t.get("what_happens") or "(could not be seen; do not guess)"
-        r["habit"], r["fits_two_puppies"] = t.get("habit", ""), t.get("fits_two_puppies", "")
-    print(f"looked at {len(seen)} reels, understood {len(told)}")
-    return [public(r) for r in rows]
-
-
-def scout() -> dict:
-    names = json.loads((config.ROOT / "prompts" / "pages.json").read_text(encoding="utf-8"))["pages"]
-    problems = {}
-
-    def one(name):
-        try:
-            return read_page(name)
-        except Exception as exc:              # a page that is private, renamed or gone must not stop the rest
-            problems[name] = config.scrub(str(exc))[:260]
-
-    with ThreadPoolExecutor(5) as pool:
-        pages = [p for p in pool.map(one, names) if p]
-    result = {"at": config.now_ist().isoformat(timespec="minutes"),
-              "read": {p["page"]: len(p["reels"]) for p in pages}, "problems": problems,
-              "top": rank(pages, used_links(), resting_pages())}
-    store.save(OUT, {**result, "top": [public(r) for r in result["top"]]})
-    raw = {p["page"]: [[r["timestamp"][:16], r["view_count"], r.get("like_count")] for r in p["reels"]
-                       if r.get("view_count")] for p in pages}
-    (config.ROOT / "data" / "scout_times.json").write_text(json.dumps(raw, separators=(",", ":")), encoding="utf-8")
-    if not result["top"]:
-        raise RuntimeError(f"No reels could be ranked. {list(problems.items())[:2]}")
-    print(f"read {len(pages)} pages, {sum(result['read'].values())} reels, {len(problems)} problems")
-    return result
+        if t.get("what_happens"):
+            r["story"], r["habit"], r["fits_two_puppies"] = t["what_happens"], t.get("habit", ""), t.get("fits_two_puppies", "")
+    save_pool(pool)
+    known = [public(r) for r in top if r.get("story")][:12]
+    print(f"looked at {len(seen)} new reels; {len(known)} of the top {len(top)} are understood")
+    if not known:
+        raise RuntimeError(f"I could not look at any of the top reels yet ({len(new)} had a video, {len(seen)} could be opened).")
+    return known

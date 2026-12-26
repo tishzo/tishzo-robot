@@ -788,6 +788,7 @@ def stopped(name: str, exc: Exception) -> None:
             state["failed_in"] = state["stage"]     # free steps are tried again later, paid ones never
             set_stage(state, "failed")
         state["error_keys"] = (state.get("error_keys", []) + [key])[-20:]
+        state["last_error"] = f"{config.now_ist():%H:%M} {message}"[:600]
         store.save_state(state)
     if first_time:                            # one email per kind of problem per day
         try:

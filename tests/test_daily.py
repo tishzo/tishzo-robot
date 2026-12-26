@@ -117,7 +117,7 @@ class World:
         return store.load_state().get("stage")
 
 
-REAL_PROMPT = claude.prompt
+REAL_PROMPT, REAL_STORIES = claude.prompt, scout.with_stories
 
 
 def happy():
@@ -244,6 +244,53 @@ def again_late_budget():
     assert w.tick(19) is None and w.tick(14, day=29) == "awaiting_script"             # a late timer still gives a story
 
 
+def numbers():
+    """Ranking, memory of stories, and Instagram's hourly limit."""
+    w = World()
+    scout.with_stories, scout.OUT, scout.POOL = REAL_STORIES, w.root / "data/scout.json", w.root / "data/pool.json"
+    names = json.loads((w.root / "prompts/pages.json").read_text())["pages"]
+    calls, blocked = [], [False]
+
+    def get(path, fields="", **kw):
+        calls.append(fields)
+        if blocked[0]:
+            raise RuntimeError('403 {"message":"(#4) Application request limit reached"}')
+        name = fields.split("username(")[1].split(")")[0]
+        n = names.index(name) + 1
+        when = lambda d: (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=d)).strftime("%Y-%m-%dT%H:%M:%S+0000")
+        reel = lambda i, d, v: {"permalink": f"https://www.instagram.com/reel/{name.replace('.', '')}{i}/", "timestamp": when(d), "view_count": v,
+                                "like_count": v // 50, "caption": "c", "media_url": "https://v"}
+        old = "after(" in fields
+        data = [reel(9, 60, 50_000_000 // n)] if old else [reel(1, 1, 90_000_000), reel(2, 10, 9_000_000 // n), reel(3, 11, 1000)]
+        return {"business_discovery": {"followers_count": 5, "media": {"data": data, "paging": {} if old else {"cursors": {"after": "Z"}}}}}
+
+    instagram._get = get
+    scout.look = lambda row, folder: "work/x.jpg"
+    asked = []
+
+    def ask(text, tools=None, timeout=0):
+        ranks = [r["rank"] for r in json.loads(text.split("```json")[1].split("```")[0])]
+        asked.extend(ranks)
+        return {"reels": [{"rank": r, "what_happens": f"story {r}", "habit": "h", "fits_two_puppies": "yes"} for r in ranks]}
+
+    claude.ask_json = ask
+    first = scout.with_stories(w.root / "work")
+    assert first[0]["views"] == 50_000_000 and first[0]["rank"] == 1 and len(first) == 10 and "_video" not in first[0]
+    assert len(calls) == 60 and sorted(asked) == list(range(1, 11))                  # first day: everything
+    assert "https://v" not in (w.root / "data/pool.json").read_text()
+    calls.clear(), asked.clear()
+    second = scout.with_stories(w.root / "work")
+    assert len(calls) == 35 and not set(asked) & set(range(1, 11)) and second[0]["story"] == "story 1"
+    blocked[0] = True
+    calls.clear()
+    third = scout.with_stories(w.root / "work")                                       # limit reached: stop asking, use memory
+    assert len(calls) <= 4 and third[0]["link"] == first[0]["link"]
+    store.save(w.root / "data/plans.json", [{"date": config.today_str(), "stage": "skipped", "tried": [first[0]["link"]]},
+                                            {"date": config.today_str(), "stage": "posted", "page": first[1]["page"], "tried": []}])
+    fourth = scout.with_stories(w.root / "work")
+    assert first[0]["link"] not in [r["link"] for r in fourth] and first[1]["page"] not in [r["page"] for r in fourth]
+
+
 def replies():
     for text, want in (("Yes", "yes"), ("YES!\n\nOn Mon, Tishzo wrote:\n> NO", "yes"), ("No, make it funnier", "no"), ("AGAIN slower", "again"),
                        ("ok", "yes"), ("what is this", None)):
@@ -251,6 +298,6 @@ def replies():
 
 
 if __name__ == "__main__":
-    for test in (happy, no_words, bad_picture, claude_limit, crashes, posting, again_late_budget, replies):
+    for test in (happy, no_words, bad_picture, claude_limit, crashes, posting, again_late_budget, replies, numbers):
         test()
         print("ok ", test.__name__)

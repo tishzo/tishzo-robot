@@ -691,7 +691,47 @@ def clip() -> None:
     print(media.url(media.save([raw], fresh=False), raw.name))
 
 
-COMMANDS = {"stills": stills, "clip": clip, "morning": morning, "inbox": inbox, "post": post, "weekly": weekly,
+def publish() -> None:
+    """Post the ONE finished reel in prompts/publish.json, after the owner's yes in chat.
+
+    Its name is written to data/published.json before anything goes live, so it can never be posted twice."""
+    from . import instagram
+    job = json.loads((config.ROOT / "prompts" / "publish.json").read_text(encoding="utf-8"))
+    name, plan = job["name"], job["plan"]
+    done_file = config.ROOT / "data" / "published.json"
+    done = store.load(done_file, {})
+    if name in done:
+        print(f"{name} was already posted (or tried); not posting it again.")
+        return
+    caption = caption_text(plan)
+    reel = media.fetch(job["sha"], job["video"], work() / "publish.mp4")
+    done[name] = {"at": config.now_ist().isoformat(timespec="minutes"), "status": "started"}
+    store.save(done_file, done)
+    if config.DRY_RUN:
+        result, extra = {"media_id": "dry-run", "permalink": "(dry run, not posted)"}, {}
+    else:
+        result = instagram.post_reel(media.url(job["sha"], job["video"]), caption,
+                                     media.url(job["sha"], job["cover"]))
+        done[name].update(status="on Instagram", instagram=result)
+        store.save(done_file, done)
+        try:
+            from . import crosspost
+            extra = crosspost.everywhere(reel, plan, caption)
+        except Exception as exc:
+            extra = {"Facebook/YouTube": "failed: " + config.scrub(str(exc))[:200]}
+    done[name].update(status="posted", instagram=result, others=extra)
+    store.save(done_file, done)
+    history = store.load(config.HISTORY_FILE, {"reels": {}})
+    history.setdefault("robot_posts", {})[result["media_id"]] = {
+        **{k: plan.get(k) for k in ("title", "moment", "based_on", "hook_text", "caption", "setting", "yt_title")},
+        "actual_seconds": job["seconds"], "crosspost": extra}
+    store.save(config.HISTORY_FILE, history)
+    print(json.dumps(done[name], indent=2))
+    links = "".join(f"<br>{esc(n)}: {esc(link)}" for n, link in {"Instagram": result.get("permalink"), **extra}.items())
+    mailer.send(f"[Tishzo] Posted ✅ {plan['title']}", email_shell(f"<h2>Posted ✅</h2><p>{esc(plan['title'])}{links}</p>"))
+
+
+COMMANDS = {"publish": publish, "stills": stills, "clip": clip, "morning": morning, "inbox": inbox, "post": post, "weekly": weekly,
             "test-email": test_email, "check": check}
 
 if __name__ == "__main__":

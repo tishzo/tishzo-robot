@@ -88,8 +88,8 @@ def yt_description(plan: dict) -> str:
     """First caption line (search words) + a plain note + 2 hashtags. No Instagram question."""
     first = (plan.get("caption") or "").strip().splitlines()[0] if plan.get("caption") else ""
     tags = [t if t.startswith("#") else f"#{t}" for t in plan.get("hashtags", [])
-            if t.lstrip("#").lower() != "asmr"][:1]
-    return f"{first}\n\nA new satisfying AI-made ASMR loop every day.\n\n{' '.join(tags + ['#asmr'])}"
+            if t.lstrip("#").lower() != "asmr"][:2]
+    return f"{first}\n\nTiny AI-made cartoon moments of one puppy couple.\n\n{' '.join(tags)}"
 
 
 def everywhere(video: Path, plan: dict, caption: str) -> dict:

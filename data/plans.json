@@ -111,5 +111,19 @@
     "tried": [],
     "stage": "skipped",
     "feedback": []
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Incoming hug",
+    "moment": "touch",
+    "based_on": "https://www.instagram.com/reel/Ddes7jespRK/",
+    "page": "pippa_pogo",
+    "setting": "Bright peach living room, mint sofa",
+    "hook_text": "POV: her hugs come with no warning",
+    "tried": [
+      "https://www.instagram.com/reel/Ddes7jespRK/"
+    ],
+    "stage": "awaiting_script",
+    "feedback": []
   }
 ]

@@ -1,10 +1,13 @@
 {
-  "note": "Couple test, picture 1",
-  "ref": null,
+  "note": "Couple test, picture 2",
+  "ref": {
+    "sha": "9cc90e924ea35fcd11ab6e82c1588c55789e93d7",
+    "name": "couple_1.jpg"
+  },
   "shots": [
     {
-      "name": "couple_1",
-      "prompt": "Vertical 9:16 still from a high-end 3D animated film. A romantic couple of two grown-up animals sitting close together on a small sofa at home in the evening, clearly boyfriend and girlfriend. HIM: a big, tall, broad adult polar bear with thick soft creamy-white fur, a messy tuft of fur between his ears, small round ears, sleepy half-closed kind eyes, a large dark nose and a gentle lopsided smile. HER: an adult female golden hamster, short and chubby, the top of her head reaches the middle of his chest, honey-gold fur with a white belly and white cheeks, very full round cheeks, big glossy dark eyes with long lashes, tiny pink nose, one confident raised eyebrow and a small bossy smile. They wear matching chunky mustard-yellow knitted jumpers; his fits him, hers is clearly borrowed from him and far too big, with long floppy sleeves covering her paws. She leans her cheek against him, he has one big arm around her and her sleeve rests on his paw. Both faces are fully visible, turned slightly to the camera, and both are the same distance from the camera. Setting: a cosy modern flat with a deep teal wall, a warm lamp, a large window with soft snow falling outside at blue hour, and one framed photo of the two of them on the wall. Extremely detailed soft fur, plush texture, wet sparkling eyes, warm rim light, shallow depth of field, rich cosy colours. Keep the top fifth of the picture calm and simple, with only wall, so words can be added later. Original character designs. No text, no letters, no logos, no watermark, no humans, no children, no hats, no scarves, no flowers, no hair bows."
+      "name": "couple_2",
+      "prompt": "Use the reference picture for the art style, the woman hamster and the matching mustard-yellow knitted jumpers. Keep HER exactly the same: same honey-gold fur, white cheeks, big glossy eyes with lashes, pink nose, eyebrows and far-too-big jumper. REDESIGN HIM to be much cuter and just as stylised as she is: still a big, broad adult polar bear with creamy-white fur and the messy tuft between his ears, but with a very round chubby face, a short soft muzzle, full squishy cheeks, a round button nose, and big warm glossy brown eyes under sleepy lids. No visible claws, soft round paws. NEW SCENE, vertical 9:16 still from a high-end 3D animated film: the couple in their bed at night, seen from a high three-quarter angle above the foot of the bed. She is fast asleep, sprawled like a starfish across nearly the whole bed and wrapped in the whole duvet, cheeks squished, a blissful tiny smile, one little foot pressed against his cheek. He, though far bigger, is squeezed onto the very edge of the mattress with no blanket, wide awake, looking at the camera with a sweet, helpless, loving expression. Both faces fully visible and well lit. Same flat: deep teal wall, warm bedside lamp, window with soft falling snow and blue night light. Cream sheets, thick fluffy white duvet. Characters fill most of the frame; only the top fifth is plain teal wall for words to be added later. Extremely detailed plush fur, wet sparkling eyes, cosy cinematic light. Both are clearly grown-ups and a romantic couple. No text, no letters, no logos, no watermark, no humans, no children, no hats, no scarves, no flowers, no bows."
     }
   ]
 }

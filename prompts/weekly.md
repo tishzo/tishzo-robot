@@ -2,7 +2,7 @@ Write Tishzo's weekly summary for the owner. Today is {{date}}. Keep it very sim
 plain words, no jargon.
 
 Judge reels mostly by share_rate (shares per 100 reached) and watch_pct (over 100% = people
-replayed the loop), then views. Numbers:
+watched again), then views. Numbers:
 ```json
 {{history}}
 ```

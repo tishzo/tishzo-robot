@@ -6,10 +6,9 @@ plan, makes pictures and video with Gemini, and **never posts without your YES**
 ## Your day
 | Time (IST) | What happens |
 |---|---|
-| ~9:30 AM | Email: **3 pictures** (start, middle, end) of today's idea, and why it won the agents' debate. Reply **YES** or **NO** + what to change. NO = new pictures (up to 3 sets). |
-| ~30 min after YES | Email: the **video** (attached) + a frame-by-frame check. Reply **YES** or **NO** + what to change. NO = one remake. |
-| 7 PM | Posts to Instagram with the AI label. (A YES after 7 PM posts right away, until 11 PM.) |
-| Sunday | Weekly report with a chart. |
+| ~8:30 AM | Email 1: **today's story** in simple words, with a link to the original reel and its views and likes. Reply **YES** or **NO** + what to change. NO = another story (free, up to 4 a day). |
+| ~30 min after YES | Email 2: the **video** (attached) + a frame-by-frame check. Reply **YES** or **NO**. NO = not posted, nothing more spent. AGAIN + what to change = one new paid video. |
+| 7 PM | Posts to Instagram, Facebook and YouTube with the AI label. (A YES after 7 PM posts right away, until 11 PM.) |
 
 No reply = nothing posted. Any problem = one warning email, and it stops safely.
 
@@ -18,23 +17,8 @@ No reply = nothing posted. Any problem = one warning email, and it stops safely.
    writes a report card (`reports/`) and updates `playbook.md`.
 2. **Debate**: Data Agent, Trend Agent (searches the web) and Viewer Agent each pitch an idea, attack
    each other's, and a Judge picks the winner (`research/`).
-3. **Make**: 3 pictures → your YES → one 8 s video that starts on the START picture and ends on the
-   END picture → logo, hook words, even sound (normal speed, no zooms, no freeze) → Claude checks
-   every half second for glitches, hands, logos.
-
-## Cost
-About ₹50 per video and ₹4.5 per picture (Gemini). Claude uses your Pro plan (no extra cost).
-GitHub, Instagram and Gmail are free. A hard monthly cap stops all paid work at ₹2,500
-(change it with the repository variable `MONTHLY_BUDGET_INR`).
-
-## One-time setup
-1. **GitHub**: a free account (best: a new one just for Tishzo, so the page stays faceless — the
-   repository is public because Instagram needs a public link to the video). Create a **public**
-   repository and push this folder.
-2. **Gmail app password**: turn on 2-Step Verification, then create an app password at
-   myaccount.google.com/apppasswords.
-3. **Gemini API key**: aistudio.google.com/apikey, turn on billing, and set a budget alert in
-   Google Cloud billing.
+3. **Make**: your YES to the story → prompts written and attacked by agents → one start picture (checked) → one 10 s video
+   → our sound, words and name → Claude checks every half second
 4. **Claude token**: in a terminal run `claude setup-token` and sign in with your Pro account.
 5. **Instagram token** (never expires): developers.facebook.com → Create app → use case "Manage
    messaging & content on Instagram" → create a business portfolio. Then business.facebook.com →
@@ -49,7 +33,15 @@ GitHub, Instagram and Gmail are free. A hard monthly cap stops all paid work at 
 To pause the robot: Actions → Tishzo robot → ⋯ → Disable workflow.
 To practise without spending or posting: add the repository variable `DRY_RUN` = `1`.
 
+## Timer
+GitHub's own schedule is often hours late. `timer.yml` waits 15 minutes in the environment `timer`, wakes the robot and starts
+itself again. Needs once: Settings → Environments → `timer` → Wait timer 15 minutes.
+
+## Test
+`python tests/test_daily.py` plays whole days with fakes: free, posts nothing.
+
 ## Files
+- `robot/scout.py` ranks other pages' reels by views and likes · `robot/sound.py` music, snore and mixing
 - `robot/main.py` daily flow · `robot/claude.py` Claude Code (headless) · `robot/gemini.py` pictures
   and video · `robot/instagram.py` post + numbers · `robot/mailer.py` emails and
   replies · `robot/video.py` finishing · `robot/media.py` public video links

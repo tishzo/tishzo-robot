@@ -1,17 +1,18 @@
-"""Finishing touches with ffmpeg: 1080x1920, Tishzo logo, short hook text, even loudness.
+"""Finishing touches with ffmpeg: 1080x1920, the words, the little see-through Tishzo name, even loudness.
 
 Plain and smooth on purpose: normal speed, no zoom punches, no freeze at the end.
 """
+import re
 import subprocess
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from . import config
 
 W, H = 1080, 1920
-FONTS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/seguisb.ttf",
-         "C:/Windows/Fonts/arialbd.ttf"]
+FONTS = ["/usr/share/fonts/truetype/open-sans/OpenSans-ExtraBold.ttf", "C:/Windows/Fonts/seguibl.ttf",
+         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf"]
 
 
 def ffmpeg() -> str:
@@ -41,67 +42,65 @@ def has_audio(path: Path) -> bool:
 
 
 def hook_png(text: str, out: Path) -> Path:
-    """Big white words with a dark outline, near the top, for the first seconds."""
+    """Big friendly white words, two lines at most, in the empty top part of the picture, for the whole reel."""
+    ruler = ImageDraw.Draw(Image.new("L", (1, 1)))
+    words, size = text.split(), 96
+    while True:
+        font = _font(size)
+        wide = lambda line: ruler.textlength(" ".join(line), font=font)
+        splits = [(words,)] + [(words[:i], words[i:]) for i in range(1, len(words))]
+        lines = min((x for x in splits if len(x) == 2 or wide(x[0]) <= 620), key=lambda x: max(map(wide, x)), default=(words,))
+        if max(map(wide, lines)) <= 920 or size <= 44:
+            break
+        size -= 2
+    text_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(text_layer)
+    top = font.getbbox("H", anchor="la")[1]
+    for i, line in enumerate(lines):
+        draw.text((W / 2, 318 - top + i * round(size * 1.16)), " ".join(line), font=font, anchor="ma", fill="white",
+                  stroke_width=7, stroke_fill=(58, 36, 26))
+    alpha = text_layer.getchannel("A").filter(ImageFilter.GaussianBlur(12)).point(lambda a: int(a * .35))
+    shade = Image.new("RGBA", (W, H), (45, 25, 15, 0))
+    shade.putalpha(alpha)
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
-    font = _font(78)
-    words, lines = text.upper().split(), []
-    for word in words:                      # wrap to fit the width
-        if lines and draw.textlength(lines[-1] + " " + word, font=font) < W - 160:
-            lines[-1] += " " + word
-        else:
-            lines.append(word)
-    y = 330
-    for line in lines[:3]:
-        x = (W - draw.textlength(line, font=font)) / 2
-        draw.text((x, y), line, font=font, fill="white", stroke_width=7, stroke_fill=(20, 20, 20))
-        y += 96
+    img.alpha_composite(shade, (0, 5))
+    img.alpha_composite(text_layer)
+    logo = Image.open(config.ASSETS / "wordmark.png").convert("RGBA")
+    logo = logo.resize((178, round(178 * logo.height / logo.width)), Image.LANCZOS)
+    img.alpha_composite(logo, ((W - 178) // 2, 238))
     img.save(out)
     return out
 
 
-def finish(raw: Path, out: Path, hook_text: str = "") -> Path:
-    logo = config.ASSETS / "logo.png"
-    work = out.parent
-    length = duration(raw)
-    inputs = ["-i", str(raw), "-i", str(logo)]
-    graph = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
-             f"crop={W}:{H},setsar=1[base];"
-             f"[base][1:v]overlay=W-w-35:290[v1]")
-    last = "v1"
-    if hook_text.strip():
-        inputs += ["-i", str(hook_png(hook_text, work / "hook.png"))]
-        graph += f";[v1][2:v]overlay=0:0:enable='lt(t,2.6)'[v2]"
-        last = "v2"
-    if has_audio(raw):
-        # tiny 30 ms fades only (no audible fade-out), so the sound flows when the reel loops
-        audio = (f"[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.03,"
-                 f"afade=t=out:st={max(length - 0.03, 0):.2f}:d=0.03[a]")
-    else:                                   # no sound: add silence so Instagram accepts it
-        audio = f"anullsrc=r=48000:cl=stereo,atrim=0:{length:.2f}[a]"
-    cmd = [ffmpeg(), "-y", *inputs, "-filter_complex", graph + ";" + audio,
-           "-map", f"[{last}]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "19",
+def finish(raw: Path, out: Path, hook_text: str, sound: Path, until: float) -> Path:
+    """1080x1920 reel: picture up to `until`, our words and little see-through name, our sound at Instagram's loudness."""
+    words = hook_png(hook_text, out.parent / "hook.png")
+    graph = (f"[0:v]trim=0:{until:.3f},setpts=PTS-STARTPTS,scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+             f"crop={W}:{H},setsar=1[base];[base][1:v]overlay=0:0:format=auto,format=yuv420p[v];"
+             f"[2:a]atrim=0:{until:.3f},{_loudness(sound)}aresample=48000[a]")
+    cmd = [ffmpeg(), "-y", "-i", str(raw), "-i", str(words), "-i", str(sound), "-filter_complex", graph,
+           "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "19",
            "-pix_fmt", "yuv420p", "-maxrate", "7M", "-bufsize", "14M", "-c:a", "aac", "-b:a", "128k",
-           "-ar", "48000", "-shortest", "-movflags", "+faststart", str(out)]
+           "-ar", "48000", "-t", f"{until:.3f}", "-movflags", "+faststart", str(out)]
     run = subprocess.run(cmd, capture_output=True, text=True)
     if run.returncode != 0:
         raise RuntimeError("ffmpeg failed: " + run.stderr[-800:])
     return out
 
 
+def _loudness(sound: Path) -> str:
+    """One steady gain to about -14 LUFS with a peak limiter. No pumping: the quiet, funny pause stays quiet."""
+    out = subprocess.run([ffmpeg(), "-hide_banner", "-i", str(sound), "-af", "ebur128", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    found = re.findall(r"I:\s+(-?[\d.]+) LUFS", out)
+    gain = min(max(-13.6 - float(found[-1]), -12), 24) if found and float(found[-1]) > -60 else 0
+    return f"volume={gain:.2f}dB,alimiter=limit=0.76:level=false:attack=2:release=60,"
+
+
 def frame(path: Path, at: float, out: Path) -> Path:
     subprocess.run([ffmpeg(), "-y", "-ss", f"{at:.2f}", "-i", str(path), "-frames:v", "1",
                     "-q:v", "2", str(out)], capture_output=True, check=True)
     return out
-
-
-def seam_gap(path: Path) -> float:
-    """How different the last frame is from the first (0 = identical). Used on the RAW clip."""
-    from PIL import ImageChops, ImageStat
-    a = Image.open(frame(path, 0.0, path.parent / "_seam_a.jpg")).convert("L").resize((72, 128))
-    b = Image.open(frame(path, max(duration(path) - 0.05, 0), path.parent / "_seam_b.jpg")
-                   ).convert("L").resize((72, 128))
-    return round(ImageStat.Stat(ImageChops.difference(a, b)).mean[0], 1)
 
 
 def contact_sheet(path: Path, out: Path, every: float = 0.5) -> Path:

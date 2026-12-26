@@ -1,19 +1,18 @@
-You are the {{role}} in a debate that picks today's reel for Tishzo.
+You are the {{role}} in a debate that picks today's story for Tishzo.
 
 {{role_brief}}
 
 {{rules}}
 
-The ideas pitched:
+The stories pitched:
 ```json
 {{pitches}}
 ```
 
-Attack the OTHER ideas hard but fairly: why would they fail (slow start, confusing, not satisfying,
-does not loop back cleanly to the first frame, no "I have to send this" moment, breaks a rule, hard
-for AI video to render well, weak evidence)? Then defend or
-improve your own idea in one or two sentences. Score every idea 1-10 for "will a stranger watch it
-twice (loop) and send it to a friend".
+Attack the OTHER stories hard but fairly: not a real couple habit, needs sound or explaining, slow start, too much to
+film in 10 seconds, a dog leaves the picture, too close to another page, no tender end, weak evidence, breaks a rule. Then
+defend or improve your own in one or two sentences. Score every story 1-10 for "will a stranger send this to
+their partner".
 
 Reply with only this JSON:
 ```json

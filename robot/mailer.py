@@ -11,6 +11,7 @@ from . import config
 
 TAG = "X-Tishzo-Robot"
 YES_WORDS = {"yes", "y", "ok", "okay", "approve", "approved", "go", "post", "👍", "✅"}
+AGAIN_WORDS = {"again", "redo", "remake"}
 NO_WORDS = {"no", "n", "reject", "skip", "stop", "❌", "👎"}
 
 
@@ -24,7 +25,7 @@ def send(subject: str, html: str, images: list[Path] = (), attachments: list[Pat
     cids = [make_msgid(domain="tishzo")[1:-1] for _ in images]
     for i, cid in enumerate(cids):
         html = html.replace(f"{{img{i}}}", f"cid:{cid}")
-    msg.set_content("Open this email in Gmail to see the pictures. Reply YES or NO.")
+    msg.set_content("Open this email in Gmail to see it properly. Reply YES or NO.")
     msg.add_alternative(html, subtype="html")
     body = msg.get_payload()[1]
     for path, cid in zip(images, cids):
@@ -56,7 +57,7 @@ def _text_of(msg) -> str:
 
 
 def parse_reply(text: str) -> tuple[str | None, str]:
-    """Return ("yes"|"no"|None, your extra words) from the top of a reply."""
+    """Return ("yes"|"no"|"again"|None, your extra words) from the top of a reply."""
     lines = []
     for line in text.splitlines():
         if re.match(r"^\s*(>|On .*(wrote|20\d\d)|-----Original Message|From: |Sent from my)", line):
@@ -70,6 +71,8 @@ def parse_reply(text: str) -> tuple[str | None, str]:
         return "yes", rest
     if first in NO_WORDS:
         return "no", rest
+    if first in AGAIN_WORDS:
+        return "again", rest
     return None, reply
 
 
@@ -90,6 +93,8 @@ def find_reply(code: str) -> tuple[str | None, str]:
                 continue
             if owner not in (msg.get("From") or "").lower():
                 continue                           # only your replies count
+            if "dmarc=fail" in " ".join(msg.get_all("Authentication-Results") or []).lower():
+                continue                           # someone pretending to be you
             answer, words = parse_reply(_text_of(msg))
             if answer:
                 return answer, words

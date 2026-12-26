@@ -1,41 +1,22 @@
 # Tishzo playbook
 
 ## Proven rules
-- (none yet. A rule needs a fair test: 5+ reels with it vs 5+ without on alternating days, winning
-  on median watch % and skip rate and in at least 4 of 5 pairs.)
-- Platform facts we always follow (from Instagram/Meta/Google, not our data): AI label on; max 5
-  hashtags; no other apps' watermarks; never re-post the same video; never ask for votes, tags or
-  shares; every video request asks for one continuous shot in 9:16.
+- (none yet from our own numbers. A rule needs 5+ reels with it clearly beating 5+ without it.)
+- Platform facts we always follow: AI label on; max 5 hashtags; no other apps' watermarks; never re-post the same video; never
+  beg for tags, shares or comments.
 
 ## Failed ideas
-- Mangu story episodes (Ep 2: 168 views, Ep 3: 184). Episodes mean nothing to strangers. The gap
-  between Ep 2 and Ep 3 is noise, so it says nothing about speed ramps.
-- Not doing: 20-60 s stitched Instagram reels (Instagram compares same-length reels; 3-5x cost) and
-  2 posts a day (no proof, over budget).
+- Jelly and fruit under a press (13-19 Dec 2026): about 170-2,000 views, 1 follower. Dropped on 26 Dec.
 
 ## Open hypotheses
-- 8 s loops may beat 13-14 s episodes (watch ~67-134% vs ~30-62%), but the 12-17 episode skipped
-  less than the 12-13 loop (40.8% vs 43.6%, 7d).
-- 12-19 Snow Press, 72h (reach 176): watch 81%, skip 44.2%, 0 shares. It hooked far less than the
-  12-14 hydraulic press (19.8%). One reel. Hypothesis: a bright pastel first frame and a huge
-  machine lower skip.
-- A strong texture moment (noodle ooze, hidden filling, shell crack) earns more shares and saves
-  than going flat alone.
-- Exp 1 (face vs no face, ends 01-02): no result. Plans for 12-20 to 12-25 were all skipped.
-  5+5 now needs daily posts from 12-26 and an end of 01-04 or later. Keep pairs matched.
-- Owner wants: new cute character, big press, totally flat middle, expressive face, holed plate
-  with rainbow noodle ooze, pastel pink.
-- The best reel (~2,008 views) may owe its result to the character, press, single shot or luck.
-- Tension in the first frame lowers the skip rate (small accounts lose ~2 in 3 plays in 3 s).
-- Seamless loops raise watch % through replays.
-- Hook text in the first 2.6 s lowers the skip rate (Exp 4).
-- The big squish at ~3-4 s holds more viewers than at ~5 s (Exp 3).
-- A cute face (same style, new character daily) turns viewers into followers (watch follows per reel).
-- A weekly YouTube compilation gains more subscribers than daily Shorts alone (Exp 2).
+- Evidence from other pages (26 Dec 2026), not ours: on moss_mochi, reels set in bed passed 1M views 17 of 45 times; food 3 of 18;
+  looks, chores, money, car and snow 1 of 33. Its five biggest: a habit every couple knows, one small problem that repeats,
+  a tender end, about 3-4 sends per 100 views.
+- New versions of a hit beat brand-new ideas there (8 of 26 vs 5 of 53 passed 1M).
+- Of 19 couple pages under 10,000 followers, 12 get under 10,000 views on a typical reel.
+- 9-16 seconds is a good length; under 9 almost never goes big. Inside one page length hardly matters.
+- The same pair every day earns more followers than new characters.
 
 ## Current best formula
-One continuous 8-second loop, 9:16, locked-off camera. A NEW cute squishy food or candy character every
-day (shared face style: sparkly eyes, pink blush, tiny mouth) meets a BIG heavy machine. The machine
-already touches it in frame 1, slow steady pressure, the big squish around second 5 (totally flat), then
-it wobbles back whole and unharmed to exactly the starting pose by second 8. Soft pastel background and one strong
-texture moment (page rules). Sound: close-mic ASMR foley only, no music, no voices. On test days follow the test slot.
+Same chow chow couple, new story daily. 10 seconds, one bright cosy room, one still camera, one line of text the whole time, one small
+problem every couple knows, he gives in, they cuddle. Decide after 12 reels.

@@ -1,47 +1,44 @@
 ## Tishzo rules (never break these)
-- Tishzo is a faceless Instagram page of satisfying AI reels. Vertical 9:16, one continuous 8-second shot.
-- Our best reel so far (~2,000 views) showed a glossy orange jelly-fruit character, worried, under a
-  hydraulic press. That is ONE data point, not a proven rule. Story episodes ("Mangu vs blender",
-  13-14 s, "EP" tags) got 170-185 views: every reel must make sense to a stranger with no context.
-- **Cute characters: a NEW one every day.** Each reel stars a different small, squishy food or
-  candy character (e.g. a strawberry, peach, mochi, pudding, marshmallow, jelly cube, dumpling, cherry
-  tomato, gummy candy) that is NOT in the last 7 reels. All of them share ONE cute face style, so the
-  page feels like one brand: big glossy round eyes with white sparkle highlights, soft pink blush
-  cheeks, a tiny soft mouth. Glossy, squishy, toy-like, clearly made of food or candy (not a human,
-  not an infant). Never call it a baby, infant, child or kid. Never copy or name an existing
-  character, cartoon, toy or brand (no NeeDoh, no Jelly Babies, no famous mascots). Follow today's
-  slot for whether it has a face. No episodes, no "EP" tags.
-- **Big and clear**: the machine must be big, heavy and obviously powerful (hydraulic press, industrial
-  roller, giant crusher, heavy stamping machine), never a small hand tool (spatula, paddle, spoon).
-  The MIDDLE picture must look completely different from START: the character squished totally flat
-  or spread wide. A stranger must understand it in one glance.
-- **Truly satisfying, not just flat**: every reel needs ONE strong satisfying texture moment, e.g. the
-  jelly oozing up through a grid of holes in the press plate as glossy colourful noodle strands; a
-  hidden rainbow-layered or glitter-filled centre revealed; a crunchy sugar shell cracking into
-  shiny pieces; thick glossy drips. Simply going flat like a pancake is NOT enough. Use a soft
-  colourful pastel background (not plain grey) so the reel pops in the feed.
-- **Every reel loops seamlessly**: it ends in exactly the same position as it starts (the jelly squishes,
-  bursts or stretches, then wobbles/reforms back; a pressed thing springs back; a new identical one drops
-  into place). Big satisfying moment around second 5; back to the start by second 8. No calm or frozen
-  ending - a dead last frame makes people swipe away; a loop makes them watch again (replays count).
-- Motion and tension must start in the very first second. No slow intro.
-- Plain and smooth: normal speed, no speed ramps, no zoom punches, no freeze or lag, no cuts inside the shot.
-- No people, no human hands or body parts, no faces of real people. Cute characters must clearly be glossy
-  jelly, candy or fruit, never a realistic human or child.
-- No brands, logos, trademarks, famous characters, superhero symbols, film props or copyrighted designs.
-  No readable text inside the video.
-- Nothing gross, violent, dangerous to copy, or sexual. Food and objects only; cute is fine, cruel is not.
-- The character may look worried before the squish (cartoon worry, never pain: no tears, cracks, leaking or
-  suffering). It may squish flat, but it always wobbles back whole, unharmed and fine.
-- **What Instagram rewards**: shares (people sending it to friends), watch % and replays, then likes and
-  saves. Aim for a "no way, I have to send this" moment.
-- **Captions**: first line = plain search words people would type (e.g. "Satisfying hydraulic press vs
-  jelly fruit ASMR"), then one short curious line with 1-2 emojis, then end with "What should go under
-  the press next? 👇" (or the same question for today's machine). If the idea came from a viewer comment,
-  add "Idea from @their_username 🙌". Never write "tag a friend" or "share this" (Instagram punishes bait).
-- **Hashtags**: 3 to 5 specific ones only (Instagram allows at most 5), e.g. #satisfying #asmr
-  #hydraulicpress #jelly #oddlysatisfying.
-- **YouTube**: the title (yt_title) is plain search words, under 70 characters, no question, no
-  "comment"/"vote"/"tag". YouTube gets 0-3 hashtags. Never ask viewers to vote, pick a number, tag or
-  share anywhere.
+- Tishzo is a faceless Instagram page: tiny, sweet, funny moments of ONE cartoon chow chow couple. Every
+  reel has the SAME two dogs and a NEW story. Vertical 9:16, 10 seconds, one unbroken shot.
+- **Look of both:** tiny, chubby, bubbly PUPPY-style cartoon chow chows. Very round big head (about half of the body), fat soft
+  cheeks, short stubby legs, round tummy, small ears, tiny nose, very big dark shiny eyes that show every feeling. Super soft fluffy fur.
+- **HIM:** milk-chocolate brown fur with a cream face mask, cream tummy and cream paws, dark shiny eyes. Never a
+  white puppy beside a golden one: that is the look of gidaengs. A cute grumpy pout, never a scary or old face. Eyes
+  open and round. Plain rust-orange pyjama trousers.
+- **HER:** snow-white fluffy fur all over like a little cloud, rosy pink cheeks, cheeky. Rust-orange pyjama shirt matching his
+  trousers, too big for her.
+- Same size. Their love is sweet and innocent: hugs, cuddles, leaning, holding paws. Clothes may change when the story needs
+  it, faces and fur never change.
+- **The joke is on the FACES and in ONE big action** that a phone viewer cannot miss. Never build a story on a small detail such as a
+  tail, a paw or an object. He acts grumpy, then gives in with a smile or a hug.
+- **Feelings must change, on both faces.** Eyes open and readable. At least two clear changes each (e.g. worried, shocked, happy).
+  Never one frozen laugh or one frozen frown for the whole reel.
+- **Cause, contact, reaction.** One dog wants something from the other from the first second. We SEE the action touch the other dog and
+  SEE the other dog react at once. The picture alone must prove the on-screen line.
+- **The end is different from the start.** They finish closer than they began. Never return to the opening pose, never play backwards.
+- **A good story:** something every real couple knows, ONE small problem, a tender end, both dogs in it. A
+  stranger must understand it in one second, with the sound off, and think "this is us".
+- **What has worked on big couple pages:** in bed, missing each other, looking after each other, fighting and
+  making up. **What has not:** food, chores, money, cars, scenery, looks, one dog alone. This is a lead, not a law.
+- **Simple to film:** one place, a camera that never moves, ONE main action, at most 3 beats, nobody
+  hands an object to somebody, no crowds. AI video changes a dog that leaves the picture and comes back, so keep both dogs
+  in the picture the whole time. If one must leave, he only peeks out of frame or hides under a blanket.
+- Something already moves or is clearly wrong in the first second. No slow intro.
+- Bright, warm, cosy rooms with soft light and cheerful colours. No dark blue bedrooms: other pages own that look.
+- **Numbers choose the reel.** Every story starts from ONE reel on the ranked list (views count double, then likes). Take the
+  highest one that two puppies can act in one 10-second shot. Skip a higher one only for a plain reason, and write that reason down.
+- **Keep everything that made it work:** the habit, who wants what from whom, the feeling, the order (problem, reaction, making up),
+  the moment of the biggest laugh, the happy ending, a similar pace and the same general kind of view (e.g. from above, faces close).
+- **Make the rest ours:** our two puppies, our room and background, our own on-screen line and caption, our own exact moves, our own
+  sounds, and one twist from their characters (his pout, her cheeky look, their chubby bodies). Never copy it shot by shot, never use
+  its pictures, sound or sentences: the owner can report us and Instagram stops recommending pages that mostly copy. No bows, no otters. No brands, logos, famous characters or songs.
+- No people, no hands, no readable text in the scene, nothing gross, violent, sexual or cruel. Nobody gets hurt: a
+  tumble is soft and funny.
+- **On-screen line:** one line for the whole reel, 3 to 8 plain words, usually "POV: ...". Easy English.
+- **Caption:** one short funny line, then one natural question people want to answer. 1-2 emojis. Never write "tag
+  a friend", "share this", "send this" or "comment below": Meta lowers posts that beg.
+- **Hashtags:** 3 to 5 specific ones, e.g. #chowchow #couplehumor #relatablecouple.
+- **YouTube title:** plain search words, under 70 characters, no question.
+- What Instagram rewards: watch time and replays, people sending it to someone, then likes.
 - The robot marks every post as AI-made.

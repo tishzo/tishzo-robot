@@ -1,0 +1,43 @@
+name: Timer
+# GitHub's own schedule is often hours late. This timer waits 15 minutes in the environment "timer", wakes the robot
+# (which reads your YES/NO, makes the reel or posts it), and then starts itself again. It has no access to any secret key.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11,41 * * * *"      # only restarts the chain if it ever stops
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: timer                   # never two chains
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    environment: timer
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Wake the robot, then start the next wait
+        run: |
+          wait=$(gh api "repos/$GH_REPO/environments/timer" --jq '[.protection_rules[]? | select(.type=="wait_timer") | .wait_timer] | max // 0' || echo 0)
+          now=$(TZ=Asia/Kolkata date +%H%M)
+          echo "India time $now, wait timer $wait minutes"
+          if [ "$((10#$now))" -ge 800 ] && [ "$((10#$now))" -le 2345 ]; then
+            busy=0
+            for s in in_progress queued pending waiting; do
+              n=$(gh run list --workflow robot.yml --status "$s" --limit 5 --json databaseId --jq length || echo 0); busy=$((busy + n))
+            done
+            if [ "$busy" -eq 0 ]; then gh workflow run robot.yml --ref main -f command=inbox; else echo "robot is busy, not waking it"; fi
+          fi
+          if [ "$wait" -ge 5 ]; then
+            gh workflow run timer.yml --ref main
+          else
+            echo "::warning::The environment 'timer' has no wait timer yet, so the chain stops here."
+          fi

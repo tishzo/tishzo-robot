@@ -1,15 +1,27 @@
-The owner of Tishzo said NO to today's {{what}} and wrote: "{{feedback}}"
-(If they wrote nothing, assume the pictures did not look good enough or the idea was weak.)
+The owner of Tishzo said NO to today's script and wrote: "{{feedback}}"
+(If they wrote nothing, they did not find the story funny or sweet enough: write a clearly different one.)
 
 {{rules}}
 
-Today's plan:
+Today's script:
 ```json
 {{plan}}
 ```
 
-Fix the plan so it answers the owner's feedback. Keep the same JSON keys. If the feedback asks for a
-different idea, change the idea; otherwise improve the image and video prompts (clearer subject,
-better lighting, stronger first-second tension, a START position the motion can cleanly loop back to).
+Stories of the last 30 days (never repeat one):
+{{recent}}
 
-Reply with only the full updated JSON plan.
+Other pitches from this morning:
+```json
+{{pitches}}
+```
+
+The best reels right now, ranked by real numbers (views count double, then likes):
+```json
+{{scout}}
+```
+Already offered today (choose another reel unless the owner only asked for a change): {{tried}}
+
+Write a better script that answers the feedback. A different story starts from the best-ranked reel that was not offered yet and that two
+puppies can act. Short, simple English. "based_on" is a link copied exactly from the list. "script" keeps its form: a list of
+{"time": "0-3 sec", "what": "one short sentence"}. Reply with only the full JSON, with exactly the same keys as today's script.

@@ -11,7 +11,6 @@ SPEND_FILE = ROOT / "data" / "spend.json"
 PLAYBOOK = ROOT / "playbook.md"
 PROMPTS = ROOT / "prompts"
 ASSETS = ROOT / "assets"
-EXPERIMENT_FILE = ROOT / "data" / "experiment.json"   # the current fair A/B test
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
@@ -61,17 +60,16 @@ VIDEO_MODEL = env("VIDEO_MODEL", "gemini-omni-1.2-flash")
 CLAUDE_MODEL = env("CLAUDE_MODEL", "sonnet")
 
 # --- reel settings -------------------------------------------------------
-VIDEO_SECONDS = int(env("VIDEO_SECONDS", "8"))
+VIDEO_SECONDS = int(env("VIDEO_SECONDS", "10"))
 VIDEO_RESOLUTION = env("VIDEO_RESOLUTION", "720p")
 IMAGE_SIZE = env("IMAGE_SIZE", "2K")
 POST_HOUR_IST = int(env("POST_HOUR_IST", "19"))     # 7 PM
 LAST_REPLY_HOUR_IST = int(env("LAST_REPLY_HOUR_IST", "23"))
 
 # --- safety limits -------------------------------------------------------
-MORNING_PICTURES = env("MORNING_PICTURES", "") == "yes"   # off until the new daily flow is ready
-MAX_IMAGE_ROUNDS = int(env("MAX_IMAGE_ROUNDS", "3"))   # NO -> new images, at most 3 sets a day
-MAX_VIDEO_MAKES = int(env("MAX_VIDEO_MAKES", "2"))     # at most 2 videos a day (incl. auto-retry)
-SEAM_LIMIT = float(env("SEAM_LIMIT", "0"))   # loop-gap limit for an auto remake; 0 = only report it
+DAILY_STORY = env("DAILY_STORY", "yes") == "yes"       # "no" = daily reports only
+MAX_SCRIPTS = int(env("MAX_SCRIPTS", "4"))             # NO -> another story, at most 4 a day (free)
+MAX_VIDEO_MAKES = int(env("MAX_VIDEO_MAKES", "2"))     # a second video only when the owner replies AGAIN
 MONTHLY_BUDGET_INR = float(env("MONTHLY_BUDGET_INR", "2500"))
 USD_TO_INR = float(env("USD_TO_INR", "90"))
 

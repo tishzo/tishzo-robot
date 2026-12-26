@@ -4,6 +4,9 @@ name: Timer
 
 on:
   workflow_dispatch:
+  push:                          # changing this file also starts the chain
+    branches: [main]
+    paths: [.github/workflows/timer.yml]
   schedule:
     - cron: "11,41 * * * *"      # only restarts the chain if it ever stops
 

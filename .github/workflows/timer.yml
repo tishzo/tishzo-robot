@@ -1,5 +1,5 @@
 name: Timer
-# GitHub's own schedule is often hours late. This timer waits 15 minutes in the environment "timer", wakes the robot
+# Started 2026-12-27. GitHub's own schedule is often hours late. This timer waits 15 minutes in the environment "timer", wakes the robot
 # (which reads your YES/NO, makes the reel or posts it), and then starts itself again. It has no access to any secret key.
 
 on:

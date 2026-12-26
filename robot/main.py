@@ -744,7 +744,12 @@ def publish() -> None:
     mailer.send(f"[Tishzo] Posted ✅ {plan['title']}", email_shell(f"<h2>Posted ✅</h2><p>{esc(plan['title'])}{links}</p>"))
 
 
-COMMANDS = {"publish": publish, "stills": stills, "clip": clip, "morning": morning, "inbox": inbox, "post": post, "weekly": weekly,
+def scout() -> None:
+    from . import scout as step
+    step.scout()
+
+
+COMMANDS = {"publish": publish, "scout": scout, "stills": stills, "clip": clip, "morning": morning, "inbox": inbox, "post": post, "weekly": weekly,
             "test-email": test_email, "check": check}
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ on:
     - cron: "30 13 * * *"       # 7:00 PM IST  -> post the approved reel
   push:                         # a new picture list or test clip -> make only that
     branches: [main]
-    paths: [prompts/stills.json, prompts/clip.json, prompts/publish.json]
+    paths: [prompts/stills.json, prompts/clip.json, prompts/publish.json, prompts/pages.json]
   workflow_dispatch:
     inputs:
       command:
@@ -55,7 +55,7 @@ jobs:
             "30 3 * * *")      echo "cmd=morning" >> "$GITHUB_OUTPUT" ;;
             "30 13 * * *")     echo "cmd=post" >> "$GITHUB_OUTPUT" ;;
             "*/20 4-17 * * *") echo "cmd=inbox" >> "$GITHUB_OUTPUT" ;;
-            *)                 echo "cmd=${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[publish]') && 'publish' || contains(github.event.head_commit.message, '[clip]') && 'clip' || 'stills') || github.event.inputs.command }}" >> "$GITHUB_OUTPUT" ;;
+            *)                 echo "cmd=${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[publish]') && 'publish' || contains(github.event.head_commit.message, '[scout]') && 'scout' || contains(github.event.head_commit.message, '[clip]') && 'clip' || 'stills') || github.event.inputs.command }}" >> "$GITHUB_OUTPUT" ;;
           esac
 
       - name: Run robot

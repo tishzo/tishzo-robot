@@ -1,10 +1,13 @@
 {
-  "note": "Couple test, picture 3: cuter bear, closer",
-  "ref": null,
+  "note": "Couple test, picture 4: fixes",
+  "ref": {
+    "sha": "fdeb8b8e6b5b3690cdb94d456d9174b1bf4dec9d",
+    "name": "couple_3.jpg"
+  },
   "shots": [
     {
-      "name": "couple_3",
-      "prompt": "Vertical 9:16 close-up still from a high-end, very cute, highly stylised 3D animated film, plush-toy softness, big expressive eyes. A romantic couple of two grown-up cartoon animals in bed at night, faces large in the frame. HIM, on the left: a big chubby cartoon polar bear, NOT realistic: huge perfectly round marshmallow head, extremely fluffy cream-white fur, very short flat muzzle, small shiny round black button nose, enormous glossy dark-brown eyes with bright highlights set wide apart, soft pink blush on full squishy cheeks, tiny round ears, a messy little tuft on top. He is wide awake, eyebrows raised in the middle, a small wobbly helpless loving smile, looking straight at the camera, squeezed at the edge of the bed with no blanket. HER, on the right: an adult chubby golden hamster with honey-gold fur, white muzzle and white belly, very full cheeks, tiny pink nose, small round ears, long lashes. She is fast asleep, sprawled on her back, blissful smile, mouth slightly open, hogging the whole fluffy white duvet, one tiny pink foot squashed right into his cheek so the cheek bulges. She is about half his size. They wear matching chunky mustard-yellow cable-knit jumpers; hers is his old one, far too big, long floppy sleeves hiding her paws. Both faces fully visible, together filling the middle and lower part of the frame. Behind them a plain deep teal wall, a warm bedside lamp glowing, a window with soft falling snow and blue night light. The top fifth is only plain teal wall. Extremely soft detailed fur, wet sparkling eyes, warm cosy cinematic light with blue rim light, rich colours. Clearly grown-ups and a loving couple. Original character designs. No claws, no teeth, no text, no letters, no logos, no watermark, no humans, no children, no hats, no scarves, no flowers, no bows."
+      "name": "couple_4",
+      "prompt": "Edit the reference picture. Keep the same art style, same bed, same teal wall, lamp, snowy window, light, camera angle, same mustard-yellow jumpers and exactly the same polar bear: same round head, huge glossy brown eyes, pink blush, tuft of hair, helpless loving smile, looking at the camera. Change only these things. 1) There must be NO foot anywhere. What comes out of her raised sleeve is her small pink hamster HAND: the open palm is squashed flat against his cheek, pushing his face away in her sleep, so his cheek bulges and squishes around her fingers. 2) Make HER clearly a grown-up woman and his girlfriend: noticeably bigger than now, her head about two thirds the size of his, lying at the same height as him with her head on the same long pillow, slightly slimmer face with full cheeks, long elegant lashes, defined eyebrows. Same honey-gold fur, white muzzle, pink nose, fast asleep with a blissful open-mouth smile. 3) She has pulled the whole fluffy duvet around herself up to her chest, and he has no blanket at all. Correct anatomy: each character has two arms, one hand per sleeve. Vertical 9:16, top fifth only plain teal wall. No text, no letters, no logos, no watermark, no humans, no children, no claws."
     }
   ]
 }

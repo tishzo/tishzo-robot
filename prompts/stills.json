@@ -1,13 +1,10 @@
 {
-  "note": "Couple test, picture 4: fixes",
-  "ref": {
-    "sha": "fdeb8b8e6b5b3690cdb94d456d9174b1bf4dec9d",
-    "name": "couple_3.jpg"
-  },
+  "note": "Chow couple, picture 1",
+  "ref": null,
   "shots": [
     {
-      "name": "couple_4",
-      "prompt": "Edit the reference picture. Keep the same art style, same bed, same teal wall, lamp, snowy window, light, camera angle, same mustard-yellow jumpers and exactly the same polar bear: same round head, huge glossy brown eyes, pink blush, tuft of hair, helpless loving smile, looking at the camera. Change only these things. 1) There must be NO foot anywhere. What comes out of her raised sleeve is her small pink hamster HAND: the open palm is squashed flat against his cheek, pushing his face away in her sleep, so his cheek bulges and squishes around her fingers. 2) Make HER clearly a grown-up woman and his girlfriend: noticeably bigger than now, her head about two thirds the size of his, lying at the same height as him with her head on the same long pillow, slightly slimmer face with full cheeks, long elegant lashes, defined eyebrows. Same honey-gold fur, white muzzle, pink nose, fast asleep with a blissful open-mouth smile. 3) She has pulled the whole fluffy duvet around herself up to her chest, and he has no blanket at all. Correct anatomy: each character has two arms, one hand per sleeve. Vertical 9:16, top fifth only plain teal wall. No text, no letters, no logos, no watermark, no humans, no children, no claws."
+      "name": "chow_1",
+      "prompt": "Vertical 9:16 still from a high-end, very cute, highly stylised 3D animated film, plush-toy softness, big expressive glossy eyes. A romantic couple, boyfriend and girlfriend, two grown-up chubby cartoon chow chow dogs of the SAME height and the same roundness, sitting pressed together on a cream sofa on a sunny morning, facing the camera, faces large in the frame. HIM, on the left: chubby fluffy male chow chow with pale silver-blue fur and a cream muzzle and cream eyebrow patches, a wide flat-topped head with a thick lion-like mane, small low rounded ears, heavy half-closed eyelids over big dark glossy eyes, a grumpy flat little mouth, soft cheeks. His face looks unimpressed, but his fluffy curled tail beside him is wagging happily with a slight motion blur. He wears only plain rust-orange pyjama trousers, his fluffy chest bare. HER, on the right: chubby fluffy female chow chow with warm soft apricot fur all over, a rounder head, taller upright rounded ears with one tip folded over, huge sparkling brown eyes with long lashes, rosy cheeks, a cheeky open smile with a little blue-violet tongue sticking out. She wears the matching plain rust-orange pyjama shirt, clearly his and far too big for her, the sleeves falling over her paws. She hugs his arm with both paws and leans her cheek on his shoulder. Setting: a bright cosy living room, warm cream and pale peach walls, soft golden morning sunlight, one green plant, a knitted blanket; background softly blurred. The top fifth is only plain warm cream wall. Extremely soft detailed fur, bright cheerful colours, gentle rim light. They clearly read as an adult couple in love, not siblings, not babies. Original character designs. Each dog has two arms and two legs. No text, no letters, no logos, no watermark, no humans, no hats, no scarves, no flowers, no bows, no collars, no glasses."
     }
   ]
 }

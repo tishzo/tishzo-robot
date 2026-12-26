@@ -16,7 +16,10 @@
 - Of 19 couple pages under 10,000 followers, 12 get under 10,000 views on a typical reel.
 - 9-16 seconds is a good length; under 9 almost never goes big. Inside one page length hardly matters.
 - The same pair every day earns more followers than new characters.
+- Ours, weak: the first frame should show clear movement or trouble. The 12-19 press reel opened nearly still (7d skip 44%), but one
+  reel cannot show why.
 
 ## Current best formula
 Same chow chow couple, new story daily. 10 seconds, one bright cosy room, one still camera, one line of text the whole time, one small
 problem every couple knows, he gives in, they cuddle. Decide after 12 reels.
+Couple reels posted: 1 (26 Dec, bed). It has not reached 72h yet.

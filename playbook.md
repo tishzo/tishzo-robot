@@ -21,8 +21,8 @@
   machine lower skip.
 - A strong texture moment (noodle ooze, hidden filling, shell crack) earns more shares and saves
   than going flat alone.
-- Exp 1 (face vs no face, ends 01-02): no result. No reel after 12-19 in the data; 12-24 skipped.
-  5+5 now needs daily posts from 12-25 and an end of 01-03 or later. Keep pairs matched.
+- Exp 1 (face vs no face, ends 01-02): no result. Plans for 12-20 to 12-25 were all skipped.
+  5+5 now needs daily posts from 12-26 and an end of 01-04 or later. Keep pairs matched.
 - Owner wants: new cute character, big press, totally flat middle, expressive face, holed plate
   with rainbow noodle ooze, pastel pink.
 - The best reel (~2,008 views) may owe its result to the character, press, single shot or luck.

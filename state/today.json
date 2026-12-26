@@ -1,54 +1,53 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "feedback": [],
   "image_rounds": 1,
   "video_makes": 0,
   "morning_tries": 1,
   "reports_sent": true,
-  "stage": "skipped",
-  "stage_at": "2026-12-25T23:26:28+05:30",
-  "lesson": "Most important lesson: post every day from today and move the face test's end date to at least 01-03, because with 12-24 skipped, 5 face and 5 no-face reels no longer fit by 01-02.",
+  "stage": "awaiting_images",
+  "stage_at": "2026-12-26T16:00:50+05:30",
+  "lesson": "The most important lesson: nothing has been posted since 12-19, so post daily from today and move the face test's end date to 01-04 or later, or there won't be enough reels to compare face with no face.",
   "plan": {
-    "title": "Grape Gummy vs the Rainbow Noodle Roller",
+    "title": "Lemon Pudding vs the Rainbow Noodle Crusher",
     "format": "squish",
-    "variable_tested": "cute_face_vs_plain, arm B: NO FACE. Same giant holed roller, butter-yellow studio, 8 s loop, pressure from frame 1, rainbow noodle ooze and flat squish at second 5 as the 12-24 plan. The object is a new grape gummy, to keep the daily-new rule. 12-24 was not posted, so a matching face reel is still needed to complete the pair.",
-    "idea": "One locked-off, continuous 8-second shot in a pastel butter-yellow studio. A plump, glossy, translucent purple grape gummy dome sits under a giant steel roller with a few large round holes, which is already pressing a dent into its right side. The roller rolls slowly from right to left, and thick rainbow noodles squeeze up through the holes. At second 5 the roller has passed the centre, showing the gummy totally flat and wide with a field of rainbow noodles standing on it. The roller then rolls back, the noodles sink into the purple sheet, and the gummy swells up whole, ending in the same dented pose as the first frame.",
+    "variable_tested": "cute_face_vs_plain, arm B: no face. The lemon pudding is a new object, with a new machine (twin-piston crusher with a holed plate) in a pastel pink studio. The 8 s loop, contact in frame 1, noodle ooze and flat squish at second 5 follow the usual formula. Compare it only with a face reel that uses this same machine and setting.",
+    "idea": "A glossy, translucent lemon-yellow pudding dome with a smooth, plain surface sits on a polished steel block in a soft pastel pink studio. A giant chrome crusher, driven by two thick pistons, has a round plate full of large holes already pressing into its top. The plate sinks slowly and steadily, the pudding bulges wide, and fat noodle strands in turquoise, violet, orange and lime push up through the holes. At second 5 the pudding is totally flat, a wide yellow disc spreading well past the plate, with a thick bunch of rainbow noodles standing above it. The plate then lifts smoothly, the strands slide back down, and the dome wobbles back to exactly its starting shape with the plate resting on top. One locked-off shot with close-mic foley sound only.",
     "mascot": false,
-    "machine": "holed steel roller",
-    "setting": "butter-yellow studio",
-    "yt_title": "Grape gummy vs rainbow noodle roller | Satisfying ASMR",
+    "machine": "twin-piston crusher",
+    "setting": "pastel pink studio",
+    "yt_title": "Lemon pudding vs giant crusher | Rainbow noodle squish ASMR",
     "viewer_idea": "",
-    "why_it_won": "It keeps today's no-face test clean with a new, bright object, one simple rainbow surprise and a dent visible from the first frame. The pitches' fixes are included so the flat moment stays visible and the loop joins, though whether it earns shares is still unproven.",
-    "start_image_prompt": "Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, brushed steel machine with tiny scratches, clean seamless matte pastel butter-yellow studio backdrop and matching butter-yellow tabletop, unbranded machine with plain metal surfaces, empty scene with only the creature and the machine, creature centered in the middle third, machine entering from the top, empty space at the top and bottom edges. The creature is a plump, rounded grape gummy dome, deep glossy translucent purple, squishy and toy-like, with a perfectly smooth shiny surface all over. A giant, heavy, horizontal brushed steel roller drum with a few large round holes, much bigger than the gummy, hangs from thick steel arms entering from the upper right. The roller presses into the upper right side of the gummy, making a clear dent, while the left side of the dome bulges outward. Slightly elevated camera angle that shows the whole gummy and the tabletop around it.",
-    "middle_image_prompt": "Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, brushed steel machine with tiny scratches, clean seamless matte pastel butter-yellow studio backdrop and matching butter-yellow tabletop, unbranded machine with plain metal surfaces, empty scene with only the creature and the machine, creature centered in the middle third, machine entering from the top, empty space at the top and bottom edges. The same grape gummy, deep glossy translucent purple with a perfectly smooth shiny surface, is now rolled completely flat into a very wide, thin, glossy purple sheet spread across the tabletop. The same giant heavy brushed steel roller drum with a few large round holes, on thick steel arms, has rolled past the centre to the left side of the sheet. A dense field of thick, glossy rainbow noodle strands in pink, orange, yellow, green and blue stands up from the flat purple sheet in the open area to the right of the roller, and more thick strands squeeze up through the holes of the drum. Same slightly elevated camera angle, same light.",
-    "video_prompt": "One continuous locked-off shot at normal speed. [0-2s] the heavy holed steel roller, already dented into the right side of the purple gummy, rolls slowly leftward at a steady speed; the soft gummy bulges to the left and jiggles, and short thick rainbow strands squeeze up through the large holes. [2-5s] the roller keeps rolling left with slow, heavy weight; the gummy spreads flat and glossy behind it, and thick rainbow strands are left standing on the flat purple sheet. [5-6s] the roller is left of centre; the gummy is completely flat and wide, and the whole field of glossy rainbow noodles stands in clear view, swaying gently. [6-8s] the roller rolls steadily back to the right; the strands sink smoothly down into the purple sheet, the sheet gathers and swells back into the same rounded dome, gives one soft wobble, and the roller presses into its right side in exactly the starting position, whole and unharmed. SFX: low steel roller rumble from 0s, thick wet gelatin squish and ooze from 2s to 5s, soft glossy jiggle wobble at 7s.",
+    "why_it_won": "It keeps our best lead (a big press already touching a glossy jelly) and adds a clear rainbow noodle surprise, using fewer, fatter strands so the video model has a better chance of rendering them cleanly. It has no face because today is that side of the face test, and it needs a matching face reel on the same setup to tell us anything.",
+    "start_image_prompt": "Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, camera locked off slightly above the level of the plate. A plump, glossy, translucent lemon-yellow pudding dome with a smooth, uniform, plain surface sits on a polished brushed steel block. A giant, heavy chrome crusher driven by two thick hydraulic pistons, with a thick round steel plate pierced by a grid of large round holes, is already pressing into the top of the pudding, denting it so its sides bulge outward. Tiny rounded tips of turquoise, violet, orange and lime jelly are just peeking into a few of the holes. Single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, brushed steel machine with tiny scratches, clean seamless matte soft pastel pink studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the pudding and the machine, pudding centered in the middle third, machine entering from the top, empty space at the top and bottom edges.",
+    "middle_image_prompt": "Vertical 9:16, extreme close-up, 100mm macro lens, shallow depth of field, photorealistic product-commercial footage, camera locked off slightly above the level of the plate. The same glossy, translucent lemon-yellow pudding is pressed completely flat into a very wide, thin, shiny disc on the same polished brushed steel block, its smooth edges spreading far out beyond the rim of the plate on all sides. The same giant chrome crusher with two thick hydraulic pistons has its round holed steel plate pushed all the way down. A dense bunch of fat, glossy jelly noodle strands in turquoise, violet, orange and lime rises tall through every hole and curls over the top of the plate. Single soft key light with strong backlight glowing through the translucent jelly, subtle subsurface scattering, faint natural film grain, brushed steel machine with tiny scratches, clean seamless matte soft pastel pink studio backdrop, unbranded machine with plain metal surfaces, empty scene with only the pudding and the machine, pudding centered in the middle third, machine entering from the top, empty space at the top and bottom edges.",
+    "video_prompt": "One continuous 8-second shot, locked-off camera, normal speed. [0-2s] The holed steel plate, already touching the lemon-yellow gelatin pudding, presses down slowly at a steady speed; the pudding trembles and bulges at the sides, and short coloured noodle tips push into the holes. [2-5s] Slow, heavy, viscous squish; fat glossy turquoise, violet, orange and lime jelly strands extrude upward through the holes, growing steadily longer, while the yellow body spreads wider and thinner. [5-6s] The pudding lies totally flat as a wide shiny disc and the full bunch of rainbow strands stands tall above the plate, swaying and curling softly. [6-8s] The plate lifts smoothly at a steady speed; the strands slide back down through the holes into the yellow jelly, which draws inward, rises, wobbles and settles into exactly its starting dome shape and position, whole and smooth, with the plate resting on its top as in the first frame. SFX: low hydraulic hiss from 0s, soft wet gelatin squelch and noodle squish from 2s to 5s, bouncy glossy jiggle wobble at 7s. Only these foley sounds.",
     "hook_text": "",
-    "caption": "Satisfying grape gummy vs giant roller rainbow noodle ASMR\nOne purple gummy, so many colours inside 🍇🌈\nWhat should go under the roller next? 👇",
+    "caption": "Satisfying hydraulic crusher vs lemon jelly pudding ASMR\nWait for the colours hiding inside 🍋🌈\nWhat should go under the crusher next? 👇",
     "hashtags": [
       "#satisfying",
       "#asmr",
-      "#oddlysatisfying",
+      "#hydraulicpress",
       "#jelly",
-      "#rainbow"
+      "#oddlysatisfying"
     ],
     "test_var": "cute_face_vs_plain",
     "test_arm": "B",
     "debate": [
       {
         "agent": "Data Agent",
-        "title": "Grape Gummy vs the Rainbow Noodle Roller"
+        "title": "Lemon Pudding vs the Rainbow Noodle Press"
       },
       {
         "agent": "Trend Agent",
-        "title": "Blueberry Mochi vs Rainbow Noodle Roller (No Face)"
+        "title": "Dragon Fruit Jelly vs the Glitter Noodle Press"
       },
       {
         "agent": "Viewer Agent",
-        "title": "Grape Gummy vs the Rainbow Noodle Roller"
+        "title": "Lemon Pudding vs the Twin-Piston Crusher"
       }
     ]
   },
-  "images_sha": "e8e64d8b0351999311a7eedb173f491d4a1654e3",
-  "code": "TZ1225-3D4E",
-  "collected_on": "2026-12-25"
+  "images_sha": "f353c191a316a969b2cede752a5ba0bfd8c4a428",
+  "code": "TZ1226-A200"
 }

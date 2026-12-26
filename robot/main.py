@@ -647,7 +647,25 @@ def check() -> None:
     mailer.send("[Tishzo] All keys work ✅", email_shell("<p>" + "<br>".join(esc(l) for l in lines) + "</p>"))
 
 
-COMMANDS = {"morning": morning, "inbox": inbox, "post": post, "weekly": weekly,
+def stills() -> None:
+    """Make only the pictures listed in prompts/stills.json (at most 4). Never posts, never touches today's reel."""
+    from . import gemini
+    job = json.loads((config.ROOT / "prompts" / "stills.json").read_text(encoding="utf-8"))
+    folder, paths, refs = work(), [], []
+    if job.get("ref"):                            # keep the same characters as an earlier picture
+        refs = [media.fetch(job["ref"]["sha"], job["ref"]["name"], folder / "ref.jpg")]
+    try:
+        for shot in job["shots"][:4]:
+            out = folder / f"{shot['name']}.jpg"
+            paths.append(placeholder(shot["name"], out) if config.DRY_RUN
+                         else gemini.make_image(shot["prompt"], out, references=refs))
+    finally:
+        if paths:                                 # keep paid pictures even if a later one fails
+            sha = media.save(paths, fresh=False)
+            print("\n".join(media.url(sha, p.name) for p in paths))
+
+
+COMMANDS = {"stills": stills, "morning": morning, "inbox": inbox, "post": post, "weekly": weekly,
             "test-email": test_email, "check": check}
 
 if __name__ == "__main__":

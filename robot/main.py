@@ -360,6 +360,9 @@ def morning() -> None:
                 print("Weekly report failed:", config.scrub(str(exc)))
         state["reports_sent"] = True
         store.save_state(state)
+    if not config.MORNING_PICTURES:           # old press format stopped 26 Dec 2026: report only, nothing paid
+        set_stage(state, "skipped")
+        return
     state["plan"] = debate()
     store.save_state(state)
     make_images(state)

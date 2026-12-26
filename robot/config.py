@@ -68,6 +68,7 @@ POST_HOUR_IST = int(env("POST_HOUR_IST", "19"))     # 7 PM
 LAST_REPLY_HOUR_IST = int(env("LAST_REPLY_HOUR_IST", "23"))
 
 # --- safety limits -------------------------------------------------------
+MORNING_PICTURES = env("MORNING_PICTURES", "") == "yes"   # off until the new daily flow is ready
 MAX_IMAGE_ROUNDS = int(env("MAX_IMAGE_ROUNDS", "3"))   # NO -> new images, at most 3 sets a day
 MAX_VIDEO_MAKES = int(env("MAX_VIDEO_MAKES", "2"))     # at most 2 videos a day (incl. auto-retry)
 SEAM_LIMIT = float(env("SEAM_LIMIT", "0"))   # loop-gap limit for an auto remake; 0 = only report it

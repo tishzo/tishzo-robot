@@ -1,7 +1,7 @@
 {
   "name": "reel2_arm",
   "seconds": 10.04,
-  "sha": "aca17e3bfe0ec79f0c1f37a1111b54015d6c83df",
+  "sha": "3c4984e85ddb749833ba655f20fa1f65488e0178",
   "video": "reel2_arm.mp4",
   "cover": "reel2_arm_cover.jpg",
   "plan": {
@@ -18,5 +18,7 @@
       "#chowchow"
     ],
     "yt_title": "He just wanted his arm back | Cute puppy couple cartoon"
-  }
+  },
+  "backup": "reel2_arm_b.mp4",
+  "cover_ms": 4700
 }

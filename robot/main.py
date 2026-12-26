@@ -4,6 +4,7 @@ morning : learn from numbers -> agents debate -> 3 pictures (start/middle/end) -
 inbox   : read your YES/NO -> make the video / new pictures -> preview email -> (YES) approved
 post    : 7 PM -> post the approved reel to Instagram with the AI label
 """
+import datetime as dt
 import html
 import json
 import re
@@ -700,18 +701,30 @@ def publish() -> None:
     name, plan = job["name"], job["plan"]
     done_file = config.ROOT / "data" / "published.json"
     done = store.load(done_file, {})
-    if name in done:
-        print(f"{name} was already posted (or tried); not posting it again.")
+    before = done.get(name)
+    if before and before["status"] not in ("started", "failed"):
+        print(f"{name} was already posted; not posting it again.")
         return
+    if before:                                # an earlier try stopped: make sure nothing went live
+        live = instagram.posted_since(dt.datetime.fromisoformat(before["at"]))
+        if live:
+            raise RuntimeError(f"{name} may already be live, not posting again: {live}")
     caption = caption_text(plan)
     reel = media.fetch(job["sha"], job["video"], work() / "publish.mp4")
-    done[name] = {"at": config.now_ist().isoformat(timespec="minutes"), "status": "started"}
+    done[name] = {"at": (before or {}).get("at") or config.now_ist().isoformat(timespec="minutes"),
+                  "status": "started"}
     store.save(done_file, done)
     if config.DRY_RUN:
         result, extra = {"media_id": "dry-run", "permalink": "(dry run, not posted)"}, {}
     else:
-        result = instagram.post_reel(media.url(job["sha"], job["video"]), caption,
-                                     media.url(job["sha"], job["cover"]))
+        try:
+            result = instagram.post_reel(
+                media.url(job["sha"], job["video"]), caption, media.url(job["sha"], job["cover"]),
+                media.url(job["sha"], job["backup"]) if job.get("backup") else None, job.get("cover_ms"))
+        except Exception as exc:
+            done[name].update(status="failed", problem=config.scrub(str(exc))[:1500])
+            store.save(done_file, done)
+            raise
         done[name].update(status="on Instagram", instagram=result)
         store.save(done_file, done)
         try:

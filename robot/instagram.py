@@ -49,29 +49,56 @@ def account() -> dict:
 
 
 # --- posting ------------------------------------------------------------------
-def post_reel(video_url: str, caption: str, cover_url: str | None = None) -> dict:
-    ig_id = account()["user_id"]
-    params = {"media_type": "REELS", "video_url": video_url, "caption": caption,
-              "share_to_feed": "true", "is_ai_generated": "true"}
-    if cover_url:
-        params["cover_url"] = cover_url
+def _prepare(ig_id: str, params: dict) -> str:
+    """Hand the video to Instagram and wait until it is ready. Nothing is public yet."""
     container = _post(f"{ig_id}/media", **params)["id"]
     for _ in range(30):                     # up to ~10 minutes
-        status = _get(container, fields="status_code,status").get("status_code")
+        info = _get(container, fields="status_code,status")
+        status = info.get("status_code")
         if status == "FINISHED":
-            break
+            return container
         if status in ("ERROR", "EXPIRED"):
-            raise RuntimeError(f"Instagram could not process the video ({status}).")
+            raise RuntimeError(f"Instagram could not process the video ({status}): {info.get('status')}")
         time.sleep(20)
-    else:
-        raise RuntimeError("Instagram took too long to process the video.")
+    raise RuntimeError("Instagram took too long to process the video.")
+
+
+def posted_since(when: dt.datetime) -> list[str]:
+    """Links of everything that went live on the account after this moment."""
+    rows = _get(f"{account()['user_id']}/media", fields="id,permalink,timestamp", limit=10)["data"]
+    return [r.get("permalink") or r["id"] for r in rows
+            if dt.datetime.fromisoformat(r["timestamp"].replace("+0000", "+00:00")) >= when]
+
+
+def post_reel(video_url: str, caption: str, cover_url: str | None = None,
+              backup_url: str | None = None, cover_ms: int | None = None) -> dict:
+    """Post one reel. If Instagram refuses the file, the backup copy is tried, then the backup with
+    a cover taken from the video. Only one of them is ever published."""
+    ig_id = account()["user_id"]
+    tries = [(video_url, cover_url)] + ([(backup_url, cover_url), (backup_url, None)] if backup_url else [])
+    problems, container = [], None
+    for url, cover in tries:
+        params = {"media_type": "REELS", "video_url": url, "caption": caption,
+                  "share_to_feed": "true", "is_ai_generated": "true"}
+        if cover:
+            params["cover_url"] = cover
+        elif cover_ms:
+            params["thumb_offset"] = str(cover_ms)
+        try:
+            container = _prepare(ig_id, params)
+            break
+        except RuntimeError as exc:
+            problems.append(str(exc))
+            print("refused:", exc)
+    if not container:
+        raise RuntimeError(" | ".join(problems))
     media_id = _post(f"{ig_id}/media_publish", creation_id=container)["id"]
     try:                                     # the reel is live now: never fail after this point
         info = _get(media_id, fields="id,permalink,timestamp")
     except RuntimeError:
         info = {}
     return {"media_id": media_id, "permalink": info.get("permalink") or "https://instagram.com/tishzo",
-            "timestamp": info.get("timestamp")}
+            "timestamp": info.get("timestamp"), **({"refused_first": problems} if problems else {})}
 
 
 # --- insights -----------------------------------------------------------------

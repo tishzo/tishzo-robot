@@ -6,6 +6,9 @@ on:
     - cron: "30 3 * * *"        # 9:00 AM IST  -> morning: learn, debate, pictures
     - cron: "*/20 4-17 * * *"   # every 20 min, 9:30 AM - 11:20 PM IST -> read your replies
     - cron: "30 13 * * *"       # 7:00 PM IST  -> post the approved reel
+  push:                         # a new picture list -> make only those pictures (max 4)
+    branches: [main]
+    paths: [prompts/stills.json]
   workflow_dispatch:
     inputs:
       command:
@@ -52,7 +55,7 @@ jobs:
             "30 3 * * *")      echo "cmd=morning" >> "$GITHUB_OUTPUT" ;;
             "30 13 * * *")     echo "cmd=post" >> "$GITHUB_OUTPUT" ;;
             "*/20 4-17 * * *") echo "cmd=inbox" >> "$GITHUB_OUTPUT" ;;
-            *)                 echo "cmd=${{ github.event.inputs.command }}" >> "$GITHUB_OUTPUT" ;;
+            *)                 echo "cmd=${{ github.event_name == 'push' && 'stills' || github.event.inputs.command }}" >> "$GITHUB_OUTPUT" ;;
           esac
 
       - name: Run robot

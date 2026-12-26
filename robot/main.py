@@ -776,6 +776,37 @@ def scout() -> None:
     step.scout()
 
 
+def rehearse() -> None:
+    """Free practice of everything after the YES, on the paid clip of 26 Dec: real agents, real checks, real sound and words.
+    It makes no picture or video, sends no email, posts nothing and leaves today's state alone."""
+    global log_plan
+    raw_sha = "2869a2d6784eeaebfa12b185b8d46f3babc0d234"
+    config.STATE_FILE = work() / "rehearsal_state.json"
+    log_plan = lambda state: None
+    mails = []
+    mailer.send = lambda subject, html, images=(), attachments=(): mails.append({"subject": subject, "html": html, "attached": len(attachments)})
+    plan = json.loads((config.ROOT / "prompts" / "publish.json").read_text(encoding="utf-8"))["plan"]
+    plan.update(kept="the arm trapped under a sleeping partner, the slow pull, being caught, the happy hug",
+                changed="our puppies, our bedroom, our words",
+                script=[{"time": "0-3 sec", "what": "She sleeps and hugs his arm. He is awake and carefully pulls it."},
+                        {"time": "3-7 sec", "what": "Her eyes open. He freezes. She pulls the arm back."},
+                        {"time": "7-10 sec", "what": "He gives up and smiles. They cuddle."}])
+    state = {"date": config.today_str(), "feedback": [], "video_makes": 1, "plan": plan, "raw_sha": raw_sha}
+    write_prompts(state)
+    media.fetch(raw_sha, "pup_1.jpg", work() / "start.jpg")
+    start = claude.ask_json(claude.prompt("check_start", couple=COUPLE, start="work/start.jpg",
+                                          wanted="Our two puppies in bed seen from above; she hugs his arm and sleeps, he is awake."),
+                            tools=claude.READ_ONLY, timeout=420)
+    media.fetch(raw_sha, "pups_arm_a.mp4", work() / "raw.mp4")
+    real = media.fetch
+    media.fetch = lambda sha, name, out: out if name == "raw.mp4" else real(sha, name, out)
+    finish_reel(state)
+    store.save(config.ROOT / "data" / "rehearsal.json",
+               {"at": config.now_ist().isoformat(timespec="minutes"), "prompts": state["plan"]["prompts"], "start_check": start,
+                "check": state["check"], "seconds": state["actual_seconds"], "result": media.url(state["video_sha"], "reel.mp4"),
+                "sheet": media.url(state["video_sha"], "sheet.jpg"), "stage": state["stage"], "mails": mails})
+
+
 def stopped(name: str, exc: Exception) -> None:
     """Something went wrong: remember where, never repeat a paid step, tell the owner once a day."""
     traceback.print_exception(exc)
@@ -799,7 +830,7 @@ def stopped(name: str, exc: Exception) -> None:
             pass
 
 
-COMMANDS = {"idle": lambda: print("Nothing to do."), "publish": publish, "scout": scout, "stills": stills, "clip": clip, "morning": morning, "inbox": inbox, "post": post, "weekly": weekly,
+COMMANDS = {"idle": lambda: print("Nothing to do."), "publish": publish, "scout": scout, "rehearse": rehearse, "stills": stills, "clip": clip, "morning": morning, "inbox": inbox, "post": post, "weekly": weekly,
             "test-email": test_email, "check": check}
 
 if __name__ == "__main__":

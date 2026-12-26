@@ -51,5 +51,5 @@ def image_cost_usd() -> float:
     return config.IMAGE_PRICE_USD.get(config.IMAGE_SIZE, 0.0504)
 
 
-def video_cost_usd() -> float:
-    return config.VIDEO_PRICE_PER_SEC_USD.get(config.VIDEO_RESOLUTION, 0.07) * config.VIDEO_SECONDS
+def video_cost_usd(seconds: int | None = None) -> float:
+    return config.VIDEO_PRICE_PER_SEC_USD.get(config.VIDEO_RESOLUTION, 0.07) * (seconds or config.VIDEO_SECONDS)

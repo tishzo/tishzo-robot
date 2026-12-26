@@ -56,17 +56,18 @@ def make_image(prompt: str, out: Path, references: list[Path] | None = None) -> 
     return out
 
 
-def make_video(prompt: str, first: Path, last: Path, out: Path) -> Path:
-    """One video that starts on the first image and ends on the last image."""
-    cost = store.video_cost_usd()
+def make_video(prompt: str, first: Path, last: Path | None, out: Path, seconds: int | None = None) -> Path:
+    """One video that starts on the first image (and ends on the last image, if there is one)."""
+    seconds = seconds or config.VIDEO_SECONDS
+    cost = store.video_cost_usd(seconds)
     if not store.can_spend(cost * config.USD_TO_INR):
         raise RuntimeError("Monthly budget reached: no more videos this month.")
     interaction = client().interactions.create(
         model=config.VIDEO_MODEL,
-        input=[_image_part(first), _image_part(last), {"type": "text", "text": prompt}],
+        input=[_image_part(p) for p in (first, last) if p] + [{"type": "text", "text": prompt}],
         response_format={"type": "video", "aspect_ratio": "9:16",
                          "resolution": config.VIDEO_RESOLUTION,
-                         "duration": f"{config.VIDEO_SECONDS}s", "delivery": "uri"},
+                         "duration": f"{seconds}s", "delivery": "uri"},
         background=True,
         timeout=600,
     )

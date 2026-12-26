@@ -6,6 +6,7 @@ post    : 7 PM -> post the approved reel to Instagram with the AI label
 """
 import html
 import json
+import re
 import secrets
 import sys
 import traceback
@@ -665,7 +666,29 @@ def stills() -> None:
             print("\n".join(media.url(sha, p.name) for p in paths))
 
 
-COMMANDS = {"stills": stills, "morning": morning, "inbox": inbox, "post": post, "weekly": weekly,
+def clip() -> None:
+    """Make the ONE test video in prompts/clip.json. Never posts, never touches today's reel.
+
+    A name that is already in data/spend.json is never paid for again; another take needs a new name."""
+    from . import gemini
+    job = json.loads((config.ROOT / "prompts" / "clip.json").read_text(encoding="utf-8"))
+    name, seconds, folder = job["name"], int(job["seconds"]), work()
+    if not re.fullmatch(r"[a-z0-9_]+", name) or not 3 <= seconds <= 12:
+        sys.exit("clip.json: bad name or length")
+    spent = store.load(config.SPEND_FILE, {})
+    if any(item["what"] == f"video {name}.mp4" for month in spent.values() for item in month):
+        print(f"{name} was already made and paid for; use a new name for another take.")
+        return
+    start = media.fetch(job["ref"]["sha"], job["ref"]["name"], folder / "start.jpg")
+    raw = folder / f"{name}.mp4"
+    if config.DRY_RUN:
+        raw.write_bytes((config.ROOT / "work" / "sample.mp4").read_bytes())
+    else:
+        gemini.make_video(job["prompt"], start, None, raw, seconds)
+    print(media.url(media.save([raw], fresh=False), raw.name))
+
+
+COMMANDS = {"stills": stills, "clip": clip, "morning": morning, "inbox": inbox, "post": post, "weekly": weekly,
             "test-email": test_email, "check": check}
 
 if __name__ == "__main__":

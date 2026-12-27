@@ -756,12 +756,13 @@ def clip() -> None:
     if any(item["what"] == f"video {name}.mp4" for month in spent.values() for item in month):
         print(f"{name} was already made and paid for; use a new name for another take.")
         return
-    start = media.fetch(job["ref"]["sha"], job["ref"]["name"], folder / "start.jpg")
+    looks = [config.ROOT / "assets" / "characters" / n for n in job.get("references", [])]
+    start = None if looks else media.fetch(job["ref"]["sha"], job["ref"]["name"], folder / "start.jpg")
     raw = folder / f"{name}.mp4"
     if config.DRY_RUN:
         raw.write_bytes((config.ROOT / "work" / "sample.mp4").read_bytes())
     else:
-        gemini.make_video(job["prompt"], start, None, raw, seconds)
+        gemini.make_video(job["prompt"], start, None, raw, seconds, looks or None)
     print(media.url(media.save([raw], fresh=False), raw.name))
 
 

@@ -1,63 +1,50 @@
 {
-  "at": "2026-12-27T00:08+05:30",
+  "at": "2026-12-27T19:35+05:30",
   "prompts": {
-    "start_image_prompt": "Use the reference picture for the two characters. Keep both dogs EXACTLY the same: faces, fur colours and markings, ears, eyes and body size. Vertical 9:16 picture. New scene: a bright, warm, cosy bedroom in soft morning light, seen from the foot of the bed with the camera slightly above, close to the two dogs. The bed has soft leaf-green sheets, a leaf-green blanket, big plump cream pillows and a low wooden headboard. The two puppies lie side by side with a small gap of green sheet between their bodies, bridged by his arm, heads and chests resting up on the pillows, both faces large, turned to the camera, in the middle of the picture. The snow-white dog is on the LEFT side of the picture, wearing her oversized rust-orange pyjama shirt. She is fast asleep, eyes completely closed, with a peaceful little smile, rolled slightly toward the brown dog. She hugs ONE of his arms against her chest like a soft toy, both of her paws wrapped around it without covering it, her rosy cheek resting on it. The milk-chocolate brown dog is on the RIGHT side of the picture, cream tummy bare, wearing his plain rust-orange pyjama trousers, the waistband clearly visible just above the edge of the blanket. He is wide awake, eyes big, round and worried, mouth in a tight little pout, cheeks puffed with effort. His trapped arm reaches left across the gap into her hug, short and chubby, clearly visible all the way from his shoulder to its cream paw, lying on top of her shirt, the paw poking out under her chin. His other arm is on the right side of the picture, its paw pressed flat on the mattress as he leans his body a little away to the right, trying to slide free. Each dog has exactly two arms, two legs and one tail. The green blanket covers both dogs from the waist down, hiding all legs and both tails. The top third of the picture is plain empty warm cream wall. High-end soft 3D animated film, plush softness, extremely soft detailed fur, wet sparkling eyes. No text, no letters, no logos, no watermark, no humans.",
-    "video_prompt": "Use the image as the first frame. One continuous shot, locked camera, no zoom, real-time speed.\n[0-3s] The white dog stays fast asleep, eyes fully closed, both paws around his arm. Immediately the brown dog, worried, cheeks puffed, leans his upper body far to the right in one slow, big pull. Her head and shoulders drag slightly right with it.\n[3-7s] Exactly at 3 seconds her eyes pop wide open. He freezes, eyes huge, mouth a tiny 'o'. For one second they look sideways into each other's eyes, faces still toward camera. She grins cheekily and pulls his arm back in one clear tug. His whole body comes with it, tipping softly left until their shoulders bump; pillows bounce once. He pouts.\n[7-10s] Clearly awake, she nuzzles his arm, then looks up at him with shining half-open eyes and a big happy smile, still hugging it. His pout melts into a warm smile and he rests his cheek on her head, his other paw staying on the mattress. They stay snuggled, his eyes open.\nHis arm stays short, joined to his shoulder, never stretching. Both dogs stay separate and fully in frame. The blanket stays at waist height, covering legs and tails.\nSounds: sheets rustling, tiny grunt, cute gasp, pillow flump, happy hum. No music, words, text or cuts.",
+    "video_prompt": "A funny, very expressive 3D animated film scene, cut like an action movie: FIVE DIFFERENT SHOTS with hard cuts, a new camera view each time. Real-time speed.\n\nThe two characters are the puppies in the reference images. HIM: the chubby dark-brown puppy with cream face and two cream eyebrow dots, in plain rust-orange pyjama trousers, bare fluffy cream chest. HER: the chubby snow-white puppy with rosy cheeks, in a plain rust-orange pyjama shirt. Same size. They look exactly the same in every shot. Place: a bright, sunny living room with a peach wall, a mint-green sofa and a fluffy cream rug in front of it. The space above their heads is always plain wall.\n\n[0-2s] Shot 1, extreme close-up of HER face, low in frame, eyes into the camera. Half a second of droopy, bored eyelids, then SNAP: eyes huge and sparkling, eyebrows high, ears up, head bouncing forward, giant open grin, held.\n\n[2-4s] Shot 2, rug-height three-quarter front view, HER alone, face large. One deep crouch, front paws flat, chin low, round bottom high, swinging widely. Eyebrows slam down, eyes narrow into a fierce hunter glare, lips in a determined pout.\n\n[4-5s] Shot 3, extreme close-up of HIS face, mint sofa behind. A blink of cute grumpy pout, then instantly eyes enormous and round, eyebrow dots up, ears flat, head jerking back, mouth a huge round O of panic, held.\n\n[5-7s] Shot 4, seen from the sofa, ONLY HER. She instantly leaps straight at the camera, body stretched out, two front paws spread wide, ears blown back, shirt flapping, mouth wide with joy, until her happy face fills the picture.\n\n[7-10s] Shot 5, tight close-up of both faces, heads upright, towards the camera, mint sofa behind. Already against him, she makes one soft bounce, squeezing; his eyes huge with shock. By 8s he melts into a big warm smile, hugging back, cheek to cheek. From 8.5s, holding still, she gives one big slow wink, other eye wide, cheeky grin. Their bodies stay separate.\n\nEach shot shows only the puppies named in it. Real soft fur and glossy, natural 3D eyes in every shot, never flat drawn or sticker-like faces. Each puppy has two arms, two legs and one tail. Clothes and colours never change.\nSounds: a tiny delighted gasp, fluffy bottom swishing and paws scrabbling on the rug, a small scared squeak, a whoosh of air, a soft bouncy thump, a happy hum. No music. No spoken words. No text, letters or logos on the picture.",
     "sound": {
-      "music_stop": 2.8,
+      "music_stop": 4.0,
       "music_back": 7.5,
-      "snore": [
-        0,
-        3
-      ]
+      "snore": null
     },
+    "words_until": 4.0,
     "changes": [
-      "Removed the free-arm hug at the end; he only rests his cheek on her head, to avoid a third or stretched arm",
-      "Made the pull one big lean that drags her slightly, so it reads on a phone without stretching the arm",
-      "Added a small gap between the dogs and kept the whole trapped arm visible from the first frame",
-      "Her eyes stay shut until exactly 3 seconds, then the two look at each other so he is clearly caught",
-      "Changed the ending so she is awake and smiling up at him, different from the opening",
-      "Replaced the fast yank and flop with one tug that moves his whole body and keeps the dogs separate",
-      "Added the 9:16 shape, visible trouser waistband and a blanket that stays at waist height"
+      "Her eyes now pop at 0.5s, looking into the camera, with her face set low to leave room for the on-screen line",
+      "Crouch is seen from a three-quarter angle so the raised bottom shows; 'tiny bull' removed to avoid horns or a real bull",
+      "His panic is one clear change from grumpy pout to round O mouth; puffed cheeks removed",
+      "Flying shot shows only her, so there are no stray ears or second copy of him",
+      "Last shot is a tight upright two-face close-up with no tipping over, timed so the melt comes before the wink",
+      "Character paragraph kept as drafted, so the suggested milk-chocolate and cream paws wording was not added; check his colour against the reference images",
+      "Before the paid try, check that this story has not already been posted, as it closely matches the example reel"
     ]
-  },
-  "start_check": {
-    "ok": true,
-    "problems": [
-      "Minor: she doesn't really wrap his arm. Her two paws are clasped together just under his paw, though it still reads as a sleepy cuddle."
-    ],
-    "fix": ""
   },
   "check": {
     "ok": true,
     "score": 7,
     "issues": [
-      "The arm pull is small and slow, so it is easy to miss on a phone",
-      "His trapped arm is partly hidden by her paws and is hard to read in the first seconds",
-      "She wakes at about 4 seconds, not 3",
-      "Her cheeky look and her tug are mild, and the bodies hardly move",
-      "The blanket only reaches their feet, so legs and tails show (no extra limbs seen)"
+      "At 7.0s she comes in from the side and behind him, although she was just flying straight at him, so the hit feels soft and jumpy.",
+      "Her crouch face is only mildly fierce, with a small smile, and the raised bottom is hard to see.",
+      "His paws look very dark in the flying shot but lighter tan in the other shots.",
+      "The wink at 9s is small and may be easy to miss on a phone."
     ],
     "until": 10,
     "sound": {
-      "music_stop": 3.8,
-      "music_back": 8.0,
-      "snore": [
-        0,
-        4.0
-      ]
+      "music_stop": 4.0,
+      "music_back": 7.5,
+      "snore": null
     },
-    "best_cover_second": 4.5,
-    "summary": "The clip is usable: the same two dogs stay throughout and you can follow him slipping free, getting caught and ending in a happy cuddle, though the arm pull is weak."
+    "words_until": 4.0,
+    "best_cover_second": 5.0,
+    "summary": "The hug attack reads clearly, with a great panic face, a big leap and a sweet ending, though the landing is a bit jumpy."
   },
   "seconds": 10.0,
-  "result": "https://raw.githubusercontent.com/tishzo/tishzo-robot/5816c995f5c9f1af5d5fa9b11364d9c22cf556eb/reel.mp4",
-  "sheet": "https://raw.githubusercontent.com/tishzo/tishzo-robot/5816c995f5c9f1af5d5fa9b11364d9c22cf556eb/sheet.jpg",
+  "result": "https://raw.githubusercontent.com/tishzo/tishzo-robot/3ab393824b0bae34af78c37587f1130cd80db986/reel.mp4",
+  "sheet": "https://raw.githubusercontent.com/tishzo/tishzo-robot/3ab393824b0bae34af78c37587f1130cd80db986/sheet.jpg",
   "stage": "awaiting_video",
   "mails": [
     {
-      "subject": "[Tishzo TZ1227-48AC] Your video: He just wanted his arm back. YES to post?",
-      "html": "<div style='font-family:Arial,sans-serif;max-width:640px;font-size:15px;color:#222'><h2>Your video: He just wanted his arm back</h2><p>The video is attached. Please watch it with sound. Below is one picture every half second.</p><img src='{img0}' width='600' style='border-radius:8px'><p><b>My check:</b> The clip is usable: the same two dogs stay throughout and you can follow him slipping free, getting caught and ending in a happy cuddle, though the arm pull is weak.</p><ul><li>The arm pull is small and slow, so it is easy to miss on a phone</li><li>His trapped arm is partly hidden by her paws and is hard to read in the first seconds</li><li>She wakes at about 4 seconds, not 3</li><li>Her cheeky look and her tug are mild, and the bodies hardly move</li><li>The blanket only reaches their feet, so legs and tails show (no extra limbs seen)</li></ul><p><b>Caption:</b> Fast asleep, until his arm moved 😳 Which one are you?\n\n#couplehumor #relatablecouple #cutepuppies #chowchow</p><p>The original: <a href='https://www.instagram.com/reel/DfFDe0Qgjns/ (idea only)'>watch it here</a></p><p style='font-size:17px'>Reply <b>YES</b> to post it at 7 PM.<br>Reply <b>NO</b> to not post it. Nothing more is spent.<br>Reply <b>AGAIN</b> + what to change for one new video (about ₹63 more).</p><p style='color:#888;font-size:12px'>Spent this month: ₹362 of ₹2500 limit.</p></div>",
+      "subject": "[Tishzo TZ1227-A996] Your video: Hug attack. YES to post?",
+      "html": "<div style='font-family:Arial,sans-serif;max-width:640px;font-size:15px;color:#222'><h2>Your video: Hug attack</h2><p>The video is attached. Please watch it with sound. Below is one picture every half second.</p><img src='{img0}' width='600' style='border-radius:8px'><p><b>My check:</b> The hug attack reads clearly, with a great panic face, a big leap and a sweet ending, though the landing is a bit jumpy.</p><ul><li>At 7.0s she comes in from the side and behind him, although she was just flying straight at him, so the hit feels soft and jumpy.</li><li>Her crouch face is only mildly fierce, with a small smile, and the raised bottom is hard to see.</li><li>His paws look very dark in the flying shot but lighter tan in the other shots.</li><li>The wink at 9s is small and may be easy to miss on a phone.</li></ul><p><b>Caption:</b> He never stood a chance 🥹\n\n#couplehumor</p><p>The original: <a href='https://www.instagram.com/reel/Ddes7jespRK/'>watch it here</a></p><p style='font-size:17px'>Reply <b>YES</b> to post it now.<br>Reply <b>NO</b> to not post it. Nothing more is spent.<br>Reply <b>AGAIN</b> + what to change for one new video (about ₹63 more).</p><p style='color:#888;font-size:12px'>Spent this month: ₹560 of ₹2500 limit.</p></div>",
       "attached": 1
     }
   ]

@@ -10,8 +10,8 @@
     "2026-12-27 morning RuntimeError"
   ],
   "morning_tries": 2,
-  "stage": "awaiting_video",
-  "stage_at": "2026-12-27T14:51:48+05:30",
+  "stage": "skipped",
+  "stage_at": "2026-12-27T17:05:57+05:30",
   "choices": [
     {
       "link": "https://www.instagram.com/reel/Ddes7jespRK/",

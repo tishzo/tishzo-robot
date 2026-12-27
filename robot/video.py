@@ -42,7 +42,7 @@ def has_audio(path: Path) -> bool:
 
 
 def hook_png(text: str, out: Path) -> Path:
-    """Big friendly white words, two lines at most, in the empty top part of the picture, for the whole reel."""
+    """Big friendly white words, two lines at most, near the top of the picture, above the eyes even in a close-up."""
     ruler = ImageDraw.Draw(Image.new("L", (1, 1)))
     words, size = text.split(), 96
     while True:
@@ -57,7 +57,7 @@ def hook_png(text: str, out: Path) -> Path:
     draw = ImageDraw.Draw(text_layer)
     top = font.getbbox("H", anchor="la")[1]
     for i, line in enumerate(lines):
-        draw.text((W / 2, 318 - top + i * round(size * 1.16)), " ".join(line), font=font, anchor="ma", fill="white",
+        draw.text((W / 2, 270 - top + i * round(size * 1.16)), " ".join(line), font=font, anchor="ma", fill="white",
                   stroke_width=7, stroke_fill=(58, 36, 26))
     alpha = text_layer.getchannel("A").filter(ImageFilter.GaussianBlur(12)).point(lambda a: int(a * .35))
     shade = Image.new("RGBA", (W, H), (45, 25, 15, 0))
@@ -65,20 +65,29 @@ def hook_png(text: str, out: Path) -> Path:
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     img.alpha_composite(shade, (0, 5))
     img.alpha_composite(text_layer)
-    logo = Image.open(config.ASSETS / "wordmark.png").convert("RGBA")
-    logo = logo.resize((178, round(178 * logo.height / logo.width)), Image.LANCZOS)
-    img.alpha_composite(logo, ((W - 178) // 2, 238))
     img.save(out)
     return out
 
 
-def finish(raw: Path, out: Path, hook_text: str, sound: Path, until: float) -> Path:
-    """1080x1920 reel: picture up to `until`, our words and little see-through name, our sound at Instagram's loudness."""
-    words = hook_png(hook_text, out.parent / "hook.png")
+def logo_png(out: Path) -> Path:
+    """Our little see-through name, above the words, for the whole reel."""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    logo = Image.open(config.ASSETS / "wordmark.png").convert("RGBA")
+    logo = logo.resize((178, round(178 * logo.height / logo.width)), Image.LANCZOS)
+    img.alpha_composite(logo, ((W - 178) // 2, 190))
+    img.save(out)
+    return out
+
+
+def finish(raw: Path, out: Path, hook_text: str, sound: Path, until: float, words_until: float | None = None) -> Path:
+    """1080x1920 reel: picture up to `until`, our words (until `words_until`, so they never cover the big faces later),
+    our little see-through name, our sound at Instagram's loudness."""
+    words, logo = hook_png(hook_text, out.parent / "hook.png"), logo_png(out.parent / "logo.png")
     graph = (f"[0:v]trim=0:{until:.3f},setpts=PTS-STARTPTS,scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
-             f"crop={W}:{H},setsar=1[base];[base][1:v]overlay=0:0:format=auto,format=yuv420p[v];"
+             f"crop={W}:{H},setsar=1[base];[base][1:v]overlay=0:0:format=auto:enable='lt(t,{words_until or until:.3f})'[w];"
+             f"[w][3:v]overlay=0:0:format=auto,format=yuv420p[v];"
              f"[2:a]atrim=0:{until:.3f},{_loudness(sound)}aresample=48000[a]")
-    cmd = [ffmpeg(), "-y", "-i", str(raw), "-i", str(words), "-i", str(sound), "-filter_complex", graph,
+    cmd = [ffmpeg(), "-y", "-i", str(raw), "-i", str(words), "-i", str(sound), "-i", str(logo), "-filter_complex", graph,
            "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "19",
            "-pix_fmt", "yuv420p", "-maxrate", "7M", "-bufsize", "14M", "-c:a", "aac", "-b:a", "128k",
            "-ar", "48000", "-t", f"{until:.3f}", "-movflags", "+faststart", str(out)]

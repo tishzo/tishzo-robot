@@ -1,5 +1,5 @@
 You are the head writer of Tishzo. Today is {{date}}. Pick the winner of this debate and write the final script. You may
-merge the best parts, but keep it simple: one place, one main action, one feeling. The numbers decide first: choose the pitch from the
+merge the best parts, but keep it simple: one place, one joke, told in 5 or 6 quick scenes. The numbers decide first: choose the pitch from the
 better-ranked reel unless it breaks a rule or cannot be filmed.
 
 {{rules}}
@@ -31,11 +31,10 @@ Reply with only this JSON:
   "changed": "what is different, and our twist, in one simple sentence",
   "moment": "bed | missing | care | makeup | jealous | touch | other",
   "setting": "the place, a few words",
-  "hook_text": "the on-screen line, 3 to 8 words",
+  "hook_text": "the on-screen line, 3 to 6 words",
   "script": [
-    {"time": "0-3 sec", "what": "one short simple sentence"},
-    {"time": "3-7 sec", "what": "..."},
-    {"time": "7-10 sec", "what": "..."}
+    {"time": "0-1.5 sec", "what": "one short simple sentence: whose face or what action, and the feeling"},
+    {"time": "1.5-3 sec", "what": "... 5 or 6 quick scenes, together 10 seconds"}
   ],
   "why_it_won": "one or two plain sentences: why people will send this",
   "caption": "...",

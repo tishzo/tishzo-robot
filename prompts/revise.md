@@ -24,4 +24,4 @@ Already offered today (choose another reel unless the owner only asked for a cha
 
 Write a better script that answers the feedback. A different story starts from the best-ranked reel that was not offered yet and that two
 puppies can act. Short, simple English. "based_on" is a link copied exactly from the list. "script" keeps its form: a list of
-{"time": "0-3 sec", "what": "one short sentence"}. Reply with only the full JSON, with exactly the same keys as today's script.
+{"time": "0-1.5 sec", "what": "one short sentence"}, 5 or 6 quick scenes, together 10 seconds. Reply with only the full JSON, with exactly the same keys as today's script.

@@ -27,7 +27,7 @@ The owner's recent feedback: {{feedback}}
 
 ## Your task
 "story" says what really happens in each reel. Go down the list from rank 1 and take the FIRST reel that two puppies can act in one
-10-second shot. Never guess: if a reel could not be seen, skip it and say so. Pitch our remake: keep everything that made it work,
+10-second reel of 5 or 6 quick scenes. Never guess: if a reel could not be seen, skip it and say so. Pitch our remake: keep everything that made it work,
 make the rest ours (see rules).
 
 Reply with only this JSON:

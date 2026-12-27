@@ -17,7 +17,7 @@ No reply = nothing posted. Any problem = one warning email, and it stops safely.
    writes a report card (`reports/`) and updates `playbook.md`.
 2. **Debate**: Data Agent, Trend Agent (searches the web) and Viewer Agent each pitch an idea, attack
    each other's, and a Judge picks the winner (`research/`).
-3. **Make**: your YES to the story → prompts written and attacked by agents → one start picture (checked) → one 10 s video
+3. **Make**: your YES to the story → prompts written and attacked by agents → one 10 s video in 5-6 quick shots, from pictures of our puppies
    → our sound, words and name → Claude checks every half second
 4. **Claude token**: in a terminal run `claude setup-token` and sign in with your Pro account.
 5. **Instagram token** (never expires): developers.facebook.com → Create app → use case "Manage

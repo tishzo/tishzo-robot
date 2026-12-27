@@ -68,12 +68,9 @@ class World:
             return {"title": f"Story {self.offer}", "based_on": ROWS[self.offer % 5]["link"].replace("www.", "") + "?x=1", "kept": "k", "changed": "c",
                     "hook_text": "He just wanted sleep", "script": [{"time": "0-3 sec", "what": "a"}], "caption": "cap", "hashtags": "#a #b"}
         if name in ("craft", "finalise"):
-            return {"start_image_prompt": "pic", "video_prompt": "vid", "sound": {}}
-        if name == "check_start":
-            self.bad_start -= 1
-            return {"ok": self.bad_start < 0, "problems": ["extra paw"], "fix": "two arms"}
+            return {"video_prompt": "vid", "sound": {}}
         if name == "check_video":
-            return {"ok": True, "until": "10", "sound": {"music_stop": 3}, "best_cover_second": 4, "summary": "fine", "issues": []}
+            return {"ok": not self.bad_start, "words_until": 4, "until": "10", "sound": {"music_stop": 3}, "best_cover_second": 4, "summary": "fine", "issues": []}
         return {"title": "t", "why": "w", "story": "s"}
 
     def take_reply(self, code):
@@ -87,8 +84,8 @@ class World:
         store.record_spend("image", store.image_cost_usd())
         out.write_bytes(b"i")
 
-    def video(self, prompt, first, last, out, seconds=None):
-        assert first.exists() and last is None
+    def video(self, prompt, first, last, out, seconds=None, references=None):
+        assert first is None and last is None and len(references) <= 6 and all(r.exists() for r in references)
         self.paid.append("video")
         store.record_spend("video", store.video_cost_usd())
         if "gemini" in self.fail:
@@ -125,14 +122,14 @@ def happy():
     assert w.tick(7, 45) is None
     assert w.tick(8, 5) == "awaiting_script" and not w.paid
     subject, body, _ = w.mails[-1]
-    assert "YES or NO" in subject and "instagram.com/reel/AB2cd/'>watch it here" in body and "20.0M views" in body and "about ₹68" in body, body
+    assert "YES or NO" in subject and "instagram.com/reel/AB2cd/'>watch it here" in body and "20.0M views" in body and "about ₹63" in body, body
     assert w.tick(9) == "awaiting_script"
-    assert w.tick(10, reply=("yes", "")) == "awaiting_video" and w.paid == ["image", "video"]
+    assert w.tick(10, reply=("yes", "")) == "awaiting_video" and w.paid == ["video"]
     assert w.mails[-1][2] == 1 and "at 7 PM" in w.mails[-1][1]
     assert w.tick(11, reply=("yes", "")) == "approved" and not w.live
     assert w.tick(18, 50) == "approved" and not w.live
     assert w.tick(19, 5) == "posted" and len(w.live) == 1
-    assert w.tick(20) == "posted" and len(w.live) == 1 and w.paid == ["image", "video"]
+    assert w.tick(20) == "posted" and len(w.live) == 1 and w.paid == ["video"]
     plans = json.loads((w.root / "data/plans.json").read_text(encoding="utf-8"))
     assert plans[-1]["stage"] == "posted" and scout.resting_pages() == {"page2"} and len(scout.used_links()) == 1
     assert w.tick(8, 1, day=29) == "awaiting_script"
@@ -147,17 +144,13 @@ def no_words():
     assert len(store.load_state()["tried"]) == 4 and w.tick(13) == "skipped"
 
 
-def bad_picture():
-    w = World()
-    w.bad_start = 2
-    w.tick(8, 5)
-    assert w.tick(9, reply=("yes", "")) == "awaiting_picture" and w.paid == ["image", "image"]
-    assert w.tick(10, reply=("yes", "")) == "awaiting_video" and w.paid == ["image", "image", "video"]
-    assert w.tick(11, reply=("no", "")) == "skipped" and not w.live
+def bad_video():
     w = World()
     w.bad_start = 1
     w.tick(8, 5)
-    assert w.tick(9, reply=("yes", "")) == "awaiting_video" and w.paid == ["image", "image", "video"]
+    assert w.tick(9, reply=("yes", "")) == "awaiting_video" and w.paid == ["video"]
+    assert "It has a problem" in w.mails[-1][0] and "I would not post this one" in w.mails[-1][1]
+    assert w.tick(11, reply=("no", "")) == "skipped" and not w.live
 
 
 def claude_limit():
@@ -169,7 +162,7 @@ def claude_limit():
     w.fail = {"finalise"}
     assert w.tick(10, reply=("yes", "")) == "failed" and not w.paid
     w.fail = set()
-    assert w.tick(10, 20) == "failed" and w.tick(10, 50) == "awaiting_video" and w.paid == ["image", "video"]
+    assert w.tick(10, 20) == "failed" and w.tick(10, 50) == "awaiting_video" and w.paid == ["video"]
     w = World()
     w.tick(8, 5)
     w.fail = {"revise"}
@@ -182,15 +175,15 @@ def crashes():
     w = World()
     w.tick(8, 5)
     broken, video.finish = video.finish, lambda *a: 1 / 0
-    assert w.tick(9, reply=("yes", "")) == "failed" and w.paid == ["image", "video"]
+    assert w.tick(9, reply=("yes", "")) == "failed" and w.paid == ["video"]
     video.finish = broken
-    assert w.tick(10) == "awaiting_video" and w.paid == ["image", "video"]            # finished without paying again
+    assert w.tick(10) == "awaiting_video" and w.paid == ["video"]            # finished without paying again
     w = World()
     w.fail = {"gemini"}
     w.tick(8, 5)
-    assert w.tick(9, reply=("yes", "")) == "failed" and w.paid == ["image", "video"]
+    assert w.tick(9, reply=("yes", "")) == "failed" and w.paid == ["video"]
     w.fail = set()
-    assert w.tick(11) == "failed" and w.tick(15) == "failed" and w.paid == ["image", "video"]   # a paid step is never repeated
+    assert w.tick(11) == "failed" and w.tick(15) == "failed" and w.paid == ["video"]   # a paid step is never repeated
     w = World()
     w.tick(8, 5)
     state = store.load_state()
@@ -226,9 +219,9 @@ def again_late_budget():
     w = World()
     w.tick(8, 5)
     w.tick(9, reply=("yes", ""))
-    assert w.tick(10, reply=("again", "slower")) == "awaiting_video" and w.paid == ["image", "video"] * 2
+    assert w.tick(10, reply=("again", "slower")) == "awaiting_video" and w.paid == ["video"] * 2
     assert "AGAIN" not in w.mails[-1][1]
-    assert w.tick(11, reply=("again", "x")) == "skipped" and len(w.paid) == 4
+    assert w.tick(11, reply=("again", "x")) == "skipped" and len(w.paid) == 2
     w = World()
     w.tick(8, 5)
     assert w.tick(22, 5, reply=("yes", "")) == "skipped" and not w.paid
@@ -298,6 +291,6 @@ def replies():
 
 
 if __name__ == "__main__":
-    for test in (happy, no_words, bad_picture, claude_limit, crashes, posting, again_late_budget, replies, numbers):
+    for test in (happy, no_words, bad_video, claude_limit, crashes, posting, again_late_budget, replies, numbers):
         test()
         print("ok ", test.__name__)

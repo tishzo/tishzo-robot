@@ -13,7 +13,7 @@ POOL = config.ROOT / "data" / "pool.json"        # every big reel seen so far, w
 MEDIA = "id,caption,media_product_type,like_count,comments_count,view_count,timestamp,permalink,media_url"
 MAX_AGE_DAYS, MIN_AGE_DAYS = 120, 3      # recent enough to matter, old enough to have collected views
 MIN_VIEWS, PER_PAGE, TOP = 500_000, 3, 20
-WATCH, FRAMES = 10, 12                   # at most 10 new reels are looked at a day, 12 small pictures each
+WATCH, FRAMES = 10, 24                   # at most 10 new reels are looked at a day, 24 small pictures each
 DEEP_PAGES = 5                           # pages read far back each day (the rest: newest 50 reels). Instagram limits reads per hour
 SAME_PAGE_DAYS = 6                       # never two ideas from one page within a week
 
@@ -101,7 +101,7 @@ def public(row: dict) -> dict:
 
 
 def look(row: dict, folder) -> str | None:
-    """12 small pictures of one public reel, only so the agents understand what happens. The video itself is deleted at once."""
+    """24 small pictures of one public reel, only so the agents understand what happens. The video itself is deleted at once."""
     import requests
     from PIL import Image
     from . import video
@@ -114,11 +114,11 @@ def look(row: dict, folder) -> str | None:
         clip.write_bytes(r.content)
         length = video.duration(clip)
         row["seconds"] = round(length, 1)
-        out = Image.new("RGB", (6 * 200, 2 * 356))
+        out = Image.new("RGB", (8 * 200, 3 * 356))
         for i in range(FRAMES):
             shot = folder / f"ref{row['rank']}_{i}.jpg"
             video.frame(clip, length * (i + .3) / FRAMES, shot)
-            out.paste(Image.open(shot).convert("RGB").resize((200, 356)), (i % 6 * 200, i // 6 * 356))
+            out.paste(Image.open(shot).convert("RGB").resize((200, 356)), (i % 8 * 200, i // 8 * 356))
             shot.unlink()
         out.save(sheet, quality=80)
         return f"work/{sheet.name}"
@@ -171,7 +171,7 @@ def save_pool(pool: dict) -> None:
 def with_stories(folder) -> list[dict]:
     """The ranked reels, each with a plain description of what happens in it. Each reel is looked at only once, ever."""
     pool, top = scout()
-    new = [r for r in top if not r.get("story") and r.get("_video")][:WATCH]
+    new = [r for r in top if not r.get("shots") and r.get("_video")][:WATCH]
     with ThreadPoolExecutor(4) as workers:
         sheets = dict(zip([r["rank"] for r in new], workers.map(lambda r: look(r, folder), new)))
     seen = [r for r in new if sheets[r["rank"]]]
@@ -189,6 +189,7 @@ def with_stories(folder) -> list[dict]:
     for r in seen:
         t = told.get(str(r["rank"]), {})
         if t.get("what_happens"):
+            r["shots"] = t.get("shots") or [t["what_happens"]]
             r["story"], r["habit"], r["fits_two_puppies"] = t["what_happens"], t.get("habit", ""), t.get("fits_two_puppies", "")
     save_pool(pool)
     known = [public(r) for r in top if r.get("story")][:12]

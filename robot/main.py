@@ -1,7 +1,7 @@
 """The daily robot.  python -m robot.main <morning | inbox | post | weekly | test-email | check>
 
 morning : read our numbers -> rank other pages' couple reels by views and likes -> agents write OUR story -> email 1
-inbox   : read your YES/NO -> (YES) perfect prompt, start picture, 10 s video, sound, text -> email 2 -> (YES) approved
+inbox   : read your YES/NO -> (YES) perfect prompt, one 10 s video in 5-6 shots, sound, text -> email 2 -> (YES) approved
 post    : 7 PM -> post the approved reel to Instagram, Facebook and YouTube with the AI label
 Nothing is paid for before the YES to email 1, and nothing is posted before the YES to email 2.
 """
@@ -34,7 +34,7 @@ REVIEWERS = {
                          "the first second and see both faces change.",
 }
 SKIPPED_STAGES = ("posted", "skipped", "failed")
-BUSY_STAGES = ("planning", "writing", "making_picture", "making_video", "finishing", "publishing")
+BUSY_STAGES = ("planning", "writing", "making_video", "finishing", "publishing")
 FREE_STAGES = {"planning": "planning", "writing": "writing", "finishing": "finishing"}   # safe to try again: nothing is paid twice
 MAX_TRIES = 3
 FIRST_HOUR_IST, LAST_START_HOUR_IST = 8, 18     # the morning job may start between these hours
@@ -42,6 +42,7 @@ LAST_PAID_HOUR_IST = 22        # no new paid work after 10 PM: it could not be a
 STUCK_MINUTES = 70             # a busy stage older than this means the job was killed
 PLAN_KEYS = ["title", "based_on", "kept", "changed", "hook_text", "script", "caption", "hashtags"]
 COUPLE = "assets/characters/couple.jpg"          # what our two puppies look like
+LOOKS = ["him_face.jpg", "him_body.jpg", "her_face.jpg", "couple.jpg"]     # the pictures the video model gets
 
 
 # --- helpers -------------------------------------------------------------------
@@ -215,6 +216,7 @@ def script_from(text: str, choices: list[dict]) -> dict:
             if isinstance(plan["hashtags"], str):
                 plan["hashtags"] = plan["hashtags"].split()
             plan["based_on"], plan["page"] = source["link"], source["page"]
+            plan["original"] = {k: source.get(k) for k in ("story", "shots", "seconds")}
             plan["numbers"] = {k: source.get(k) for k in ("views", "likes", "comments", "posted", "rank")}
             return plan
         problem = (f"\n\nYour last answer was not usable. Missing: {missing or 'nothing'}. \"based_on\" must be copied exactly from the "
@@ -257,10 +259,9 @@ def find_story(state: dict) -> dict:
 
 
 def cost_line() -> str:
-    video_cost, picture = store.video_cost_usd() * config.USD_TO_INR, store.image_cost_usd() * config.USD_TO_INR
-    enough = store.can_spend(video_cost + 2 * picture)
-    return (f"about ₹{video_cost + picture:.0f}" + ("" if enough else
-            f". <b style='color:#b00'>But this month's limit of ₹{config.MONTHLY_BUDGET_INR:.0f} is nearly used, so I can't make it</b>"))
+    cost = store.video_cost_usd() * config.USD_TO_INR
+    return f"about ₹{cost:.0f}" + ("" if store.can_spend(cost) else
+            f". <b style='color:#b00'>But this month's limit of ₹{config.MONTHLY_BUDGET_INR:.0f} is nearly used, so I can't make it</b>")
 
 
 def send_script(state: dict) -> None:
@@ -335,7 +336,7 @@ def morning() -> None:
 # --- picture, video, sound -----------------------------------------------------------
 def shown(plan: dict) -> dict:
     """The part of the plan the prompt writers and checkers need."""
-    return {k: plan.get(k) for k in ("title", "kept", "changed", "moment", "setting", "hook_text", "script", "prompts") if plan.get(k)}
+    return {k: plan.get(k) for k in ("title", "kept", "changed", "moment", "setting", "hook_text", "script", "original", "prompts") if plan.get(k)}
 
 
 def write_prompts(state: dict) -> None:
@@ -345,7 +346,7 @@ def write_prompts(state: dict) -> None:
     store.save_state(state)
     plan = state["plan"]
     script = shown({**plan, "prompts": None})
-    draft = claude.ask_json(claude.prompt("craft", plan=script, wish=state.get("video_wish") or "(nothing)"))
+    draft = claude.ask_json(claude.prompt("craft", plan=script, example=(config.PROMPTS / "example_video.txt").read_text(encoding="utf-8"), wish=state.get("video_wish") or "(nothing)"))
 
     def review(role):
         try:
@@ -356,61 +357,19 @@ def write_prompts(state: dict) -> None:
     with ThreadPoolExecutor(2) as pool:
         reviews = [r for r in pool.map(review, REVIEWERS) if r]
     final = claude.ask_json(claude.prompt("finalise", plan=script, craft=draft, reviews=reviews))
-    if not final.get("start_image_prompt") or not final.get("video_prompt"):
+    if not final.get("video_prompt"):
         raise RuntimeError("The final prompts were incomplete; nothing was paid for.")
     plan["prompts"] = final
     store.save_state(state)
-
-
-def make_start(state: dict) -> bool:
-    """The first frame (about ₹5, at most two tries). Returns False if neither is good enough to pay for the video."""
-    prompts, folder, fix = state["plan"]["prompts"], work(), ""
-    for attempt in range(2):
-        set_stage(state, "making_picture")    # saved BEFORE paying, so a crash never pays twice
-        out = folder / "start.jpg"
-        text = prompts["start_image_prompt"] + (f"\nVery important: {fix}" if fix else "")
-        if config.DRY_RUN:
-            placeholder(text, out)
-        else:
-            from . import gemini
-            gemini.make_image(text, out, references=[config.ROOT / COUPLE])
-        state["start_sha"] = media.save([out], fresh=attempt == 0)
-        store.save_state(state)
-        try:
-            check = claude.ask_json(claude.prompt("check_start", couple=COUPLE, start="work/start.jpg", wanted=prompts["start_image_prompt"]),
-                                    tools=claude.READ_ONLY, timeout=420)
-        except Exception as exc:              # cannot check: let the owner look instead of paying blindly
-            check = {"ok": False, "problems": ["I could not check the picture myself: " + config.scrub(str(exc))[:120]]}
-            state["start_check"] = check
-            return False
-        state["start_check"] = check
-        if is_ok(check):
-            return True
-        fix = check.get("fix") or "; ".join(map(str, check.get("problems", [])))
-    return False
 
 
 def is_ok(check: dict) -> bool:
     return str(check.get("ok")).lower() == "true"
 
 
-def ask_about_start(state: dict) -> None:
-    """The picture is not right: stop before the expensive part and let the owner decide."""
-    state["code"] = new_code()
-    problems = "".join(f"<li>{esc(p)}</li>" for p in state["start_check"].get("problems", []))
-    picture = media.fetch(state["start_sha"], "start.jpg", work() / "start.jpg")
-    mailer.send(f"[Tishzo {state['code']}] Please check this picture first. YES or NO?", email_shell(
-        f"<h2>I stopped before paying for the video</h2><p>The first picture may not be right:</p><ul>{problems}</ul>"
-        f"<img src='{{img0}}' width='280' style='border-radius:8px'>"
-        f"<p style='font-size:17px'>Reply <b>YES</b> to make the video with this picture (about "
-        f"₹{store.video_cost_usd() * config.USD_TO_INR:.0f}), or <b>NO</b> to stop for today.</p>"), images=[picture])
-    set_stage(state, "awaiting_picture")
-
-
 def film(state: dict) -> None:
     """The one paid video. It is saved online straight after paying, so later (free) steps can be repeated."""
     folder = work()
-    start = media.fetch(state["start_sha"], "start.jpg", folder / "start.jpg")
     state["video_makes"] = state.get("video_makes", 0) + 1
     set_stage(state, "making_video")          # saved BEFORE paying, so a crash never pays twice
     raw = folder / "raw.mp4"
@@ -418,8 +377,9 @@ def film(state: dict) -> None:
         raw.write_bytes((folder / "sample.mp4").read_bytes())
     else:
         from . import gemini
-        gemini.make_video(state["plan"]["prompts"]["video_prompt"], start, None, raw)
-    state["raw_sha"] = media.save([raw], fresh=False)
+        gemini.make_video(state["plan"]["prompts"]["video_prompt"], None, None, raw,
+                          references=[config.ROOT / "assets" / "characters" / n for n in LOOKS])
+    state["raw_sha"] = media.save([raw], fresh=state["video_makes"] == 1)
     state["finish_tries"] = 0
     set_stage(state, "finishing")
 
@@ -444,7 +404,8 @@ def finish_reel(state: dict) -> None:
     until = sound.number(check.get("until"), length)
     until = min(max(until, 7.0), length)
     wav = sound.mix(raw, folder / "sound.wav", until, check.get("sound") or plan["prompts"].get("sound") or {})
-    final = video.finish(raw, folder / "reel.mp4", plan["hook_text"], wav, until)
+    words_until = sound.number(check.get("words_until") or plan["prompts"].get("words_until"), until)
+    final = video.finish(raw, folder / "reel.mp4", plan["hook_text"], wav, until, min(max(words_until, 2.0), until))
     state["actual_seconds"] = round(video.duration(final), 2)
     sheet = video.contact_sheet(final, folder / "sheet.jpg")
     cover = video.frame(final, min(max(sound.number(check.get("best_cover_second"), 0), 0), until - 0.5), folder / "cover.jpg")
@@ -454,10 +415,12 @@ def finish_reel(state: dict) -> None:
     late = config.now_ist().hour >= config.POST_HOUR_IST
     again = (f"<br>Reply <b>AGAIN</b> + what to change for one new video (about ₹{store.video_cost_usd() * config.USD_TO_INR:.0f} more)."
              if state["video_makes"] < config.MAX_VIDEO_MAKES else "")
-    body = (f"<h2>Your video: {esc(plan['title'])}</h2>"
+    warning = ("" if is_ok(check) else "<p style='background:#fdecea;color:#b00;padding:12px;border-radius:8px;font-size:16px'>"
+               f"<b>I would not post this one.</b> {esc(check.get('summary'))}</p>")
+    body = (f"<h2>Your video: {esc(plan['title'])}</h2>{warning}"
             f"<p>The video is attached. Please watch it with sound. Below is one picture every half second.</p>"
             f"<img src='{{img0}}' width='600' style='border-radius:8px'>"
-            f"<p><b>My check:</b> {'' if is_ok(check) else '<b style=color:#b00>I see a problem.</b> '}{esc(check.get('summary'))}</p>"
+            f"<p><b>My check:</b> {esc(check.get('summary'))}</p>"
             + (f"<ul>{issues}</ul>" if issues else "") +
             f"<p><b>Caption:</b> {esc(caption_text(plan))}</p>"
             f"<p>The original: <a href='{esc(plan.get('based_on'))}'>watch it here</a></p>"
@@ -466,21 +429,17 @@ def finish_reel(state: dict) -> None:
     attach = [final] if final.stat().st_size < 17 * 1024 * 1024 else []     # Gmail's limit is 25 MB after encoding
     if not attach:
         body += f"<p><a href='{esc(media.url(state['video_sha'], 'reel.mp4'))}'>Open the video</a></p>"
-    mailer.send(f"[Tishzo {state['code']}] Your video: {plan['title']}. YES to post?", email_shell(body), images=[sheet], attachments=attach)
+    mailer.send(f"[Tishzo {state['code']}] Your video: {plan['title']}. {'YES to post?' if is_ok(check) else 'It has a problem'}", email_shell(body), images=[sheet], attachments=attach)
     set_stage(state, "awaiting_video")
     log_plan(state)
 
 
 def produce(state: dict) -> None:
-    """After the YES to the story: prompts (free) -> start picture -> video -> sound and words -> email 2."""
-    needed = (store.video_cost_usd() + 2 * store.image_cost_usd()) * config.USD_TO_INR
-    if not store.can_spend(needed):
+    """After the YES to the story: prompts (free) -> video in several shots -> sound and words -> email 2."""
+    if not store.can_spend(store.video_cost_usd() * config.USD_TO_INR):
         skip(state, f"This month's limit of ₹{config.MONTHLY_BUDGET_INR:.0f} is nearly used, so I did not start the video.")
         return
     write_prompts(state)
-    if not make_start(state):
-        ask_about_start(state)
-        return
     film(state)
     finish_reel(state)
 
@@ -535,7 +494,7 @@ def inbox() -> None:
         if hour >= config.POST_HOUR_IST:
             post()
         return
-    if stage not in ("awaiting_script", "awaiting_picture", "awaiting_video"):
+    if stage not in ("awaiting_script", "awaiting_video"):
         return
     answer, words = mailer.find_reply(state["code"])
     if answer == "again" and stage != "awaiting_video":
@@ -563,8 +522,6 @@ def inbox() -> None:
         return
     if stage == "awaiting_video" and answer == "no":
         skip(state, "OK, I won't post this video. Nothing more is spent today. A new story comes tomorrow morning.")
-    elif stage == "awaiting_picture" and answer == "no":
-        skip(state, "OK, I stopped before the video. A new story comes tomorrow morning.")
     elif stage == "awaiting_script" and answer == "no":
         if state.get("scripts", 0) < config.MAX_SCRIPTS:
             new_script(state, words)
@@ -574,9 +531,6 @@ def inbox() -> None:
         skip(state, "Your reply came after 10 PM, too late to make a video today. Nothing was spent.")
     elif stage == "awaiting_script":
         produce(state)
-    elif stage == "awaiting_picture":
-        film(state)
-        finish_reel(state)
     elif state["video_makes"] < config.MAX_VIDEO_MAKES:      # AGAIN: one new video, the owner asked for it
         state["video_wish"], state["write_tries"] = words or "The last video was not good enough.", 0
         produce(state)
@@ -778,32 +732,34 @@ def scout() -> None:
 
 
 def rehearse() -> None:
-    """Free practice of everything after the YES, on the paid clip of 26 Dec: real agents, real checks, real sound and words.
+    """Free practice of everything after the YES, on the paid hug clip of 27 Dec: real agents, real checks, real sound and words.
     It makes no picture or video, sends no email, posts nothing and leaves today's state alone."""
     global log_plan
-    raw_sha = "2869a2d6784eeaebfa12b185b8d46f3babc0d234"
+    raw_sha = "5bdc24aabb83b23bd21ad113de0898e9ab3a8d7c"
     config.STATE_FILE = work() / "rehearsal_state.json"
     log_plan = lambda state: None
     mails = []
     mailer.send = lambda subject, html, images=(), attachments=(): mails.append({"subject": subject, "html": html, "attached": len(attachments)})
-    plan = json.loads((config.ROOT / "prompts" / "publish.json").read_text(encoding="utf-8"))["plan"]
-    plan.update(kept="the arm trapped under a sleeping partner, the slow pull, being caught, the happy hug",
-                changed="our puppies, our bedroom, our words",
-                script=[{"time": "0-3 sec", "what": "She sleeps and hugs his arm. He is awake and carefully pulls it."},
-                        {"time": "3-7 sec", "what": "Her eyes open. He freezes. She pulls the arm back."},
-                        {"time": "7-10 sec", "what": "He gives up and smiles. They cuddle."}])
+    plan = {"title": "Hug attack", "hook_text": "5 minutes without a hug", "setting": "Bright peach living room, mint sofa",
+            "based_on": "https://www.instagram.com/reel/Ddes7jespRK/", "caption": "He never stood a chance 🥹", "hashtags": ["#couplehumor"],
+            "kept": "She spots him, gets ready like a tiny bull, he panics, she flies at him, and he melts into the hug.",
+            "changed": "Our two puppies, our room, and a cheeky wink at the end.",
+            "original": {"seconds": 29.4, "story": "A girl penguin spots her partner on the couch, crouches with fierce eyes, runs, leaps and cuddles him.",
+                         "shots": ["0-2s: she walks in bored", "2-4s: close-up, eyes pop wide, delighted", "4-5s: he sits sleepy on the couch",
+                                   "5-12s: she narrows her eyes, crouches low, fierce", "12-14s: close-up of his scared face",
+                                   "14-16s: she runs and jumps", "16-20s: his view, she flies at the camera, mouth open with joy",
+                                   "20-29s: she cuddles him, his shock turns into closed eyes"]},
+            "script": [{"time": "0-2 sec", "what": "Her sleepy eyes pop open: she sees him."}, {"time": "2-4 sec", "what": "She crouches, fierce."},
+                       {"time": "4-5 sec", "what": "His face: pure panic."}, {"time": "5-7 sec", "what": "She flies straight at him."},
+                       {"time": "7-10 sec", "what": "A big squeeze. He melts. She winks."}]}
     state = {"date": config.today_str(), "feedback": [], "video_makes": 1, "plan": plan, "raw_sha": raw_sha}
     write_prompts(state)
-    media.fetch(raw_sha, "pup_1.jpg", work() / "start.jpg")
-    start = claude.ask_json(claude.prompt("check_start", couple=COUPLE, start="work/start.jpg",
-                                          wanted="Our two puppies in bed seen from above; she hugs his arm and sleeps, he is awake."),
-                            tools=claude.READ_ONLY, timeout=420)
-    media.fetch(raw_sha, "pups_arm_a.mp4", work() / "raw.mp4")
+    media.fetch(raw_sha, "pups_hug_a.mp4", work() / "raw.mp4")
     real = media.fetch
     media.fetch = lambda sha, name, out: out if name == "raw.mp4" else real(sha, name, out)
     finish_reel(state)
     store.save(config.ROOT / "data" / "rehearsal.json",
-               {"at": config.now_ist().isoformat(timespec="minutes"), "prompts": state["plan"]["prompts"], "start_check": start,
+               {"at": config.now_ist().isoformat(timespec="minutes"), "prompts": state["plan"]["prompts"],
                 "check": state["check"], "seconds": state["actual_seconds"], "result": media.url(state["video_sha"], "reel.mp4"),
                 "sheet": media.url(state["video_sha"], "sheet.jpg"), "stage": state["stage"], "mails": mails})
 

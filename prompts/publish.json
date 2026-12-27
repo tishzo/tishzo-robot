@@ -1,24 +1,25 @@
 {
-  "name": "reel2_arm",
-  "seconds": 10.04,
-  "sha": "3c4984e85ddb749833ba655f20fa1f65488e0178",
-  "video": "reel2_arm.mp4",
-  "cover": "reel2_arm_cover.jpg",
+  "name": "reel3_hug",
+  "seconds": 9.47,
+  "sha": "196b17aa6f40f6ac138b4da620982f8874ab9458",
+  "video": "reel3_hug.mp4",
+  "cover": "reel3_hug_cover.jpg",
+  "backup": "reel3_hug_b.mp4",
+  "cover_ms": 5750,
   "plan": {
-    "title": "He just wanted his arm back",
-    "moment": "bed",
-    "based_on": "https://www.instagram.com/reel/DfFDe0Qgjns/ (idea only)",
-    "setting": "bed, green sheets",
-    "hook_text": "He just wanted his arm back",
-    "caption": "Fast asleep, until his arm moved 😳 Which one are you?",
+    "title": "Hug attack",
+    "moment": "touch",
+    "based_on": "https://www.instagram.com/reel/Ddes7jespRK/",
+    "page": "pippa_pogo",
+    "setting": "Bright peach living room, mint sofa",
+    "hook_text": "5 minutes without a hug",
+    "caption": "He never stood a chance 🥹 Who is the surprise hugger in your relationship? 🧡",
     "hashtags": [
+      "#chowchow",
       "#couplehumor",
       "#relatablecouple",
-      "#cutepuppies",
-      "#chowchow"
+      "#cutecouple"
     ],
-    "yt_title": "He just wanted his arm back | Cute puppy couple cartoon"
-  },
-  "backup": "reel2_arm_b.mp4",
-  "cover_ms": 4700
+    "yt_title": "Surprise hug attack, cute chow chow puppy couple"
+  }
 }

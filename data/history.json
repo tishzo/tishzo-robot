@@ -154,7 +154,7 @@
       "permalink": "https://www.instagram.com/reel/Dg7vF0ztc-X/",
       "posted": "2026-12-14T15:06:13+0000",
       "latest": {
-        "age_hours": 291.4,
+        "age_hours": 311.5,
         "views": 2011,
         "reach": 1095,
         "likes": 7,
@@ -162,10 +162,10 @@
         "saved": 1,
         "shares": 0,
         "total_interactions": 10,
-        "ig_reels_avg_watch_time": 10702,
-        "ig_reels_video_view_total_time": 11355856,
+        "ig_reels_avg_watch_time": 10693,
+        "ig_reels_video_view_total_time": 11356690,
         "reels_skip_rate": 19.9,
-        "avg_watch_seconds": 10.7,
+        "avg_watch_seconds": 10.69,
         "share_rate": 0.0,
         "save_rate": 0.09,
         "like_rate": 0.64
@@ -229,7 +229,7 @@
       "permalink": "https://www.instagram.com/reel/Dg5U07qBj69/",
       "posted": "2026-12-13T16:38:13+0000",
       "latest": {
-        "age_hours": 313.9,
+        "age_hours": 334.0,
         "views": 1373,
         "reach": 1076,
         "likes": 6,
@@ -237,8 +237,8 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 6,
-        "ig_reels_avg_watch_time": 5364,
-        "ig_reels_video_view_total_time": 5836721,
+        "ig_reels_avg_watch_time": 5360,
+        "ig_reels_video_view_total_time": 5837661,
         "reels_skip_rate": 43.6,
         "avg_watch_seconds": 5.36,
         "share_rate": 0.0,
@@ -383,22 +383,42 @@
       "permalink": "https://www.instagram.com/reel/Dha6-oUsM1K/",
       "posted": "2026-12-26T17:46:45+0000",
       "latest": {
-        "age_hours": 0.8,
-        "views": 138,
-        "reach": 64,
+        "age_hours": 20.9,
+        "views": 160,
+        "reach": 114,
         "likes": 3,
         "comments": 0,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 7077,
-        "ig_reels_video_view_total_time": 460035,
-        "reels_skip_rate": 43.1,
-        "avg_watch_seconds": 7.08,
-        "watch_pct": 71,
+        "ig_reels_avg_watch_time": 6491,
+        "ig_reels_video_view_total_time": 772530,
+        "reels_skip_rate": 66.1,
+        "avg_watch_seconds": 6.49,
+        "watch_pct": 65,
         "share_rate": 0.0,
         "save_rate": 0.0,
-        "like_rate": 4.69
+        "like_rate": 2.63
+      },
+      "comments": []
+    },
+    "18107851013152032": {
+      "permalink": "https://www.instagram.com/reel/DhdIaXwSOLw/",
+      "posted": "2026-12-27T14:22:32+0000",
+      "latest": {
+        "age_hours": 0.3,
+        "views": 4,
+        "reach": 0,
+        "likes": 0,
+        "comments": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0,
+        "reels_skip_rate": 0,
+        "avg_watch_seconds": 0.0,
+        "watch_pct": 0
       },
       "comments": []
     }
@@ -414,7 +434,7 @@
     "2026-12-26": 1,
     "2026-12-27": 1
   },
-  "updated": "2026-12-27T00:01+05:30",
+  "updated": "2026-12-27T20:09+05:30",
   "robot_posts": {
     "18138446200668868": {
       "title": "Tishzo vs the Snow Press",

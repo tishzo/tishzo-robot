@@ -1,15 +1,15 @@
 {
   "date": "2026-12-27",
   "feedback": [],
-  "video_makes": 0,
+  "video_makes": 1,
   "reports_sent": true,
   "lesson": "The single most important lesson: the old press reels say nothing about the couple, and the first couple reel is too new to judge (0.8h old, reach 64), so wait for its 72h reading around 29 Dec before changing anything.",
   "error_keys": [
     "2026-12-27 morning RuntimeError"
   ],
   "morning_tries": 2,
-  "stage": "awaiting_script",
-  "stage_at": "2026-12-27T02:12:16+05:30",
+  "stage": "awaiting_video",
+  "stage_at": "2026-12-27T14:20:59+05:30",
   "choices": [
     {
       "link": "https://www.instagram.com/reel/Ddes7jespRK/",
@@ -217,11 +217,63 @@
       "comments": 2584,
       "posted": "2026-09-19",
       "rank": 3
+    },
+    "prompts": {
+      "start_image_prompt": "Use the reference picture for the two characters. Keep both dogs EXACTLY the same: faces, fur colours and markings, ears, eyes and body size. New scene: a bright, warm peach living room with a wide mint-green sofa, soft daylight and cheerful colours. The camera is straight in front of the sofa at the puppies' eye level, close enough that the two puppies are large and fill the middle and lower part of the vertical 9:16 frame. ON THE LEFT: the brown puppy sits on the sofa seat, facing the camera, leaning a little back toward one big plump butter-yellow cushion behind him on the left. His two short legs stretch forward on the seat with both hind paws visible. His two front paws rest together on his round cream tummy. He has a relaxed, happy little closed-mouth smile, and his big open eyes glance sideways at her. ON THE RIGHT: the white puppy is very close to him, about one paw's width away, crouched low on the seat in a playful puppy pounce pose. Her body is seen from the side in a three-quarter view, her head low on the left near him, her face turned three quarters toward the camera. Her round fluffy rear is raised high toward the right edge of the picture, clearly higher than her back and head, fully visible against the mint sofa, with her one short tail up, ready to hop. Both front paws are flat on the seat just beside his leg, and both back paws are planted on the seat behind her. She has a big cheeky grin, rosy cheeks and bright eyes glancing playfully sideways at him. Each puppy has two arms, two legs and one tail. The brown puppy always has milk-chocolate fur, a cream face mask, cream tummy, cream paws and plain rust-orange pyjama trousers, with no shirt. The white puppy is snow-white all over and wears only her too-big rust-orange pyjama shirt, sleeves loose and floppy, with no trousers. The two puppies are the same size, with a small clear gap between them. Both faces are large, fully visible, eyes wide open, in the middle of the picture. The top third of the picture is plain empty peach wall. High-end soft 3D animated film, plush softness, extremely soft detailed fur, wet sparkling eyes. No text, no letters, no logos, no watermark, no humans.",
+      "video_prompt": "Use the image as the first frame. A single continuous, unbroken shot. The camera is locked off and never pans, zooms or follows. Real-time speed.\n\n[0-3s] From the very first frame the crouched white dog quickly wiggles her raised rear, grinning. By 1.5s the brown dog's smile becomes wide-eyed worry. He moves both front paws low out to his sides.\n\n[3-7s] The white dog makes one small low hop left, landing against the right side of his chest, one front paw behind his shoulders, one on his tummy. Her head stays beside his, never covering his eyes or mouth. She bursts into an open laugh, eyes happily curved. He tips slightly back against the still cushion, bottom in place, shocked, paws out on the sofa. By 4.5s he makes a big grumpy pout, lower lip out, cheeks puffed, eyes open at the camera, held until 7s. She rubs his cheek once.\n\n[7-10s] His pout melts into a warm smile. He wraps one front paw around her back, rests the other on her arm and squeezes. Her mouth closes into a soft smile. Both close their eyes, cheek to cheek, and stay still.\n\nBoth stay fully in frame. Brown dog: chocolate and cream, trousers only. White dog: snow-white, shirt only. Colours never mix.\n\nSounds: fabric wiggle, tiny whimper, soft sofa pomf, gasp, fur nuzzle, happy hum. No music, words, text or cuts.",
+      "sound": {
+        "music_stop": 2.5,
+        "music_back": 7.0,
+        "snore": null
+      },
+      "changes": [
+        "She now lands against the right side of his chest with her head beside his, so his face stays visible.",
+        "His paws move low out to his sides before the hop, and each paw has a set place in the hug.",
+        "The pout is timed from 4.5s to 7s, with one cheek rub instead of two.",
+        "Her pose is now a side three-quarter view with her rear raised, so the wiggle reads from the first frame.",
+        "His worry arrives by 1.5s, and he only tips slightly back against a cushion that doesn't move.",
+        "Her face changes from grin to open laugh to soft smile.",
+        "Both prompts lock fur colours and clothes to each dog.",
+        "The approved on-screen line is unchanged. One reviewer noted that 'no warning' clashes with the 3-second wiggle and suggested 'POV: you see her hug coming', which is the owner's call."
+      ]
     }
   },
   "scripts": 1,
   "tried": [
     "https://www.instagram.com/reel/Ddes7jespRK/"
   ],
-  "code": "TZ1227-FA1A"
+  "code": "TZ1227-6975",
+  "write_tries": 1,
+  "start_sha": "09af14998ae0bd3f412a3e2674b9ff0ae1bb50a6",
+  "start_check": {
+    "ok": true,
+    "problems": [
+      "Minor: there is no clear gap between the puppies. Her head and cheek press against his side and leg, so it looks like a cuddle-lean more than a pounce about to happen.",
+      "Minor: one of her front paws is partly hidden behind his hind paw, and only one of her back paws is visible. It reads as natural overlap, not a missing or merged limb.",
+      "Minor: the puppies are a bit smaller in the frame than asked, with a wide band of sofa below them."
+    ],
+    "fix": ""
+  },
+  "raw_sha": "e2c0215ea8fee5e043b0499ac07e2413b514c2b0",
+  "finish_tries": 1,
+  "check": {
+    "ok": true,
+    "score": 7,
+    "issues": [
+      "The flying hug is only a small, low lunge. He does not flop back, so the surprise is softer than planned.",
+      "The wiggle from 0 to 3 seconds is weak. Mostly her tail moves and his face changes.",
+      "His pout from 5 to 7 seconds looks a bit more angry than cute.",
+      "'No warning' does not quite fit, because he sees her getting ready for about 3 seconds."
+    ],
+    "until": 10,
+    "sound": {
+      "music_stop": 3.0,
+      "music_back": 7.5,
+      "snore": null
+    },
+    "best_cover_second": 4.5,
+    "summary": "Both puppies stay consistent and the story reads clearly from worry to shock, pout and a sweet closed-eye hug, though the jump is gentler than planned."
+  },
+  "actual_seconds": 10.0,
+  "video_sha": "ed5a8d04b29f70b2a45c61f8dae0bf0eac1d4c80"
 }

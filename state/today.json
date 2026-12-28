@@ -1,10 +1,10 @@
 {
   "date": "2026-12-28",
   "feedback": [],
-  "video_makes": 0,
+  "video_makes": 1,
   "morning_tries": 1,
-  "stage": "awaiting_script",
-  "stage_at": "2026-12-28T08:08:21+05:30",
+  "stage": "awaiting_video",
+  "stage_at": "2026-12-28T18:20:06+05:30",
   "lesson": "**Lesson:** both couple reels are losing most viewers in the first 3 seconds (skip 66.9% at 24h; 76.9% at 12h, an early reading), so test opening the next one on a big face that changes at once or on trouble already happening (a hypothesis, not yet proven).",
   "reports_sent": true,
   "choices": [
@@ -271,11 +271,61 @@
       "comments": 1359,
       "posted": "2026-12-15",
       "rank": 9
+    },
+    "prompts": {
+      "video_prompt": "A funny, very expressive 3D animated film scene, cut like an action movie: SIX DIFFERENT SHOTS with hard cuts, a new camera view each time. Real-time speed.\n\nThe two characters are the puppies in the reference images. HIM: the chubby milk-chocolate-brown puppy with cream face, two cream eyebrow dots and cream paws, in plain rust-orange pyjama trousers, bare fluffy cream tummy. HER: the chubby snow-white puppy with rosy cheeks, in a plain, too-big rust-orange pyjama shirt. Same size. They look exactly the same in every shot. Place: a bright sunny bedroom, a bed with butter-yellow pillows, a coral blanket and a plain peach wall. The blanket stays below their tummies. The space above their heads is always plain wall.\n\n[0-1.5s] Shot 1, HER face fills the picture. Her whole head shivers hard, teeth chattering, ears flat, huge wet sad eyes. Then the shivering stops, her eyes slide sideways and a big sneaky grin spreads.\n\n[1.5-3.5s] Shot 2, high side view near the bed's foot, both fully visible. HE naps on his back, smiling, tummy up. SHE sits by his hip, flops straight back, swings both legs up and plants both soles, rosy-pink paw pads, flat on his tummy. His body bounces. Her feet stay; his eyes stay closed.\n\n[3.5-4.5s] Shot 3, HIS face fills the picture. His eyes snap open, huge, eyebrows shoot up, ears spring out, mouth drops wide in shock.\n\n[4.5-5.5s] Shot 4, HER face fills the picture, upright, on the coral blanket. Her eyes squeeze into happy curves, pink cheeks glow, a blissful smile spreads.\n\n[5.5-7s] Shot 5, HIS face fills the picture. First a big grumpy pout, cheeks puffed, lower lip out, eyebrows low, eyes open. Then he glances just past the camera, his eyes turn huge and sparkling, and the pout melts into a soft, helpless smile.\n\n[7-10s] Shot 6, front view, close. SHE is curled in HIS lap, soles still on his tummy. He wraps both arms around her in a big hug. Her eyes pop wide in surprise, then turn loving. They press cheek to cheek, close their eyes and stay snuggled.\n\nEach shot shows only the puppies named in it. Real soft fur and glossy, natural 3D eyes in every shot, never flat drawn or sticker-like faces. Each puppy has two arms, two legs and one tail. Clothes and colours never change.\nSounds: chattering teeth, a tiny sneaky giggle, a soft flop, a bouncy mattress boing, a surprised squeak, a happy sigh, a warm hum. No music. No spoken words. No text, letters or logos on the picture.",
+      "sound": {
+        "music_stop": 2.5,
+        "music_back": 7.0,
+        "snore": [
+          0,
+          2.5
+        ]
+      },
+      "words_until": 3.5,
+      "changes": [
+        "Shot 2: high side view and a simpler flop, with pink paw pads so her feet show clearly on his tummy",
+        "Shot 6: she starts curled in his lap, so the hug no longer needs an awkward pull with her feet on him",
+        "Removed the toe wiggle and wink, so both end with eyes closed",
+        "Stronger first second: hard shivering that snaps into a sneaky grin",
+        "Shot 4: her face is upright; shot 5: a clear grumpy pout comes before the melt",
+        "The snore now stops when her feet land"
+      ]
     }
   },
   "scripts": 1,
   "tried": [
     "https://www.instagram.com/reel/Dg-VBA-y-JW/"
   ],
-  "code": "TZ1228-C960"
+  "code": "TZ1228-E774",
+  "write_tries": 1,
+  "raw_sha": "d49e1ea761868738dd4653f4f9edd769e95ce412",
+  "finish_tries": 1,
+  "check": {
+    "ok": false,
+    "score": 5,
+    "issues": [
+      "The main action is weak: her feet slide to the side of his tummy and are never clearly planted on it.",
+      "No big flop or body bounce is visible, and he keeps sleeping, so there is no instant reaction.",
+      "A stray grey and white shape, like an extra paw or animal, sits in the bottom right corner from about 1.5 to 3.0 s.",
+      "His shock comes about a second after her feet arrive, and that close-up shows the feet only at the bottom edge, so the cause is easy to miss.",
+      "The cold feet are hard to read: the shiver is mild and nothing shows that her feet are freezing.",
+      "Small drawn shiver lines appear beside her head around 0.5 s and look flat against the 3D picture.",
+      "The two dogs, their clothes, his grumpy-to-soft face and the cuddle ending all work well."
+    ],
+    "until": 10,
+    "sound": {
+      "music_stop": 3.5,
+      "music_back": 7.0,
+      "snore": [
+        0,
+        3.5
+      ]
+    },
+    "words_until": 3.5,
+    "best_cover_second": 4.0,
+    "summary": "The faces and the ending are lovely, but the feet-on-tummy joke is too unclear and a stray shape appears in the second shot, so I would remake the clip, especially that shot."
+  },
+  "actual_seconds": 10.0,
+  "video_sha": "5aa6526c0e1704c0595bcfc4c3ba5ac0e284bf4f"
 }

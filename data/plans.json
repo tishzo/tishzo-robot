@@ -127,5 +127,19 @@
     "feedback": [
       "awaiting_video: AGAIN look how expressive the viral video is , the multiple frames aswell, why are you using single frame"
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Her personal heater",
+    "moment": "bed",
+    "based_on": "https://www.instagram.com/reel/Dg-VBA-y-JW/",
+    "page": "kit.and.ti",
+    "setting": "Sunny bed, butter-yellow pillows, coral blanket",
+    "hook_text": "Her feet are always freezing",
+    "tried": [
+      "https://www.instagram.com/reel/Dg-VBA-y-JW/"
+    ],
+    "stage": "awaiting_script",
+    "feedback": []
   }
 ]

@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "feedback": [],
-  "video_makes": 1,
+  "video_makes": 0,
   "morning_tries": 1,
-  "stage": "skipped",
-  "stage_at": "2026-12-28T23:07:39+05:30",
-  "lesson": "**Lesson:** both couple reels are losing most viewers in the first 3 seconds (skip 66.9% at 24h; 76.9% at 12h, an early reading), so test opening the next one on a big face that changes at once or on trouble already happening (a hypothesis, not yet proven).",
+  "stage": "awaiting_script",
+  "stage_at": "2026-12-29T08:04:28+05:30",
+  "lesson": "**Most important lesson (still a hypothesis, from only two couple reels):** make the first second show trouble or a fast-changing face, because \"Hug attack\" lost 76.9% of viewers within 3 seconds and was watched only 46% through at 24h.",
   "reports_sent": true,
   "choices": [
     {
@@ -25,44 +25,19 @@
       "rank": 8
     },
     {
-      "link": "https://www.instagram.com/reel/Dg-VBA-y-JW/",
-      "page": "kit.and.ti",
-      "followers": 50595,
-      "views": 20603270,
-      "likes": 518402,
-      "comments": 1359,
-      "posted": "2026-12-15",
-      "times_normal": 78.9,
-      "caption": "Why would I need socks when I have you? 🥹❄️🤍\n\n#cats #couples #cute #relationships #MadeWithRunway\n\nMade with HappyWan in Runway using character references, a custom storyboard and a starting frame to bring Kit & Ti’s fre",
-      "seconds": 12.2,
-      "story": "The kitten with the pink bow has freezing paws, shown glowing blue with snowflakes and shiver marks, while the tabby sleeps. She slides them onto the tabby's belly, where they turn warm orange, and the tabby wakes, wide-eyed. The tabby looks over at her, then gives in and hugs her, and both close their eyes and snuggle. The camera faces them from the front as they lie on a sofa, and slowly moves closer; there is no on-screen line.",
-      "habit": "warming cold feet on your partner",
-      "fits_two_puppies": "yes",
-      "rank": 9,
-      "shots": [
-        "0-2s: medium front view of both; tabby asleep with eyes shut; she looks down with a small, pitiful face at her blue, shivering paws",
-        "2-3.5s: same view; she swings her blue paws sideways onto the tabby's belly; the paws start losing the blue",
-        "3.5-5.5s: paws glow orange; tabby's eyes open into a wide, startled stare; she keeps an innocent, wide-eyed look",
-        "5.5-8s: camera pushes in; tabby turns their head to look at her, big-eyed; she glances back sideways, calm and quiet",
-        "8-9.5s: closer; tabby's eyes soften and half close as they lean in toward her",
-        "9.5-12.2s: close two-shot; tabby wraps a paw around her, cheek on her head; both eyes shut, content, and they hold still"
-      ]
-    },
-    {
       "link": "https://www.instagram.com/reel/Dgh7sNro4rG/",
       "page": "pippa_pogo",
-      "followers": 435702,
-      "views": 18509581,
-      "likes": 526712,
-      "comments": 2904,
+      "followers": 436132,
+      "views": 18545126,
+      "likes": 527125,
+      "comments": 2906,
       "posted": "2026-12-04",
-      "times_normal": 10.5,
+      "times_normal": 10.3,
       "caption": "Send this to the one who ruins your diet 🍰\n\n#pippapogo #couplehumor #relationshiphumor #couplelife #ai",
       "seconds": 20.1,
       "story": "A girl penguin with a pink bow is dieting on salad while the other penguin, whom the on-screen line calls 'He', eats chocolate cake and then holds a spoonful beside her beak. She chews lettuce and eyes it with a heavy, pained look, then gives in and eats it with blissful closed eyes. It ends with a whole chocolate cake in front of her; she goes at it open-mouthed and face first while he watches. The camera sits at table height, cutting between a wide view of both, closer views of each and a side view; the line reads 'He ruined my diet'.",
       "habit": "one partner tempts the other off their diet",
       "fits_two_puppies": "yes",
-      "rank": 10,
       "shots": [
         "0-2.5s: wide shot of both at a round kitchen table at night under a lamp; she munches lettuce with half-closed, unimpressed eyes over her salad, he sits with a spoon behind a slice of chocolate cake",
         "2.5-4s: medium shot of him past her shoulder; wide eyes and a sly little smile as he lifts a bite of cake and looks over at her",
@@ -71,7 +46,8 @@
         "12-13.5s: side two-shot; he holds the spoon to her beak, eyes closed and smug, then peeks at her while she keeps her eyes shut",
         "13.5-16s: close-up; she looks at the bite, opens her beak wide, takes it, then closes her eyes in a happy smile as the empty spoon pulls away",
         "16-20s: wide shot; a whole chocolate cake now stands before her, salad pushed aside; she gapes with delight and dives face first into it again and again while he looks on calmly, pleased"
-      ]
+      ],
+      "rank": 9
     },
     {
       "link": "https://www.instagram.com/reel/DcwPA3VMtYh/",
@@ -87,23 +63,22 @@
       "story": "Under the line \"Still mad, but don't leave 🥺\", two penguins sit apart on a couch with a sulky look, hers with arms crossed. He gets down to leave, and she reaches out and grabs him while still looking cross. He comes back and sits close; she keeps her arms folded but leans her head on him, and both close their eyes. The camera faces the couch from the front, with close-ups for the grab and the final lean.",
       "habit": "still angry but won't let you leave",
       "fits_two_puppies": "yes",
-      "rank": 13
+      "rank": 12
     },
     {
       "link": "https://www.instagram.com/reel/DcuxFmjgye5/",
       "page": "gidaengs",
-      "followers": 341896,
-      "views": 13741294,
-      "likes": 383040,
-      "comments": 6185,
+      "followers": 343114,
+      "views": 13746985,
+      "likes": 383122,
+      "comments": 6186,
       "posted": "2026-09-01",
-      "times_normal": 13.4,
+      "times_normal": 13.6,
       "caption": "🌹",
       "seconds": 10.7,
       "story": "A white puppy shyly holds a red rose out from behind a pillar, then steps out, sniffs it and offers a sweet, head-tilted look to the camera. The puppy then hugs the rose, turns and toddles back behind the pillar. No second character appears, nothing goes wrong and nobody reacts. The camera looks straight on from a low, fixed spot, and there is no on-screen line.",
       "habit": "shyly bringing your love a rose",
       "fits_two_puppies": "yes",
-      "rank": 15,
       "shots": [
         "0-0.5s: full view of pillar; only a paw holding the rose pokes out",
         "0.5-2s: puppy peeks around the pillar, head tilted, shy, with a brief eyes-closed smile",
@@ -112,23 +87,23 @@
         "4.5-7.5s: puppy looks into the camera over the rose, head tilted, soft hopeful smile",
         "7.5-8.8s: eyes lower and close as the puppy hugs the rose to their chest, turning it sideways",
         "8.8-10.7s: puppy turns around and waddles behind the pillar until only the curly tail shows, then is gone"
-      ]
+      ],
+      "rank": 14
     },
     {
       "link": "https://www.instagram.com/reel/DeowW0UO5OB/",
       "page": "mocoandtaf",
-      "followers": 10808,
-      "views": 15412043,
-      "likes": 346161,
-      "comments": 1003,
+      "followers": 10870,
+      "views": 15514435,
+      "likes": 348784,
+      "comments": 1005,
       "posted": "2026-10-18",
-      "times_normal": 45.5,
+      "times_normal": 45.6,
       "caption": "一方は感情に素直で、一方は全部を受け止めたくて🤍\nあなたの大切な人に送ってね🥰\n\n#カップル #couplegoals #あるある #couple",
       "seconds": 10.2,
       "story": "A pink bear with a red flower is furious and yells up close at a green bear with a teal scarf, who just listens, wide-eyed and calm. The green bear then opens their arms, steps in and hugs the pink one. The pink bear stays stiff and frowning, then softens, closes their eyes and smiles in the hug. The camera looks from the side at bear height in a warm living room at evening; no on-screen line is visible.",
       "habit": "one partner vents anger, the other takes it all and hugs them calm",
       "fits_two_puppies": "yes",
-      "rank": 16,
       "shots": [
         "0-1.5s: wide side view of both standing face to face; pink has angry brows and an open shouting mouth, stepping and stamping; green stands still with round eyes",
         "1.5-3.5s: medium two-shot; pink leans in yelling with eyes narrowed, green looks on with lowered lids and then wide eyes",
@@ -137,196 +112,139 @@
         "7.5-8.5s: green steps in until their noses nearly touch; pink's mouth shuts into a frown",
         "8.5-9.5s: close-up as green wraps their arms around pink; pink goes from a scowl to closed eyes with worried brows, then side-eyes with a sulky pout",
         "9.5-10s: held close-up of the hug; pink's eyes close and a small content smile appears, green's face is hidden behind"
-      ]
-    },
-    {
-      "link": "https://www.instagram.com/reel/DeRr0NAIPbN/",
-      "page": "biscuitandmiso",
-      "followers": 26823,
-      "views": 17998628,
-      "likes": 253223,
-      "comments": 4602,
-      "posted": "2026-10-09",
-      "times_normal": 185.1,
-      "caption": "Be honest… would you trust your partner not to listen in? 😂👂📱\n\n#FunnyDogs #CoupleHumor #RelationshipHumor #DogReels #FunnyAnimals",
-      "seconds": 10.1,
-      "story": "A dog in a red bandana, the husband, talks on a phone while the dog with a green bow sits beside him and wants to hear. Her near ear grows huge toward him, with her eyes narrowed. When he turns and looks her way the ear is normal size and she sits as if minding her own business, and once he is back into the call the ear grows again. The camera is fixed in front of the sofa, across a wooden table, and the line reads \"When my husband is on a phone call...\"",
-      "habit": "eavesdropping on your partner's phone call",
-      "fits_two_puppies": "yes",
-      "rank": 17,
-      "shots": [
-        "0-3.5s: fixed medium-wide view of both on the sofa; he holds the phone to his ear, busy talking; she has one giant ear aimed at him, eyes half shut, concentrating",
-        "3.5-4s: he starts to turn toward her; the giant ear is still out",
-        "4-6s: her ear is suddenly normal; he turns his head and body, checking; she keeps her eyes narrowed, innocent and unbothered",
-        "6-8.5s: he goes back to facing front with the phone; she stays normal, waiting, eyes half shut",
-        "8.5-10.1s: her giant ear pops out again toward him; he keeps talking and doesn't notice; she looks smug and focused"
-      ]
+      ],
+      "rank": 15
     },
     {
       "link": "https://www.instagram.com/reel/DhRxtfNy3yz/",
       "page": "rumicookie_ai",
-      "followers": 37984,
-      "views": 17008367,
-      "likes": 264580,
-      "comments": 1210,
+      "followers": 40640,
+      "views": 18145991,
+      "likes": 281956,
+      "comments": 1278,
       "posted": "2026-12-23",
-      "times_normal": 761.1,
+      "times_normal": 567.5,
       "caption": "she said no one touches the cake until she‘s done with it 🎂🍓\ncream on the face = proof she had a good birthday\n\n생일 케이크는 루미가 먼저 맛봐야 함 🎉\n\nRate her table manners from 1 to 10 👇\nSend this to the friend who always eats the ca",
       "seconds": 11.2,
       "story": "A single kitten in a pink strawberry hoodie and a 'happy birthday' party hat stands on a party table, holding a huge strawberry cream cake with a chunk missing. With cream all round the mouth, the kitten looks at the camera, opens their mouth as if meowing or chattering, squints and tilts their head. Nobody else appears, nothing goes wrong on screen and nobody reacts; it ends much as it began. The camera faces the kitten straight on at table height, and no on-screen line is visible beyond the hat.",
       "habit": "hogging the cake and getting it all over your face; only one character, so no couple exchange is shown",
       "fits_two_puppies": "yes",
-      "rank": 18,
       "shots": [
         "0-3s: fixed medium front shot of the kitten holding the cake, sparklers fizzing; round eyes and open mouth, happy and chatty",
         "3-4.5s: same framing; eyes narrow, mouth closes, head tilts into a smug squint",
         "4.5-7.5s: same framing; wide innocent eyes to the camera, mouth opening and closing with cream on the chin",
         "7.5-9s: same framing; calm, round-eyed stare with small mouth movements",
         "9-11.2s: same framing; the head bobs and shakes, eyes squeeze to a squint, mouth opens in a pleased cry"
-      ]
+      ],
+      "rank": 16
+    },
+    {
+      "link": "https://www.instagram.com/reel/DeRr0NAIPbN/",
+      "page": "biscuitandmiso",
+      "followers": 26869,
+      "views": 18061590,
+      "likes": 253965,
+      "comments": 4608,
+      "posted": "2026-10-09",
+      "times_normal": 185.7,
+      "caption": "Be honest… would you trust your partner not to listen in? 😂👂📱\n\n#FunnyDogs #CoupleHumor #RelationshipHumor #DogReels #FunnyAnimals",
+      "seconds": 10.1,
+      "story": "A dog in a red bandana, the husband, talks on a phone while the dog with a green bow sits beside him and wants to hear. Her near ear grows huge toward him, with her eyes narrowed. When he turns and looks her way the ear is normal size and she sits as if minding her own business, and once he is back into the call the ear grows again. The camera is fixed in front of the sofa, across a wooden table, and the line reads \"When my husband is on a phone call...\"",
+      "habit": "eavesdropping on your partner's phone call",
+      "fits_two_puppies": "yes",
+      "shots": [
+        "0-3.5s: fixed medium-wide view of both on the sofa; he holds the phone to his ear, busy talking; she has one giant ear aimed at him, eyes half shut, concentrating",
+        "3.5-4s: he starts to turn toward her; the giant ear is still out",
+        "4-6s: her ear is suddenly normal; he turns his head and body, checking; she keeps her eyes narrowed, innocent and unbothered",
+        "6-8.5s: he goes back to facing front with the phone; she stays normal, waiting, eyes half shut",
+        "8.5-10.1s: her giant ear pops out again toward him; he keeps talking and doesn't notice; she looks smug and focused"
+      ],
+      "rank": 17
     }
   ],
   "pitches": [
     {
       "agent": "Numbers Agent",
-      "title": "Human heater (puppy edition)",
-      "based_on": "https://www.instagram.com/reel/Dg-VBA-y-JW/",
-      "story": "0-1.5s: close-up of her shivering, with a little frost on her fur. Her miserable eyes slide toward him and turn sly. 1.5-2.5s: close-up of him asleep, smiling and warm. 2.5-4s: big action towards the camera. She flops back and plants both icy feet on his round tummy, and his whole body bounces up off the bed. 4-5.5s: close-up of him, eyes huge, mouth open in shock, then narrowing into a grumpy pout. 5.5-7s: close-up of her with wide innocent eyes and pink cheeks, then a hopeful, pleading look as she shivers. 7-10s: his pout softens. He rolls the blanket around them both and hugs her close, feet still on his tummy. He gives one last tiny flinch, then smiles. Her eyes close in bliss, his close too, and they stay cheek to cheek.",
-      "hook_text": "When her feet are freezing"
+      "title": "Her birthday concert",
+      "based_on": "https://www.instagram.com/reel/DhG60fSzbh_/",
+      "story": "Shot 1 (0-1.5s): close-up of HER holding a cupcake with one lit candle. Her sweet round eyes snap shut and her mouth flies open in a huge sung note.\nShot 2 (1.5-3s): close-up of HIM. His sleepy pout jumps to wide-eyed shock as the note blows his fluffy fur back.\nShot 3 (3-4.5s): close-up of HER leaning right into the camera, waving one paw, singing even harder. She peeks with one sparkling, cheeky eye to check he is listening.\nShot 4 (4.5-6s): the cupcake now sits on the table. On her biggest note she leaps towards the camera, belly-bumps him, and both tumble softly into a pile of cushions.\nShot 5 (6-10s): both together. He tries to keep his pout while she looks up, hopeful and a little worried. His eyes turn shiny, he breaks into a big smile and hugs her close. She lights up and snuggles her cheek into his while they sway.",
+      "hook_text": "Her gift? A whole concert"
     },
     {
       "agent": "Couple Agent",
-      "title": "Her personal heater",
-      "based_on": "https://www.instagram.com/reel/Dg-VBA-y-JW/",
-      "story": "Shot 1 (0-1.5s): big close-up of her face, shivering with teeth chattering and eyes watery. Her eyes slide sideways towards him and turn sly.\nShot 2 (1.5-3.5s): wide shot from the foot of the bed. He is dozing happily, tummy up out of the duvet. She flops back with her whole body and plants both feet flat on his tummy, soles big towards the camera. He jolts.\nShot 3 (3.5-5s): close-up of his face. His eyes fly open in huge panic, mouth a round O, fur puffed up.\nShot 4 (5-6s): close-up of her face melting into pure bliss, eyes half closed and cheeks glowing pink.\nShot 5 (6-7.5s): close-up of him. A grumpy pout and narrowed eyes, then he sees how happy she is and his eyes go soft with a tiny smile.\nShot 6 (7.5-10s): both together. He pulls the duvet over them and hugs her close, with her feet still tucked on his tummy. Her surprised eyes turn to a loving smile, and both close their eyes cheek to cheek.\nSounds: chattering teeth, a soft flump, a squeaky gasp, a happy sigh.",
-      "hook_text": "Her feet are always ice"
+      "title": "Be mad right here",
+      "based_on": "https://www.instagram.com/reel/DcwPA3VMtYh/",
+      "story": "Shot 1 (0-1.5s): close-up of her cross pout. The sofa squeaks, her eyes dart sideways and go wide with panic. Shot 2 (1.5-3s): front view of the sofa. He slides off the edge with a grumpy pout and lands with a soft bounce, ready to waddle away. Shot 3 (3-5s): big action. She launches across the sofa towards the camera, belly first, and wraps her whole body round his tummy. Shot 4 (5-6.5s): close-up of his face, eyes huge with shock, then a slow smug smile. Shot 5 (6.5-7.5s): close-up of her glaring up at him with puffed pink cheeks, still refusing to let go. Shot 6 (7.5-10s): back on the sofa, squished together. She keeps a little frown and leans her head on him. He melts and rests his cheek on hers, both close their eyes, and her frown turns into a tiny smile.",
+      "hook_text": "Be mad right here"
     },
     {
       "agent": "Filming Agent",
-      "title": "Cold feet, warm boyfriend",
-      "based_on": "https://www.instagram.com/reel/Dg-VBA-y-JW/",
-      "story": "Shot 1 (0-1.5s): close-up of her face shivering with wet, pitiful eyes and frost puffs. Her eyes slide sideways and light up with a sly grin.\nShot 2 (1.5-3s): front view of both on the bed. He sleeps on his back. She flops back and plants both pale icy-blue feet on his tummy.\nShot 3 (3-4.5s): his face fills the frame. His eyes snap open, huge, his cheeks puff and his fur fluffs up.\nShot 4 (4.5-6s): close-up of her melting with bliss, cheeks glowing pink. She opens one eye to check on him.\nShot 5 (6-7.5s): close-up of him with a round-eyed grumpy pout. It slowly turns into a helpless soft smile.\nShot 6 (7.5-10s): close two-shot. He pulls her whole body in, rests his cheek on her head, and her feet stay on his tummy, now warm pink. Both close their eyes and smile.",
-      "hook_text": "Cold feet need a boyfriend"
+      "title": "Mad, but stay",
+      "based_on": "https://www.instagram.com/reel/DcwPA3VMtYh/",
+      "story": "Shot 1 (0-1.5s): close-up of her cross pout and narrowed side-eye; the cushion bounces and her eyes go wide with panic. Shot 2 (1.5-3s): he faces the camera with a hurt little pout and scoots his round bottom toward the edge to leave. Shot 3 (3-4s): close-up of her eyes turning fierce and determined, mouth still pouting. Shot 4 (4-6s): she throws both arms round his tummy and flumps backward, pulling him into the cushions toward the camera. Shot 5 (6-7.5s): close-up of his face, huge shocked eyes that soften as he fails to hide a smile. Shot 6 (7.5-10s): both pressed together. She frowns once more, puts her head on his shoulder, and both close their eyes with small happy smiles as he leans into her.",
+      "hook_text": "I'm mad. Stay here."
     }
   ],
   "plan": {
-    "title": "Her personal heater",
-    "based_on": "https://www.instagram.com/reel/Dg-VBA-y-JW/",
-    "kept": "She warms her freezing feet on him, he wakes up shocked, stares, then gives in and cuddles her.",
-    "changed": "Our two chow chows are on a sunny bed, she flops back to plant both feet on his tummy, and his grumpy pout melts when he sees her cheeky, happy face.",
-    "moment": "bed",
-    "setting": "Sunny bed, butter-yellow pillows, coral blanket",
-    "hook_text": "Her feet are always freezing",
+    "title": "Mad, but stay",
+    "based_on": "https://www.instagram.com/reel/DcwPA3VMtYh/",
+    "kept": "She is still cross but will not let him leave, so she grabs him, he comes back, and they end up leaning together with eyes closed.",
+    "changed": "Our two chow chow puppies are on a sunny window seat, and she stops his slow chubby scoot with a whole-body tummy hug while still pouting.",
+    "moment": "makeup",
+    "setting": "Sunny cream window seat, coral cushions",
+    "hook_text": "Be mad right here",
     "script": [
       {
         "time": "0-1.5 sec",
-        "what": "Her face fills the screen, teeth chattering and eyes sad, then her eyes slide to him and turn sneaky."
+        "what": "Her face fills the screen, cross and pouting, then her eyes go wide with panic as his brown back turns and moves away behind her."
       },
       {
-        "time": "1.5-3.5 sec",
-        "what": "Seen from near the foot of the bed, he naps happily until she flops back and plants both feet on his bare tummy, making his whole body bounce."
+        "time": "1.5-3 sec",
+        "what": "He faces us with a hurt, grumpy pout and scoots his round bottom toward the edge of the seat to leave."
       },
       {
-        "time": "3.5-4.5 sec",
-        "what": "His face fills the screen, eyes huge and mouth wide open in shock."
+        "time": "3-4 sec",
+        "what": "Her face fills the screen as panic turns into fierce determination, lips still pouting."
       },
       {
-        "time": "4.5-5.5 sec",
-        "what": "Her face fills the screen, pink cheeks glowing as she melts with happiness."
+        "time": "4-6 sec",
+        "what": "Facing us, she throws her whole chubby body round his tummy and they both flop softly back into the cushions."
       },
       {
-        "time": "5.5-7 sec",
-        "what": "His face fills the screen with a grumpy pout that slowly melts into a soft, helpless smile."
+        "time": "6-7.5 sec",
+        "what": "His face fills the screen, eyes huge with shock, then a little smile he cannot hide."
       },
       {
-        "time": "7-10 sec",
-        "what": "With her feet still on his tummy, he pulls her into a big hug, her surprised eyes turn loving, and they close their eyes cheek to cheek."
+        "time": "7.5-10 sec",
+        "what": "Squished together, she rests her head on him with one last frown, he lays his cheek on hers, and they close their eyes and smile."
       }
     ],
-    "why_it_won": "Couples know the freezing feet habit at once, so people can send it to the one who does it. It comes from a reel with 20.6 million views, and the shock and the hug are easy to see with the sound off.",
-    "caption": "He never agreed to be her heater 🥶🧡 Who has the freezing feet at your place?",
+    "why_it_won": "People will send it because every couple knows being mad and still wanting the other one close. We passed over the higher-ranked birthday song because its joke needs sound and it has no clear couple problem.",
+    "caption": "Still mad. Still not letting go. 😤🧡 Who gives in first at your place?",
     "hashtags": [
       "#chowchow",
       "#couplehumor",
       "#relatablecouple",
-      "#coldfeet"
+      "#cutecouple"
     ],
-    "yt_title": "Her cold feet on him, cute chow chow puppy couple cartoon",
-    "page": "kit.and.ti",
+    "yt_title": "Chow chow puppy is mad but won't let him leave",
+    "page": "pippa_pogo",
     "original": {
-      "story": "The kitten with the pink bow has freezing paws, shown glowing blue with snowflakes and shiver marks, while the tabby sleeps. She slides them onto the tabby's belly, where they turn warm orange, and the tabby wakes, wide-eyed. The tabby looks over at her, then gives in and hugs her, and both close their eyes and snuggle. The camera faces them from the front as they lie on a sofa, and slowly moves closer; there is no on-screen line.",
-      "shots": [
-        "0-2s: medium front view of both; tabby asleep with eyes shut; she looks down with a small, pitiful face at her blue, shivering paws",
-        "2-3.5s: same view; she swings her blue paws sideways onto the tabby's belly; the paws start losing the blue",
-        "3.5-5.5s: paws glow orange; tabby's eyes open into a wide, startled stare; she keeps an innocent, wide-eyed look",
-        "5.5-8s: camera pushes in; tabby turns their head to look at her, big-eyed; she glances back sideways, calm and quiet",
-        "8-9.5s: closer; tabby's eyes soften and half close as they lean in toward her",
-        "9.5-12.2s: close two-shot; tabby wraps a paw around her, cheek on her head; both eyes shut, content, and they hold still"
-      ],
-      "seconds": 12.2
+      "story": "Under the line \"Still mad, but don't leave 🥺\", two penguins sit apart on a couch with a sulky look, hers with arms crossed. He gets down to leave, and she reaches out and grabs him while still looking cross. He comes back and sits close; she keeps her arms folded but leans her head on him, and both close their eyes. The camera faces the couch from the front, with close-ups for the grab and the final lean.",
+      "shots": null,
+      "seconds": 15.2
     },
     "numbers": {
-      "views": 20603270,
-      "likes": 518402,
-      "comments": 1359,
-      "posted": "2026-12-15",
-      "rank": 9
-    },
-    "prompts": {
-      "video_prompt": "A funny, very expressive 3D animated film scene, cut like an action movie: SIX DIFFERENT SHOTS with hard cuts, a new camera view each time. Real-time speed.\n\nThe two characters are the puppies in the reference images. HIM: the chubby milk-chocolate-brown puppy with cream face, two cream eyebrow dots and cream paws, in plain rust-orange pyjama trousers, bare fluffy cream tummy. HER: the chubby snow-white puppy with rosy cheeks, in a plain, too-big rust-orange pyjama shirt. Same size. They look exactly the same in every shot. Place: a bright sunny bedroom, a bed with butter-yellow pillows, a coral blanket and a plain peach wall. The blanket stays below their tummies. The space above their heads is always plain wall.\n\n[0-1.5s] Shot 1, HER face fills the picture. Her whole head shivers hard, teeth chattering, ears flat, huge wet sad eyes. Then the shivering stops, her eyes slide sideways and a big sneaky grin spreads.\n\n[1.5-3.5s] Shot 2, high side view near the bed's foot, both fully visible. HE naps on his back, smiling, tummy up. SHE sits by his hip, flops straight back, swings both legs up and plants both soles, rosy-pink paw pads, flat on his tummy. His body bounces. Her feet stay; his eyes stay closed.\n\n[3.5-4.5s] Shot 3, HIS face fills the picture. His eyes snap open, huge, eyebrows shoot up, ears spring out, mouth drops wide in shock.\n\n[4.5-5.5s] Shot 4, HER face fills the picture, upright, on the coral blanket. Her eyes squeeze into happy curves, pink cheeks glow, a blissful smile spreads.\n\n[5.5-7s] Shot 5, HIS face fills the picture. First a big grumpy pout, cheeks puffed, lower lip out, eyebrows low, eyes open. Then he glances just past the camera, his eyes turn huge and sparkling, and the pout melts into a soft, helpless smile.\n\n[7-10s] Shot 6, front view, close. SHE is curled in HIS lap, soles still on his tummy. He wraps both arms around her in a big hug. Her eyes pop wide in surprise, then turn loving. They press cheek to cheek, close their eyes and stay snuggled.\n\nEach shot shows only the puppies named in it. Real soft fur and glossy, natural 3D eyes in every shot, never flat drawn or sticker-like faces. Each puppy has two arms, two legs and one tail. Clothes and colours never change.\nSounds: chattering teeth, a tiny sneaky giggle, a soft flop, a bouncy mattress boing, a surprised squeak, a happy sigh, a warm hum. No music. No spoken words. No text, letters or logos on the picture.",
-      "sound": {
-        "music_stop": 2.5,
-        "music_back": 7.0,
-        "snore": [
-          0,
-          2.5
-        ]
-      },
-      "words_until": 3.5,
-      "changes": [
-        "Shot 2: high side view and a simpler flop, with pink paw pads so her feet show clearly on his tummy",
-        "Shot 6: she starts curled in his lap, so the hug no longer needs an awkward pull with her feet on him",
-        "Removed the toe wiggle and wink, so both end with eyes closed",
-        "Stronger first second: hard shivering that snaps into a sneaky grin",
-        "Shot 4: her face is upright; shot 5: a clear grumpy pout comes before the melt",
-        "The snore now stops when her feet land"
-      ]
+      "views": 15595568,
+      "likes": 448563,
+      "comments": 1827,
+      "posted": "2026-09-01",
+      "rank": 12
     }
   },
   "scripts": 1,
   "tried": [
-    "https://www.instagram.com/reel/Dg-VBA-y-JW/"
+    "https://www.instagram.com/reel/DcwPA3VMtYh/"
   ],
-  "code": "TZ1228-E774",
-  "write_tries": 1,
-  "raw_sha": "d49e1ea761868738dd4653f4f9edd769e95ce412",
-  "finish_tries": 1,
-  "check": {
-    "ok": false,
-    "score": 5,
-    "issues": [
-      "The main action is weak: her feet slide to the side of his tummy and are never clearly planted on it.",
-      "No big flop or body bounce is visible, and he keeps sleeping, so there is no instant reaction.",
-      "A stray grey and white shape, like an extra paw or animal, sits in the bottom right corner from about 1.5 to 3.0 s.",
-      "His shock comes about a second after her feet arrive, and that close-up shows the feet only at the bottom edge, so the cause is easy to miss.",
-      "The cold feet are hard to read: the shiver is mild and nothing shows that her feet are freezing.",
-      "Small drawn shiver lines appear beside her head around 0.5 s and look flat against the 3D picture.",
-      "The two dogs, their clothes, his grumpy-to-soft face and the cuddle ending all work well."
-    ],
-    "until": 10,
-    "sound": {
-      "music_stop": 3.5,
-      "music_back": 7.0,
-      "snore": [
-        0,
-        3.5
-      ]
-    },
-    "words_until": 3.5,
-    "best_cover_second": 4.0,
-    "summary": "The faces and the ending are lovely, but the feet-on-tummy joke is too unclear and a stray shape appears in the second shot, so I would remake the clip, especially that shot."
-  },
-  "actual_seconds": 10.0,
-  "video_sha": "5aa6526c0e1704c0595bcfc4c3ba5ac0e284bf4f",
-  "collected_on": "2026-12-28"
+  "code": "TZ1229-25C1"
 }

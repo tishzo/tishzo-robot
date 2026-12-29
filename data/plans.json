@@ -141,5 +141,19 @@
     ],
     "stage": "skipped",
     "feedback": []
+  },
+  {
+    "date": "2026-12-29",
+    "title": "Mad, but stay",
+    "moment": "makeup",
+    "based_on": "https://www.instagram.com/reel/DcwPA3VMtYh/",
+    "page": "pippa_pogo",
+    "setting": "Sunny cream window seat, coral cushions",
+    "hook_text": "Be mad right here",
+    "tried": [
+      "https://www.instagram.com/reel/DcwPA3VMtYh/"
+    ],
+    "stage": "awaiting_script",
+    "feedback": []
   }
 ]

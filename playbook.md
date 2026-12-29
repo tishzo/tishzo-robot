@@ -18,7 +18,7 @@
 - The same pair every day earns more followers than new characters.
 - Ours, weak: the first frame should show clear movement or trouble. The 12-19 press reel opened nearly still (7d skip 44%), but one
   reel cannot show why.
-- Couple, weak: early skip is high (12-26 at 24h: 66.9%; 12-27 at 12h: 76.9%, not a checkpoint). Test a big close face that
+- Couple, weak: early skip is high (at 24h, 12-26: 66.9%, watch 69%; 12-27: 76.9%, watch 46%). Test a big close face that
   changes at once, or trouble already happening, in the first second.
 - Owner feedback (not our numbers): the viral originals use several shots and strong expressions, so a single frame is not enough.
 
@@ -26,4 +26,4 @@
 Same chow chow couple, new story daily. 10 seconds, one bright cosy room, 5 or 6 shots with hard cuts, at least three face
 close-ups with strong, changing feelings. A short line on the first shots only. One small problem every couple knows, one big
 action by second 6, a tender end with both together. Decide after 12 reels.
-Couple reels posted: 2 (26 Dec bed, 27 Dec hug). Neither has reached 72h.
+Couple reels posted: 2 (26 Dec bed, 27 Dec hug). Both have 24h readings; neither has a 72h one.

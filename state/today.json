@@ -1,10 +1,10 @@
 {
   "date": "2026-12-29",
   "feedback": [],
-  "video_makes": 0,
+  "video_makes": 1,
   "morning_tries": 1,
-  "stage": "awaiting_script",
-  "stage_at": "2026-12-29T08:04:28+05:30",
+  "stage": "awaiting_video",
+  "stage_at": "2026-12-29T08:21:07+05:30",
   "lesson": "**Most important lesson (still a hypothesis, from only two couple reels):** make the first second show trouble or a fast-changing face, because \"Hug attack\" lost 76.9% of viewers within 3 seconds and was watched only 46% through at 24h.",
   "reports_sent": true,
   "choices": [
@@ -240,11 +240,53 @@
       "comments": 1827,
       "posted": "2026-09-01",
       "rank": 12
+    },
+    "prompts": {
+      "video_prompt": "A funny, very expressive 3D animated film scene, cut like an action movie: SIX DIFFERENT SHOTS with hard cuts, a new camera view each time. Real-time speed.\n\nThe two characters are the puppies in the reference images. HIM: the chubby milk-chocolate brown puppy with cream face mask, two cream eyebrow dots, cream tummy and cream paws, in plain rust-orange pyjama trousers, bare fluffy cream chest. HER: the chubby snow-white puppy with rosy cheeks, in a plain rust-orange pyjama shirt. Same size. They look exactly the same in every shot. Place: a sunny cream window seat with soft coral cushions against a plain cream wall, warm daylight from the side. The space above their heads is always plain wall.\n\n[0-1.5s] Shot 1, HER face very close on the left, cheeks puffed in a big cross pout. On the right, in sharp focus, HIS big brown back is already scooting away. At 0.7s she glances at it: eyes snap huge, ears shoot up, mouth drops open.\n[1.5-3s] Shot 2, close on HIM alone, sitting sideways, face toward us: hurt grumpy pout, glossy eyes, drooped ears. Never standing, he scoots on his bottom to the right, away from HER side, bump, bump.\n[3-4s] Shot 3, HER face fills the picture. Wet panicked eyes; then eyebrows slam down, eyes narrow and blaze, ears flatten, lips pout hard.\n[4-6s] Shot 4, front view, whole bodies, HIM on the right. SHE leaps in from the left and hugs both arms around HIS tummy. They tip softly back into the cushions side by side, feet kicking high. Her frowning face stays visible; their bodies stay separate.\n[6-7.5s] Shot 5, HIS face fills the picture: enormous shocked eyes, mouth a wide O. At 6.7s his eyes turn sparkly and a huge wobbly smile bursts out that he cannot hide.\n[7.5-10s] Shot 6, close front view, both faces fully visible, HER left, HIM right, her arms around his tummy. She rests her head on his shoulder, still pouting. He lays his cheek on top of her head. Her pout melts; both close their eyes, smile and snuggle.\n\nEach shot shows only the puppies named in it. Real soft fur and glossy, natural 3D eyes in every shot, never flat drawn or sticker-like faces. Each puppy has two arms, two legs and one tail. Clothes and colours never change.\nSounds: a cross little huff, a startled gasp, two soft bottom-scoot bumps, a determined grunt, a fluffy cushion flump, a surprised squeak, a happy contented hum. No music. No spoken words. No text, letters or logos on the picture.",
+      "sound": {
+        "music_stop": 3.0,
+        "music_back": 7.5,
+        "snore": null
+      },
+      "words_until": 3.0,
+      "changes": [
+        "Shot 1: her face is very close and his back is in sharp focus beside her, so she can see him leave. Her panic starts at 0.7s.",
+        "Shot 2: he sits sideways and scoots to the right, away from her, so it reads as leaving and not coming closer. He never stands.",
+        "Shot 3: her face fills the picture and changes clearly from panic to fierce determination.",
+        "Shot 4: she leaps in from the left and they land side by side, which lowers the risk of merged bodies.",
+        "Shot 5: his shy little smile is now a huge wobbly smile.",
+        "Shot 6: her head is on his shoulder and both faces stay visible through the closed-eye smile.",
+        "His colour is now milk-chocolate with cream tummy and paws, matching the look rules. This is a small edit to the character paragraph."
+      ]
     }
   },
   "scripts": 1,
   "tried": [
     "https://www.instagram.com/reel/DcwPA3VMtYh/"
   ],
-  "code": "TZ1229-25C1"
+  "code": "TZ1229-4B91",
+  "write_tries": 1,
+  "raw_sha": "5e1d3f2743d7ebdbae890f66c73eae83a7d65c03",
+  "finish_tries": 1,
+  "check": {
+    "ok": true,
+    "score": 7,
+    "issues": [
+      "His leaving is weak: in shot 2 he mostly sits and barely scoots, and at 4.0s he is calmly facing her again.",
+      "Her leap and the flop back are softer and smaller than scripted, and she is small in that wide shot.",
+      "At 7.0s his star sparkles and small pointed teeth look a bit more artificial than in the other shots.",
+      "She wears rust trousers as well as the pyjama shirt, which differs from the character picture."
+    ],
+    "until": 10,
+    "sound": {
+      "music_stop": 4.0,
+      "music_back": 8.0,
+      "snore": null
+    },
+    "words_until": 3.0,
+    "best_cover_second": 9.0,
+    "summary": "Good to post: the big faces, the grumpy hug and the sweet closed-eye ending read clearly, though his attempt to leave is weaker than planned."
+  },
+  "actual_seconds": 10.0,
+  "video_sha": "e7e7417ee500e22ee782ee52dafd37554a733186"
 }

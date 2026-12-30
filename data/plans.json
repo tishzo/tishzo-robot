@@ -155,5 +155,19 @@
     ],
     "stage": "posted",
     "feedback": []
+  },
+  {
+    "date": "2026-12-30",
+    "title": "Birthday concert",
+    "moment": "care",
+    "based_on": "https://www.instagram.com/reel/DhG60fSzbh_/",
+    "page": "rumicookie_ai",
+    "setting": "Bright butter-yellow living room, coral sofa",
+    "hook_text": "When they sing for you",
+    "tried": [
+      "https://www.instagram.com/reel/DhG60fSzbh_/"
+    ],
+    "stage": "awaiting_script",
+    "feedback": []
   }
 ]

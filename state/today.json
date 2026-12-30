@@ -1,10 +1,10 @@
 {
   "date": "2026-12-30",
   "feedback": [],
-  "video_makes": 0,
+  "video_makes": 1,
   "morning_tries": 1,
-  "stage": "awaiting_script",
-  "stage_at": "2026-12-30T08:15:31+05:30",
+  "stage": "awaiting_video",
+  "stage_at": "2026-12-30T18:12:36+05:30",
   "lesson": "Writing done: the report card and playbook are both updated; I'm just giving you the takeaway now.\n\n**Most important lesson:** fix the first second, because about two in three viewers or more skipped within 3 seconds on all three couple reels (66.9% and 76.9% at 24h; 67.3% on the newest at 13.2h, an early look), so open on a big face that changes at once or on trouble already happening (still a hypothesis on this little data).",
   "reports_sent": true,
   "choices": [
@@ -252,11 +252,55 @@
       "comments": 2603,
       "posted": "2026-12-18",
       "rank": 8
+    },
+    "prompts": {
+      "video_prompt": "A funny, very expressive 3D animated film scene, cut like an action movie: SIX DIFFERENT SHOTS with hard cuts, a new camera view each time. Real-time speed.\n\nThe two characters are the puppies in the reference images. HIM: the chubby chocolate-brown puppy with cream face and two cream eyebrow dots, in plain rust-orange pyjama trousers, bare fluffy cream chest, and a tiny striped party hat. HER: the chubby snow-white puppy with rosy cheeks, in a plain rust-orange pyjama shirt. Same size. They look exactly the same in every shot. Place: a bright butter-yellow living room with a coral sofa, and a small low table in front holding one pink cupcake with one lit candle. The space above their heads is always plain wall.\n\nStill camera in each shot. HER left, HIM right. Only HE wears a hat.\n\n[0-1.5s] Shot 1, HER face very close, candle low, away from her fur. Eyes wide and sparkling, then squeezed into happy curves as her smiling mouth opens enormous, singing joyfully.\n[1.5-3s] Shot 2, HIS face very close. Her song's gust from the left blows his ears back, hat stays on. Eyes pop in shock, then a huge grumpy pout, lower lip out, eyes open.\n[3-4.5s] Shot 3, HER face very close. Eyes huge and worried, ears flat. Then a sudden huge cheeky grin and giant breath.\n[4.5-6s] Shot 4, front view, a clear gap between them, HE pouting. SHE swings her whole chubby body across, bumping cheek into cheek on a big high note. Both tilt; his eyes pop, ears fly up.\n[6-7.5s] Shot 5, HIS face very close, only the edge of HER white cheek beside it. Lips clamped, one corner twitching; then he bursts into joy, eyes shut, head back, howling.\n[7.5-10s] Shot 6, front view, huge faces, cheek to cheek, two clearly separate faces. He sings; she melts, eyes glossy. He wraps one arm round her, gazing at her with a big smile; she snuggles in, cheeky.\n\nEach shot shows only the puppies named in it. Real soft fur and glossy, natural 3D eyes in every shot, never flat drawn or sticker-like faces. Each puppy has two arms, two legs and one tail. Clothes and colours never change.\nSounds: her loud, sweet, wordless la-la singing of a simple made-up tune, a whoosh of air, a small surprised squeak, a deep breath, a soft fluffy bump, his happy puppy howl joining her, a warm giggle. No instruments or background music. No spoken words. No text, letters or logos on the picture.",
+      "sound": {
+        "music_stop": 0.0,
+        "music_back": 7.5,
+        "snore": null
+      },
+      "words_until": 3.0,
+      "changes": [
+        "Shot 1 now starts with open eyes that squeeze into happy curves, so it reads as singing with the sound off.",
+        "Shot 3 is cut down to one switch: worried, then a cheeky grin with a big breath.",
+        "Shot 4 starts with a clear gap and a pout, so the whole-body cheek bump is visible.",
+        "Stronger shock, pout and held-back smile.",
+        "HER stays left and HIM right, only he wears the hat, and the camera holds still within each shot.",
+        "Shots 5 and 6 keep the two faces separate. The hug uses one arm, and he looks at her for a shared ending.",
+        "Kept the required first line, including 'action movie', and the sound paragraph. Listen for the real Happy Birthday tune before posting."
+      ]
     }
   },
   "scripts": 1,
   "tried": [
     "https://www.instagram.com/reel/DhG60fSzbh_/"
   ],
-  "code": "TZ1230-3284"
+  "code": "TZ1230-E1C4",
+  "write_tries": 1,
+  "raw_sha": "3855fddbea090a71e6a6b8d047532e74e556728f",
+  "finish_tries": 1,
+  "check": {
+    "ok": false,
+    "score": 6,
+    "issues": [
+      "The big action is weak: she leans in at 5.5s, but no sampled frame shows her cheek squishing into his on the big note.",
+      "His eyes are wide with shock at 6.0-6.5s while her face is only at the edge, so the picture does not clearly show why he gives in.",
+      "His reaction to her first song is mild: surprise at 2.0-2.5s, with no clear grumpy pout until 4.5s.",
+      "Most shots from 1.5s on are medium views, not the big face close-ups planned, so feelings are smaller on a phone.",
+      "Cartoon music notes and white wind swirls are drawn over the picture at 2.0-2.5s and look unlike the rest of the film.",
+      "Small glitches: his eyes look crossed or googly at 6.0-6.5s, her ears flop differently at 3.0-4.0s, and a paper on the table at 4.5-5.5s is not there in other shots."
+    ],
+    "until": 10,
+    "sound": {
+      "music_stop": 0.0,
+      "music_back": 7.5,
+      "snore": null
+    },
+    "words_until": 3.0,
+    "best_cover_second": 1.0,
+    "summary": "The dogs stay recognisable and the happy hug works, but the cheek bump that should make him give in is easy to miss, so I recommend making the clip again (judged from frames every 0.5 seconds, as pulling extra frames needed approval)."
+  },
+  "actual_seconds": 10.0,
+  "video_sha": "7cabcf13d3885aa1d3acf7cbac27e2c3b7e48e72"
 }

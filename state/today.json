@@ -1,29 +1,13 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "feedback": [],
-  "video_makes": 1,
+  "video_makes": 0,
   "morning_tries": 1,
-  "stage": "skipped",
-  "stage_at": "2026-12-30T23:14:58+05:30",
-  "lesson": "Writing done: the report card and playbook are both updated; I'm just giving you the takeaway now.\n\n**Most important lesson:** fix the first second, because about two in three viewers or more skipped within 3 seconds on all three couple reels (66.9% and 76.9% at 24h; 67.3% on the newest at 13.2h, an early look), so open on a big face that changes at once or on trouble already happening (still a hypothesis on this little data).",
+  "stage": "awaiting_script",
+  "stage_at": "2026-12-31T08:10:26+05:30",
+  "lesson": "The most important lesson: our couple reels are losing people early (67–77% skip in the first 3 seconds, no shares yet), so, as a hypothesis from only three reels, open with visible trouble in second one and add a new turn by seconds 3–4.",
   "reports_sent": true,
   "choices": [
-    {
-      "link": "https://www.instagram.com/reel/DhG60fSzbh_/",
-      "page": "rumicookie_ai",
-      "followers": 34194,
-      "views": 20909359,
-      "likes": 517912,
-      "comments": 2603,
-      "posted": "2026-12-18",
-      "times_normal": 1859.4,
-      "caption": "happy birthday to youuu 🎂🍓\nshe practiced this song all week, can you tell? 😹\n\n딸기 루미의 생일 축하 열창 🎤\n누구 생일인지 태그해줘요 💗\n\nwho‘s getting this birthday song today? 👀\n\n#cat #dog #catsofinstagram #dogsofinstagram #funnyanimals",
-      "seconds": 17.1,
-      "story": "A single kitten in a pink strawberry hoodie stands facing the camera, holding a cupcake with a lit candle. It waves its free paw and sings with its mouth open and eyes squeezed shut, apparently a birthday song (per the caption). Nothing goes wrong, no one else appears, and it is still performing at the end. The camera looks straight at it from the front, close and at its height, against a dark background.",
-      "habit": "singing a heartfelt birthday song",
-      "fits_two_puppies": "yes",
-      "rank": 8
-    },
     {
       "link": "https://www.instagram.com/reel/DhRxtfNy3yz/",
       "page": "rumicookie_ai",
@@ -45,40 +29,15 @@
         "7.5-9s: same framing; calm, round-eyed stare with small mouth movements",
         "9-11.2s: same framing; the head bobs and shakes, eyes squeeze to a squint, mouth opens in a pleased cry"
       ],
-      "rank": 11
-    },
-    {
-      "link": "https://www.instagram.com/reel/DcuxFmjgye5/",
-      "page": "gidaengs",
-      "followers": 345171,
-      "views": 13753933,
-      "likes": 383207,
-      "comments": 6187,
-      "posted": "2026-09-01",
-      "times_normal": 13.5,
-      "caption": "🌹",
-      "seconds": 10.7,
-      "story": "A white puppy shyly holds a red rose out from behind a pillar, then steps out, sniffs it and offers a sweet, head-tilted look to the camera. The puppy then hugs the rose, turns and toddles back behind the pillar. No second character appears, nothing goes wrong and nobody reacts. The camera looks straight on from a low, fixed spot, and there is no on-screen line.",
-      "habit": "shyly bringing your love a rose",
-      "fits_two_puppies": "yes",
-      "shots": [
-        "0-0.5s: full view of pillar; only a paw holding the rose pokes out",
-        "0.5-2s: puppy peeks around the pillar, head tilted, shy, with a brief eyes-closed smile",
-        "2-3.5s: puppy steps out on hind legs, looking down bashfully, holding the rose in both paws",
-        "3.5-4.5s: puppy sniffs the rose, eyes closed, blissful",
-        "4.5-7.5s: puppy looks into the camera over the rose, head tilted, soft hopeful smile",
-        "7.5-8.8s: eyes lower and close as the puppy hugs the rose to their chest, turning it sideways",
-        "8.8-10.7s: puppy turns around and waddles behind the pillar until only the curly tail shows, then is gone"
-      ],
-      "rank": 12
+      "rank": 10
     },
     {
       "link": "https://www.instagram.com/reel/DeowW0UO5OB/",
       "page": "mocoandtaf",
-      "followers": 10919,
-      "views": 15591723,
-      "likes": 350545,
-      "comments": 1009,
+      "followers": 10948,
+      "views": 15652161,
+      "likes": 351920,
+      "comments": 1010,
       "posted": "2026-10-18",
       "times_normal": 45.7,
       "caption": "一方は感情に素直で、一方は全部を受け止めたくて🤍\nあなたの大切な人に送ってね🥰\n\n#カップル #couplegoals #あるある #couple",
@@ -95,17 +54,17 @@
         "8.5-9.5s: close-up as green wraps their arms around pink; pink goes from a scowl to closed eyes with worried brows, then side-eyes with a sulky pout",
         "9.5-10s: held close-up of the hug; pink's eyes close and a small content smile appears, green's face is hidden behind"
       ],
-      "rank": 13
+      "rank": 11
     },
     {
       "link": "https://www.instagram.com/reel/DeRr0NAIPbN/",
       "page": "biscuitandmiso",
-      "followers": 26909,
-      "views": 18120818,
-      "likes": 254691,
-      "comments": 4618,
+      "followers": 26942,
+      "views": 18176580,
+      "likes": 255305,
+      "comments": 4628,
       "posted": "2026-10-09",
-      "times_normal": 186.3,
+      "times_normal": 186.8,
       "caption": "Be honest… would you trust your partner not to listen in? 😂👂📱\n\n#FunnyDogs #CoupleHumor #RelationshipHumor #DogReels #FunnyAnimals",
       "seconds": 10.1,
       "story": "A dog in a red bandana, the husband, talks on a phone while the dog with a green bow sits beside him and wants to hear. Her near ear grows huge toward him, with her eyes narrowed. When he turns and looks her way the ear is normal size and she sits as if minding her own business, and once he is back into the call the ear grows again. The camera is fixed in front of the sofa, across a wooden table, and the line reads \"When my husband is on a phone call...\"",
@@ -118,19 +77,18 @@
         "6-8.5s: he goes back to facing front with the phone; she stays normal, waiting, eyes half shut",
         "8.5-10.1s: her giant ear pops out again toward him; he keeps talking and doesn't notice; she looks smug and focused"
       ],
-      "rank": 14
+      "rank": 12
     },
     {
       "link": "https://www.instagram.com/reel/Dd8UDadPu3q/",
       "page": "doobyandruby",
-      "followers": 20113,
-      "views": 11868067,
-      "likes": 235983,
+      "followers": 20265,
+      "views": 11869892,
+      "likes": 235988,
       "comments": 559,
       "posted": "2026-10-01",
-      "times_normal": 95.2,
+      "times_normal": 105.2,
       "caption": "When he actually listens to “leave me alone” 😭🧸 \n\n #bear #cute #couplegoals #funny #couplecomedy",
-      "rank": 18,
       "seconds": 20.3,
       "shots": [
         "0-2s: wide view of the bed from its foot; he lies on the left with half-closed eyes on his phone, she (pink bow) sits up on the right with lowered brows, glaring, then crawls in",
@@ -144,19 +102,19 @@
       ],
       "story": "She is cross, climbs into bed glaring while he looks at his phone, and turns her back under the blanket. He notices, stops scrolling and leans over her, worried, but she stays grumpy. In the end she gives side-eye while the bear that appears to be him edges closer and wraps an arm around her, and she shuts her eyes with a content smile. On-screen line: \"When she's mad but still wants to cuddle 🥺\", seen from the foot of the bed.",
       "habit": "mad at him but still wants to be cuddled",
-      "fits_two_puppies": "yes"
+      "fits_two_puppies": "yes",
+      "rank": 16
     },
     {
       "link": "https://www.instagram.com/reel/DfXZD5-IPff/",
       "page": "kit.and.ti",
-      "followers": 51834,
-      "views": 8620562,
-      "likes": 226696,
-      "comments": 1238,
+      "followers": 52637,
+      "views": 8646916,
+      "likes": 227175,
+      "comments": 1237,
       "posted": "2026-11-05",
-      "times_normal": 32.5,
+      "times_normal": 32.1,
       "caption": "Her bedtime routine must include a good night kiss at the end 🥰🎀🐾\n\n#cats #couples #cute #relationships #kitten",
-      "rank": 20,
       "seconds": 12.1,
       "shots": [
         "0-1.5s: medium two-shot from the foot of the bed, slightly to one side, with the nightstand in front; she has wide pleading eyes and stretches a paw toward the glass of water while he looks on",
@@ -171,137 +129,99 @@
       ],
       "story": "In bed at night, a girl kitten with a pink bow reaches for a glass of water, and the tabby boy kitten gets it for her and watches her drink. He then puts a lilac sleep mask on her. She raises a paw to him as if asking for one more thing, he leans in and kisses her, and she settles to sleep while he lies beside her with eyes open, looking up. Nothing really goes wrong, and there is no on-screen line that I can read.",
       "habit": "bedtime isn't finished until he gives the good-night kiss",
-      "fits_two_puppies": "yes"
+      "fits_two_puppies": "yes",
+      "rank": 19
     }
   ],
   "pitches": [
     {
       "agent": "Numbers Agent",
-      "title": "Birthday concert",
-      "based_on": "https://www.instagram.com/reel/DhG60fSzbh_/",
-      "story": "Shot 1 (0-1.5s): close-up of her with eyes squeezed shut and mouth huge, already singing at full power and waving one paw. Shot 2 (1.5-3s): close-up of him in a party hat, eyes wide with shock, then dropping into a grumpy pout. Shot 3 (3-4.5s): close-up of her peeking with one eye, sees the pout, looks worried for a moment, then turns cheeky and takes a huge breath. Shot 4 (4.5-6s): big action, seen from the front. She swings her whole chubby body in, cupcake held out to the side, and squishes her cheek into his as she belts the big note. His fur puffs and his eyes pop wide. Shot 5 (6-7.5s): close-up of him fighting a smile, then breaking into sparkling joy and howling along, eyes squeezed shut like hers. Shot 6 (7.5-10s): both cheek to cheek behind the candle, still singing. She opens her eyes, sees him singing and melts. He leans in and hugs her.",
-      "hook_text": "Your birthday. Her big concert."
+      "title": "First bite is mine",
+      "based_on": "https://www.instagram.com/reel/DhRxtfNy3yz/",
+      "story": "Shot 1 (0-1.5s): close-up of her with a blob of cream on her chin. Her sparkling joy snaps to narrow fierce eyes as his nose pushes into the side of the frame and bumps her cheek. Shot 2 (1.5-3s): close-up of him. Huge hopeful eyes drop into a grumpy pout as her soft cheek squishes him away. Shot 3 (3-4.5s): close-up of her, now with cream all round her mouth. She gives a smug squint, then blinks with wide innocent eyes. Shot 4 (4.5-6s): the big action, straight towards the camera. He flops forward with his whole body and licks the cream off her cheek. She pops into wide-eyed shock and they tumble softly onto the cushions. Shot 5 (6-10s): both close together. He has cream on his nose and looks guilty. She glares, then melts, licks it off his nose and squeals with happy squeezed eyes. His pout turns into a smile and they end cheek to cheek, both messy.",
+      "hook_text": "Nobody touches my cake first"
     },
     {
       "agent": "Couple Agent",
-      "title": "Hug me, don't fix it",
+      "title": "Rant into the fluff",
       "based_on": "https://www.instagram.com/reel/DeowW0UO5OB/",
-      "story": "1) 0-1.5s: her face fills the picture, mid-rant. Her eyes snap narrow and fierce, her mouth is wide open and her rosy cheeks puff out.\n2) 1.5-2.5s: close-up of him. His huge round eyes blink and go worried as her grumbling blows his fluff back.\n3) 2.5-4s: side view of both. She stamps and leans in nose to nose, and he leans back, then sets his face, determined.\n4) 4-6s: towards the camera, he throws both arms wide and scoops her into a whole-body hug. Her eyes pop and her mouth shuts.\n5) 6-7s: close-up of her face squished into his chest, still scowling, with a sulky side-eye up at him.\n6) 7-10s: both together. He gives a wounded little pout, she looks cheeky and presses her cheek into his, his pout turns into a smile, and they close their eyes, snuggled tight.",
-      "hook_text": "Hug me, don't fix it"
+      "story": "Shot 1 (0-1.5s): close-up of him already mid-rant. His cheeks are puffed and his eyes are narrow and fierce, and his mouth bursts open in squeaky puppy yapping.\nShot 2 (1.5-3s): close-up of her, taking it with huge innocent eyes. She blinks as his yap ruffles her fur, then her face turns into a cheeky little smile.\nShot 3 (3-4.5s): side two-shot. He stomps both feet, bouncing his round tummy, while she spreads both floppy sleeves wide. His eyes pop in alarm.\nShot 4 (4.5-6s): the big action, straight towards the camera. She belly-bumps into a full-body hug and they flop together onto the yellow cushion.\nShot 5 (6-7.5s): close-up of his face squished in her white fluff. He still yaps, muffled, with angry brows. The yaps slow, his eyes go wide and shiny, and his pout wobbles.\nShot 6 (7.5-10s): both close and tender on the cushion. He gives in, wraps his arms round her and closes his eyes with a tiny smile. She goes from cheeky grin to melting love and rests her cheek on his head.",
+      "hook_text": "Trying to stay mad at you"
     },
     {
       "agent": "Filming Agent",
-      "title": "Rant, then hug",
+      "title": "Not done being mad",
       "based_on": "https://www.instagram.com/reel/DeowW0UO5OB/",
-      "story": "Shot 1 (0-1.5s): close-up of him, pout bursting into a furious squeaky rant. Shot 2 (1.5-3s): close-up of her, startled wide eyes, then a slow cheeky smile. Shot 3 (3-4.5s): both face to face, him stamping and ranting, her opening both arms wide. Shot 4 (4.5-6s): the big action, she bumps into him tummy first with a full hug and they plop together onto a cushion towards the camera. Shot 5 (6-7s): close-up of him, cheek squashed, eyes shocked, then a sulky side-eye. Shot 6 (7-10s): both close on the cushion; his eyes shut, he smiles and nuzzles into her, and she beams.",
-      "hook_text": "When I just need to rant"
+      "story": "Shot 1 (0-1.5s): close-up of her face, eyes narrowed, mouth wide open, squeaking furiously at him.\nShot 2 (1.5-3s): close-up of him, eyes huge and worried, cheeks and fur blown back by her squeaks.\nShot 3 (3-4.5s): side view of both. She stamps with her whole body while he slowly opens both arms and makes a brave pout.\nShot 4 (4.5-6s): the big action. He hops forward and wraps her up, tummies bumping, and they give one soft bounce.\nShot 5 (6-7.5s): close-up of her face squashed against his chest, going from a shocked scowl to a sulky side-eye.\nShot 6 (7.5-10s): both cheek to cheek. Her eyes close into a melting smile, she snuggles in, and his worried face turns into a happy one.",
+      "hook_text": "I'm not done being mad"
     }
   ],
   "plan": {
-    "title": "Birthday concert",
-    "based_on": "https://www.instagram.com/reel/DhG60fSzbh_/",
-    "kept": "A very proud, very big birthday song sung close to the camera, with a candle, squeezed-shut eyes and a show that keeps getting bigger.",
-    "changed": "He is the grumpy birthday boy in our sunny room, and her cheek-to-cheek big note makes him give in and sing along, with our own made-up tune.",
-    "moment": "care",
-    "setting": "Bright butter-yellow living room, coral sofa",
-    "hook_text": "When they sing for you",
+    "title": "First bite is mine",
+    "based_on": "https://www.instagram.com/reel/DhRxtfNy3yz/",
+    "kept": "A very close, cute face guards the cake with cream all over it and no shame, going from happy to smug to innocent to a big happy squeal.",
+    "changed": "Now it is our two puppies in our own sunny room: he wants a taste, pouts, then flops in and takes it right off her cheek.",
+    "moment": "other",
+    "setting": "Sunny mint room, coral cushions",
+    "hook_text": "Sharing was never the deal",
     "script": [
       {
         "time": "0-1.5 sec",
-        "what": "Her face fills the screen as her eyes squeeze shut and her mouth opens huge, singing with all her heart above a little candle."
+        "what": "Her face, with a big blob of cream on her cheek and a peach cake under her chin, turns from sparkling joy to fierce narrow eyes as his nose bumps in."
       },
       {
         "time": "1.5-3 sec",
-        "what": "His face in a tiny party hat: the loud song blows his ears and fluff back, and his shocked eyes turn into a grumpy pout."
+        "what": "His face goes from huge hopeful eyes to a cute grumpy pout as her paw gently pushes his soft cheek away."
       },
       {
         "time": "3-4.5 sec",
-        "what": "Her face: she peeks, sees the pout, looks worried, then gets a cheeky look and takes a huge breath."
+        "what": "Her creamy face gives him a smug squint, then blinks with big innocent eyes."
       },
       {
         "time": "4.5-6 sec",
-        "what": "Facing us, she swings her whole chubby body into him and squishes her cheek on his for the big note, and his eyes pop wide."
+        "what": "He flops forward with his whole chubby body, straight at us, and steals the cream with one big smooch on her cheek as her eyes pop wide."
       },
       {
         "time": "6-7.5 sec",
-        "what": "His face: he fights a smile, then bursts into pure joy and howls along with his eyes shut."
+        "what": "His face, with cream on his nose, goes from pure bliss to worried and guilty."
       },
       {
         "time": "7.5-10 sec",
-        "what": "Cheek to cheek behind the candle, she sees him singing and melts, and he wraps her in a hug."
+        "what": "She stops glaring, squishes her creamy cheek onto his with a happy squeal, and they cuddle close, both messy and smiling."
       }
     ],
-    "why_it_won": "It comes from the top reel on our list, and people can send it to the one who always makes a big fuss over their birthday.",
-    "caption": "He wanted a quiet birthday. She booked herself as the concert 🎂 Who sings the loudest at your house?",
+    "why_it_won": "People will send it to the one who never shares, then steals a taste anyway. It comes from the best-ranked reel we were given, but that reel had one kitten and food has not been a strong topic, so the couple part is our test.",
+    "caption": "She said no sharing. He heard \"try the cheek\" 🍰 Who steals the first bite at your place?",
     "hashtags": [
       "#chowchow",
       "#couplehumor",
-      "#birthdaysong",
-      "#relatablecouple"
+      "#relatablecouple",
+      "#cutepuppies"
     ],
-    "yt_title": "Cute chow chow puppy sings a loud birthday song",
+    "yt_title": "Chow chow puppy couple: she will not share her cake",
     "page": "rumicookie_ai",
     "original": {
-      "story": "A single kitten in a pink strawberry hoodie stands facing the camera, holding a cupcake with a lit candle. It waves its free paw and sings with its mouth open and eyes squeezed shut, apparently a birthday song (per the caption). Nothing goes wrong, no one else appears, and it is still performing at the end. The camera looks straight at it from the front, close and at its height, against a dark background.",
-      "shots": null,
-      "seconds": 17.1
+      "story": "A single kitten in a pink strawberry hoodie and a 'happy birthday' party hat stands on a party table, holding a huge strawberry cream cake with a chunk missing. With cream all round the mouth, the kitten looks at the camera, opens their mouth as if meowing or chattering, squints and tilts their head. Nobody else appears, nothing goes wrong on screen and nobody reacts; it ends much as it began. The camera faces the kitten straight on at table height, and no on-screen line is visible beyond the hat.",
+      "shots": [
+        "0-3s: fixed medium front shot of the kitten holding the cake, sparklers fizzing; round eyes and open mouth, happy and chatty",
+        "3-4.5s: same framing; eyes narrow, mouth closes, head tilts into a smug squint",
+        "4.5-7.5s: same framing; wide innocent eyes to the camera, mouth opening and closing with cream on the chin",
+        "7.5-9s: same framing; calm, round-eyed stare with small mouth movements",
+        "9-11.2s: same framing; the head bobs and shakes, eyes squeeze to a squint, mouth opens in a pleased cry"
+      ],
+      "seconds": 11.2
     },
     "numbers": {
-      "views": 20909359,
-      "likes": 517912,
-      "comments": 2603,
-      "posted": "2026-12-18",
-      "rank": 8
-    },
-    "prompts": {
-      "video_prompt": "A funny, very expressive 3D animated film scene, cut like an action movie: SIX DIFFERENT SHOTS with hard cuts, a new camera view each time. Real-time speed.\n\nThe two characters are the puppies in the reference images. HIM: the chubby chocolate-brown puppy with cream face and two cream eyebrow dots, in plain rust-orange pyjama trousers, bare fluffy cream chest, and a tiny striped party hat. HER: the chubby snow-white puppy with rosy cheeks, in a plain rust-orange pyjama shirt. Same size. They look exactly the same in every shot. Place: a bright butter-yellow living room with a coral sofa, and a small low table in front holding one pink cupcake with one lit candle. The space above their heads is always plain wall.\n\nStill camera in each shot. HER left, HIM right. Only HE wears a hat.\n\n[0-1.5s] Shot 1, HER face very close, candle low, away from her fur. Eyes wide and sparkling, then squeezed into happy curves as her smiling mouth opens enormous, singing joyfully.\n[1.5-3s] Shot 2, HIS face very close. Her song's gust from the left blows his ears back, hat stays on. Eyes pop in shock, then a huge grumpy pout, lower lip out, eyes open.\n[3-4.5s] Shot 3, HER face very close. Eyes huge and worried, ears flat. Then a sudden huge cheeky grin and giant breath.\n[4.5-6s] Shot 4, front view, a clear gap between them, HE pouting. SHE swings her whole chubby body across, bumping cheek into cheek on a big high note. Both tilt; his eyes pop, ears fly up.\n[6-7.5s] Shot 5, HIS face very close, only the edge of HER white cheek beside it. Lips clamped, one corner twitching; then he bursts into joy, eyes shut, head back, howling.\n[7.5-10s] Shot 6, front view, huge faces, cheek to cheek, two clearly separate faces. He sings; she melts, eyes glossy. He wraps one arm round her, gazing at her with a big smile; she snuggles in, cheeky.\n\nEach shot shows only the puppies named in it. Real soft fur and glossy, natural 3D eyes in every shot, never flat drawn or sticker-like faces. Each puppy has two arms, two legs and one tail. Clothes and colours never change.\nSounds: her loud, sweet, wordless la-la singing of a simple made-up tune, a whoosh of air, a small surprised squeak, a deep breath, a soft fluffy bump, his happy puppy howl joining her, a warm giggle. No instruments or background music. No spoken words. No text, letters or logos on the picture.",
-      "sound": {
-        "music_stop": 0.0,
-        "music_back": 7.5,
-        "snore": null
-      },
-      "words_until": 3.0,
-      "changes": [
-        "Shot 1 now starts with open eyes that squeeze into happy curves, so it reads as singing with the sound off.",
-        "Shot 3 is cut down to one switch: worried, then a cheeky grin with a big breath.",
-        "Shot 4 starts with a clear gap and a pout, so the whole-body cheek bump is visible.",
-        "Stronger shock, pout and held-back smile.",
-        "HER stays left and HIM right, only he wears the hat, and the camera holds still within each shot.",
-        "Shots 5 and 6 keep the two faces separate. The hug uses one arm, and he looks at her for a shared ending.",
-        "Kept the required first line, including 'action movie', and the sound paragraph. Listen for the real Happy Birthday tune before posting."
-      ]
+      "views": 19287971,
+      "likes": 300323,
+      "comments": 1336,
+      "posted": "2026-12-23",
+      "rank": 10
     }
   },
   "scripts": 1,
   "tried": [
-    "https://www.instagram.com/reel/DhG60fSzbh_/"
+    "https://www.instagram.com/reel/DhRxtfNy3yz/"
   ],
-  "code": "TZ1230-E1C4",
-  "write_tries": 1,
-  "raw_sha": "3855fddbea090a71e6a6b8d047532e74e556728f",
-  "finish_tries": 1,
-  "check": {
-    "ok": false,
-    "score": 6,
-    "issues": [
-      "The big action is weak: she leans in at 5.5s, but no sampled frame shows her cheek squishing into his on the big note.",
-      "His eyes are wide with shock at 6.0-6.5s while her face is only at the edge, so the picture does not clearly show why he gives in.",
-      "His reaction to her first song is mild: surprise at 2.0-2.5s, with no clear grumpy pout until 4.5s.",
-      "Most shots from 1.5s on are medium views, not the big face close-ups planned, so feelings are smaller on a phone.",
-      "Cartoon music notes and white wind swirls are drawn over the picture at 2.0-2.5s and look unlike the rest of the film.",
-      "Small glitches: his eyes look crossed or googly at 6.0-6.5s, her ears flop differently at 3.0-4.0s, and a paper on the table at 4.5-5.5s is not there in other shots."
-    ],
-    "until": 10,
-    "sound": {
-      "music_stop": 0.0,
-      "music_back": 7.5,
-      "snore": null
-    },
-    "words_until": 3.0,
-    "best_cover_second": 1.0,
-    "summary": "The dogs stay recognisable and the happy hug works, but the cheek bump that should make him give in is easy to miss, so I recommend making the clip again (judged from frames every 0.5 seconds, as pulling extra frames needed approval)."
-  },
-  "actual_seconds": 10.0,
-  "video_sha": "7cabcf13d3885aa1d3acf7cbac27e2c3b7e48e72",
-  "collected_on": "2026-12-30"
+  "code": "TZ1231-D929"
 }

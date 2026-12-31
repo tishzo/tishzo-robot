@@ -169,5 +169,19 @@
     ],
     "stage": "skipped",
     "feedback": []
+  },
+  {
+    "date": "2026-12-31",
+    "title": "First bite is mine",
+    "moment": "other",
+    "based_on": "https://www.instagram.com/reel/DhRxtfNy3yz/",
+    "page": "rumicookie_ai",
+    "setting": "Sunny mint room, coral cushions",
+    "hook_text": "Sharing was never the deal",
+    "tried": [
+      "https://www.instagram.com/reel/DhRxtfNy3yz/"
+    ],
+    "stage": "awaiting_script",
+    "feedback": []
   }
 ]

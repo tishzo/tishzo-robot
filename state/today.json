@@ -1,10 +1,10 @@
 {
   "date": "2027-01-01",
   "feedback": [],
-  "video_makes": 0,
+  "video_makes": 1,
   "morning_tries": 1,
-  "stage": "awaiting_script",
-  "stage_at": "2027-01-01T08:08:33+05:30",
+  "stage": "awaiting_video",
+  "stage_at": "2027-01-01T11:13:26+05:30",
   "lesson": "Writing today's report and a small playbook note are both done; no reel had a new checkpoint, so I added no new verdicts.\n\n**Most important lesson:** with only three couple reels the evidence is weak, but the opening looks like the thing to fix (hypothesis), since about two in three or more viewers skipped within 3 seconds, so put trouble or a fast-changing big face in the first second.",
   "reports_sent": true,
   "choices": [
@@ -196,11 +196,52 @@
       "comments": 1012,
       "posted": "2026-10-18",
       "rank": 10
+    },
+    "prompts": {
+      "video_prompt": "A funny, very expressive 3D animated film scene, cut like an action movie: SIX DIFFERENT SHOTS with hard cuts, a new camera view each time. Real-time speed.\n\nThe two characters are the puppies in the reference images. HIM: the chubby milk-chocolate brown puppy with cream face and two cream eyebrow dots, in plain rust-orange pyjama trousers, bare fluffy cream chest. HER: the chubby snow-white puppy with rosy cheeks, in a plain rust-orange pyjama shirt. Same size. They look exactly the same in every shot. Place: a sunny sage-green playroom with a big yellow beanbag and a soft cream rug. The space above their heads is always plain wall.\n\n[0-1.5s] Shot 1, huge close-up of HER face. From frame one she is furious, mid-shout: mouth wide open, eyes fierce slits, brows slammed down, cheeks puffed. She lunges at camera with wordless squeaks.\n[1.5-3s] Shot 2, huge close-up of HIS baby face. Her squeak blows his ears back, eyes huge, mouth open in shock. Then his cheeks puff into a tiny sweet pout, eyes still big.\n[3-4s] Shot 3, close chest-up two-shot, faces large, angled to camera, beanbag behind HIM. SHE bounces, shouting, eyes narrow. HE opens both arms very wide, pout turning soft and brave.\n[4-5.5s] Shot 4, front view. HE hugs HER tight and flops backwards into the beanbag with one big bounce. SHE lands tummy-down on his tummy, face to camera and uncovered, eyes huge, ears up, mouth a surprised O.\n[5.5-7s] Shot 5, tight close-up of HER face, one cheek squished into his cream tummy, his brown arm behind her head so her white face stands out. Her last big shout shrinks into a tiny sulky pout, cheeks huge, eyes sliding sideways.\n[7-10s] Shot 6, close front view, cheek to cheek in the beanbag, faces filling the picture. HIS eyes are worried, brows tilted up; she pouts. She nuzzles him, melting into a big closed-eye smile. His eyes turn sparkling, with a huge joyful smile. They stay snuggled.\n\nEach shot shows only the puppies named in it. Real soft fur and glossy, natural 3D eyes in every shot, never flat drawn or sticker-like faces. Each puppy has two arms, two legs and one tail. Clothes and colours never change.\nSounds: fast angry puppy squeaks, a small surprised gulp, little bouncing thuds, a big soft beanbag flumph, a muffled grumbly squeak, a happy hum. No music. No spoken words. No text, letters or logos on the picture.",
+      "sound": {
+        "music_stop": 4.0,
+        "music_back": 7.0,
+        "snore": null
+      },
+      "words_until": 3.0,
+      "changes": [
+        "Fixed the hug contradiction: she now lands tummy-down on his tummy with her face towards the camera, which leads into the squish in shot 5.",
+        "Shot 1 starts furious and mid-shout from the first frame, with no wide-eyed start.",
+        "Shot 2 shows the cause, as her squeak blows his ears back, and keeps his pout small and sweet.",
+        "Shot 3 is now a close chest-up two-shot with larger faces.",
+        "Shot 5 adds his brown arm behind her head for contrast and gives her a last shout that shrinks into the pout.",
+        "Shot 6 drops the extra wink and squeak and ends on a held happy snuggle."
+      ]
     }
   },
   "scripts": 1,
   "tried": [
     "https://www.instagram.com/reel/DeowW0UO5OB/"
   ],
-  "code": "TZ0101-A368"
+  "code": "TZ0101-E549",
+  "write_tries": 1,
+  "raw_sha": "f3dbedbba17613667bfc4f9bd9ea12bccc757c2a",
+  "finish_tries": 1,
+  "check": {
+    "ok": true,
+    "score": 7,
+    "issues": [
+      "The big hug and flop is weak: by 4.5s they already sit in the beanbag, shown small in a wide shot.",
+      "She sits beside him instead of landing on his tummy, so the squish at 5.5-7s reads more like a hug with a paw at her chin.",
+      "His face is mostly cut off at 5.5-7s, so only her feeling reads there.",
+      "Her pointed teeth at 0.5-1s look a bit sharp for a sweet puppy."
+    ],
+    "until": 10,
+    "sound": {
+      "music_stop": 4.0,
+      "music_back": 7.8,
+      "snore": null
+    },
+    "words_until": 3.0,
+    "best_cover_second": 9.0,
+    "summary": "The dogs stay consistent and the story from angry shouting to a happy cuddle is clear with big faces, though the hug-flop is less punchy than planned."
+  },
+  "actual_seconds": 10.0,
+  "video_sha": "71784758639dec395a6f6202ebfe5b2ca2973fca"
 }

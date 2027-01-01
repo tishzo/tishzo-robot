@@ -21,7 +21,7 @@
 - Couple, weak (3 reels): early skip is a big problem. At 24h: 12-26 skip 66.9%, watch 69%; 12-27 76.9%, 46%; 12-29 67%,
   39%. No shares or saves yet. Test a big close face that changes at once, or trouble already happening, in the first second.
 - Couple, very weak (12-29 only): a better start is not enough if nothing new follows. Test a visible new turn by seconds 3-4.
-- Couple, very weak: reach stalls after day one (24h to 72h: 12-26 115 to 115; 12-27 107 to 110).
+- Couple, very weak: reach stalls after day one (24h to 72h: 12-26 115 to 115; 12-27 107 to 110; 12-29 106 at 24h, 108 at 61h).
 - Owner feedback (not our numbers): the viral originals use several shots and strong expressions, so a single frame is not enough.
 
 ## Current best formula

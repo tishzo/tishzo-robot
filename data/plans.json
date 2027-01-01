@@ -183,5 +183,19 @@
     ],
     "stage": "skipped",
     "feedback": []
+  },
+  {
+    "date": "2027-01-01",
+    "title": "Not done being mad",
+    "moment": "makeup",
+    "based_on": "https://www.instagram.com/reel/DeowW0UO5OB/",
+    "page": "mocoandtaf",
+    "setting": "Sunny sage-green playroom, big yellow beanbag",
+    "hook_text": "I wasn't done being mad",
+    "tried": [
+      "https://www.instagram.com/reel/DeowW0UO5OB/"
+    ],
+    "stage": "awaiting_script",
+    "feedback": []
   }
 ]

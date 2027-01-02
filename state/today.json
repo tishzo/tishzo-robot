@@ -1,47 +1,22 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "feedback": [],
-  "video_makes": 1,
+  "video_makes": 0,
   "morning_tries": 1,
-  "stage": "posted",
-  "stage_at": "2027-01-01T19:03:12+05:30",
-  "lesson": "Writing today's report and a small playbook note are both done; no reel had a new checkpoint, so I added no new verdicts.\n\n**Most important lesson:** with only three couple reels the evidence is weak, but the opening looks like the thing to fix (hypothesis), since about two in three or more viewers skipped within 3 seconds, so put trouble or a fast-changing big face in the first second.",
+  "stage": "awaiting_script",
+  "stage_at": "2027-01-02T08:13:13+05:30",
+  "lesson": "Both files are written and within their word limits (report 290 words, playbook 460), so I'm just giving you the one-line lesson now.\n\n**Most important lesson:** the opening is still the clearest problem (about two in three or more viewers skip within 3 seconds on every couple reel so far), so start on a big face that changes at once or on trouble already happening, and don't trust 01-01's 202% watch time until its 24h reading (hypothesis, few reels).",
   "reports_sent": true,
   "choices": [
     {
-      "link": "https://www.instagram.com/reel/DeowW0UO5OB/",
-      "page": "mocoandtaf",
-      "followers": 10955,
-      "views": 15688934,
-      "likes": 352695,
-      "comments": 1012,
-      "posted": "2026-10-18",
-      "times_normal": 45.7,
-      "caption": "一方は感情に素直で、一方は全部を受け止めたくて🤍\nあなたの大切な人に送ってね🥰\n\n#カップル #couplegoals #あるある #couple",
-      "seconds": 10.2,
-      "story": "A pink bear with a red flower is furious and yells up close at a green bear with a teal scarf, who just listens, wide-eyed and calm. The green bear then opens their arms, steps in and hugs the pink one. The pink bear stays stiff and frowning, then softens, closes their eyes and smiles in the hug. The camera looks from the side at bear height in a warm living room at evening; no on-screen line is visible.",
-      "habit": "one partner vents anger, the other takes it all and hugs them calm",
-      "fits_two_puppies": "yes",
-      "shots": [
-        "0-1.5s: wide side view of both standing face to face; pink has angry brows and an open shouting mouth, stepping and stamping; green stands still with round eyes",
-        "1.5-3.5s: medium two-shot; pink leans in yelling with eyes narrowed, green looks on with lowered lids and then wide eyes",
-        "3.5-5s: closer on pink shouting with mouth wide open and red cheeks; only the edge of green's face, staring, unbothered",
-        "5-7.5s: medium two-shot; pink stamps and keeps yelling, green slowly raises both arms",
-        "7.5-8.5s: green steps in until their noses nearly touch; pink's mouth shuts into a frown",
-        "8.5-9.5s: close-up as green wraps their arms around pink; pink goes from a scowl to closed eyes with worried brows, then side-eyes with a sulky pout",
-        "9.5-10s: held close-up of the hug; pink's eyes close and a small content smile appears, green's face is hidden behind"
-      ],
-      "rank": 10
-    },
-    {
       "link": "https://www.instagram.com/reel/DeRr0NAIPbN/",
       "page": "biscuitandmiso",
-      "followers": 26957,
-      "views": 18218943,
-      "likes": 255747,
-      "comments": 4635,
+      "followers": 26975,
+      "views": 18255536,
+      "likes": 256134,
+      "comments": 4644,
       "posted": "2026-10-09",
-      "times_normal": 187.2,
+      "times_normal": 187.6,
       "caption": "Be honest… would you trust your partner not to listen in? 😂👂📱\n\n#FunnyDogs #CoupleHumor #RelationshipHumor #DogReels #FunnyAnimals",
       "seconds": 10.1,
       "story": "A dog in a red bandana, the husband, talks on a phone while the dog with a green bow sits beside him and wants to hear. Her near ear grows huge toward him, with her eyes narrowed. When he turns and looks her way the ear is normal size and she sits as if minding her own business, and once he is back into the call the ear grows again. The camera is fixed in front of the sofa, across a wooden table, and the line reads \"When my husband is on a phone call...\"",
@@ -54,7 +29,7 @@
         "6-8.5s: he goes back to facing front with the phone; she stays normal, waiting, eyes half shut",
         "8.5-10.1s: her giant ear pops out again toward him; he keeps talking and doesn't notice; she looks smug and focused"
       ],
-      "rank": 11
+      "rank": 10
     },
     {
       "link": "https://www.instagram.com/reel/Dd8UDadPu3q/",
@@ -80,17 +55,17 @@
       "story": "She is cross, climbs into bed glaring while he looks at his phone, and turns her back under the blanket. He notices, stops scrolling and leans over her, worried, but she stays grumpy. In the end she gives side-eye while the bear that appears to be him edges closer and wraps an arm around her, and she shuts her eyes with a content smile. On-screen line: \"When she's mad but still wants to cuddle 🥺\", seen from the foot of the bed.",
       "habit": "mad at him but still wants to be cuddled",
       "fits_two_puppies": "yes",
-      "rank": 14
+      "rank": 13
     },
     {
       "link": "https://www.instagram.com/reel/DfXZD5-IPff/",
       "page": "kit.and.ti",
-      "followers": 53392,
-      "views": 8666835,
-      "likes": 227547,
-      "comments": 1240,
+      "followers": 54071,
+      "views": 8695905,
+      "likes": 228155,
+      "comments": 1246,
       "posted": "2026-11-05",
-      "times_normal": 30.5,
+      "times_normal": 29.9,
       "caption": "Her bedtime routine must include a good night kiss at the end 🥰🎀🐾\n\n#cats #couples #cute #relationships #kitten",
       "seconds": 12.1,
       "shots": [
@@ -107,152 +82,98 @@
       "story": "In bed at night, a girl kitten with a pink bow reaches for a glass of water, and the tabby boy kitten gets it for her and watches her drink. He then puts a lilac sleep mask on her. She raises a paw to him as if asking for one more thing, he leans in and kisses her, and she settles to sleep while he lies beside her with eyes open, looking up. Nothing really goes wrong, and there is no on-screen line that I can read.",
       "habit": "bedtime isn't finished until he gives the good-night kiss",
       "fits_two_puppies": "yes",
-      "rank": 18
+      "rank": 17
     }
   ],
   "pitches": [
     {
       "agent": "Numbers Agent",
-      "title": "Not done being mad",
-      "based_on": "https://www.instagram.com/reel/DeowW0UO5OB/",
-      "story": "Shot 1 (0-1.5s): her face fills the screen, calm for a split second, then bursting into a furious squeaky scold with narrow fierce eyes and puffed pink cheeks. Shot 2 (1.5-3s): his face close up, startled and wide-eyed, then soft and patient as he listens without a word. Shot 3 (3-4s): medium two-shot. She bounces with her whole round body, scolding him, while he slowly opens his arms wide. Shot 4 (4-6s): seen from just behind her shoulder, he comes towards the camera and wraps her in a whole-body hug. Both flop softly into the yellow beanbag. Shot 5 (6-7s): her face squashed against his cream tummy, eyes huge and surprised, then one last sulky frown while he pouts back. Shot 6 (7-10s): both together. Her frown melts into a closed-eye smile, his pout turns into a happy sparkle-eyed grin, and they snuggle cheek to cheek.",
-      "hook_text": "I wasn't done being mad"
+      "title": "The Listening Ear",
+      "based_on": "https://www.instagram.com/reel/DeRr0NAIPbN/",
+      "story": "Shot 1 (0-1.5s): close-up of her sleepy face as his phone chirps. Her eyes snap wide, then narrow, and one ear starts to balloon. Shot 2 (1.5-3s): close-up of him chatting with sparkling, giggly eyes while the giant fluffy ear slides into frame and touches his cheek. His eyes go wide. Shot 3 (3-4s): he whips round with a suspicious pout. Shot 4 (4-5.2s): close-up of her with a tiny normal ear, blinking with huge innocent eyes. Shot 5 (5.2-7s): he turns back to the phone, she leans in with her whole body, and the ear swells towards the camera and flops over his whole head. He is shocked and she is smug. Shot 6 (7-10s): he peeks out from under the ear, pouts, then melts into a smile. He pulls her cheek to cheek with the phone between them. Her face goes from surprised to melting with love, the ear shrinks, and they listen together, snuggled.",
+      "hook_text": "Private call? Not with her"
     },
     {
       "agent": "Couple Agent",
-      "title": "Let her finish",
-      "based_on": "https://www.instagram.com/reel/DeowW0UO5OB/",
-      "story": "Shot 1 (0-1.5s): close-up of her face, already mid-rant, eyes narrowed and fierce, cheeks bright pink, squeaking loudly as she lurches forward. Shot 2 (1.5-3s): close-up of him as her nose bumps his. His eyes go huge and startled, then his lip pushes out into a grumpy pout. Shot 3 (3-4.2s): both side by side in profile. She bounces her tummy into his, sleeves flapping, and he wobbles back. His face changes to soft and determined, and he opens his stubby arms wide. Shot 4 (4.2-6s): seen from the front, he throws his whole chubby body into a hug and they flop softly onto the pillows towards the camera. Her eyes pop wide in shock. Shot 5 (6-7.3s): close-up of her squished face in his fluff, still frowning and muttering, then her eyes turn glossy and melt. Shot 6 (7.3-10s): he starts to let go with a worried look. She squeaks once, fiercely, and yanks him back. He breaks into a happy smile, and she snuggles cheek to cheek with him, eyes half open and cheeky, then blissful.",
-      "hook_text": "Let her finish. Then hug."
+      "title": "Who's on the phone?",
+      "based_on": "https://www.instagram.com/reel/DeRr0NAIPbN/",
+      "story": "Shot 1 (0-1.3s): Close-up of her face. He giggles off screen, and her sleepy eyes pop wide, then narrow.\nShot 2 (1.3-2.5s): He chats happily on the phone. She slides in and squishes her whole cheek against the other side of it. He is bumped sideways.\nShot 3 (2.5-3.8s): Close-up of his face. His happy eyes slide sideways, then go round and suspicious as he turns.\nShot 4 (3.8-5s): Close-up of her, already back in her spot, with huge innocent shiny eyes and a tiny angel smile.\nShot 5 (5-6.8s): He turns back and giggles again. She leaps toward the camera and flops across him, and they tumble softly into the cushions. He looks shocked and she looks thrilled.\nShot 6 (6.8-10s): He lies there with a grumpy pout while she gives him pleading eyes. He melts into a smile, wraps her in a hug and holds the phone between their cheeks. Both gasp at the gossip, then snuggle in, delighted.",
+      "hook_text": "I need to hear everything"
     },
     {
       "agent": "Filming Agent",
-      "title": "Rant first, hug after",
-      "based_on": "https://www.instagram.com/reel/DeowW0UO5OB/",
-      "story": "Shot 1 (0-1.5s): close-up of him, facing us. His pout bursts into a wide open-mouthed squeaky rant, cheeks puffed and eyes fierce.\nShot 2 (1.5-2.5s): close-up of her. Surprised wide eyes turn into a soft, patient, slightly cheeky look.\nShot 3 (2.5-4s): both on the rug. He stomps with his whole body and rants at her, and she leans back from the blast, blinking.\nShot 4 (4-5s): close-up of her. A sly sparkling smile as she opens both arms.\nShot 5 (5-6.5s): she hops into him, towards the camera, in a big soft tummy-bump hug. They plop down together and his shout stops mid-word with squished cheeks and huge startled eyes.\nShot 6 (6.5-10s): close two-shot. He tries one last grumpy pout, then his eyes turn melting and shiny. He smiles, hugs her back and nuzzles in, and she closes her eyes happily.",
-      "hook_text": "Let me be mad first"
+      "title": "Leave me alone (not really)",
+      "based_on": "https://www.instagram.com/reel/Dd8UDadPu3q/",
+      "story": "Shot 1 (0-1.5s): close-up of her face, eyes narrowing into a fierce glare, then she whips the blanket up to her nose.\nShot 2 (1.5-3s): close-up of him looking up from his phone, sleepy eyes snapping wide with worry.\nShot 3 (3-4.5s): both in bed. He leans over and pats the blanket lump, and she gives a sharp side-eye and flops away.\nShot 4 (4.5-5.5s): close-up of him, worried face turning into a determined little pout.\nShot 5 (5.5-7s): big action. He belly-flops towards the camera onto the blanket beside her, arms wide, and she bounces softly with shocked round eyes. No phone is in sight from shot 3 on.\nShot 6 (7-10s): close two-shot. He is wrapped around her. Her glare melts, she gives one cheeky grin, and both close their eyes cheek to cheek.",
+      "hook_text": "Leave me alone. Not really."
     }
   ],
   "plan": {
-    "title": "Not done being mad",
-    "based_on": "https://www.instagram.com/reel/DeowW0UO5OB/",
-    "kept": "One dog lets all the anger out, the other takes it without arguing, then hugs until the anger melts.",
-    "changed": "Our two chow puppies act it in a sunny playroom, and his big chubby hug squishes her shout into a tiny pout as they flop into a beanbag.",
-    "moment": "makeup",
-    "setting": "Sunny sage-green playroom, big yellow beanbag",
-    "hook_text": "I wasn't done being mad",
+    "title": "Who's on the phone?",
+    "based_on": "https://www.instagram.com/reel/DeRr0NAIPbN/",
+    "kept": "She listens in on his call, acts like an angel when he turns to look, then goes right back to being nosy.",
+    "changed": "Instead of a giant ear, she squishes in with her whole chubby body and flops on top of him, then he pouts, gives in and shares the call.",
+    "moment": "jealous",
+    "setting": "Sunny living room, coral-pink sofa, aqua wall",
+    "hook_text": "I need to hear everything",
     "script": [
       {
-        "time": "0-1.5 sec",
-        "what": "Her face fills the screen, already shouting in squeaks, with fierce narrow eyes and puffed pink cheeks."
+        "time": "0-1.3 sec",
+        "what": "Her face fills the screen, and as he giggles nearby her sleepy eyes pop wide, then turn narrow and nosy."
       },
       {
-        "time": "1.5-3 sec",
-        "what": "His face fills the screen, going from wide-eyed shock to a cute grumpy pout."
+        "time": "1.3-2.7 sec",
+        "what": "He is chatting happily on a plain phone when she slides in and squishes her whole body against him, pushing his cheek flat."
       },
       {
-        "time": "3-4 sec",
-        "what": "She keeps shouting and bouncing while he opens his short arms wide with a soft, brave face."
+        "time": "2.7-4 sec",
+        "what": "His face fills the screen as his happy eyes turn round and suspicious, and he looks at her with a pout."
       },
       {
-        "time": "4-5.5 sec",
-        "what": "Facing us, he hugs her with his whole round body and they flop into the beanbag, her eyes huge with surprise."
+        "time": "4-5.2 sec",
+        "what": "Her face fills the screen: she is back in her spot, blinking like a perfect little angel."
       },
       {
-        "time": "5.5-7 sec",
-        "what": "Close on her face squished into his fluffy tummy, as her shout shrinks into a tiny sulky pout."
+        "time": "5.2-7 sec",
+        "what": "He giggles into the phone again, and she leaps toward us and flops right on top of him, thrilled, as he tumbles softly into the cushions in shock."
       },
       {
         "time": "7-10 sec",
-        "what": "They snuggle cheek to cheek, her pout melting into a happy closed-eye smile and his worried eyes turning bright with joy."
+        "what": "Under her pleading eyes his pout melts into a smile, and he hugs her close so they listen cheek to cheek, both glowing with joy."
       }
     ],
-    "why_it_won": "Every couple knows the angry speech that gets ruined by a hug. People will send it to the one who always needs to finish being mad first.",
-    "caption": "She had so much more to say 😤🤍 Who gets hugged quiet in your house?",
+    "why_it_won": "Every couple has one who must hear the whole call, so people will send it to their nosy partner. It also comes from the higher-ranked reel (18.3M views).",
+    "caption": "She just had to know everything 👀 Who is the nosy one in your home? 📞",
     "hashtags": [
       "#chowchow",
       "#couplehumor",
       "#relatablecouple",
-      "#cutecouple"
+      "#nosygirlfriend"
     ],
-    "yt_title": "Angry chow chow puppy gets a big hug and melts",
-    "page": "mocoandtaf",
+    "yt_title": "Nosy chow chow girlfriend listens to his phone call",
+    "page": "biscuitandmiso",
     "original": {
-      "story": "A pink bear with a red flower is furious and yells up close at a green bear with a teal scarf, who just listens, wide-eyed and calm. The green bear then opens their arms, steps in and hugs the pink one. The pink bear stays stiff and frowning, then softens, closes their eyes and smiles in the hug. The camera looks from the side at bear height in a warm living room at evening; no on-screen line is visible.",
+      "story": "A dog in a red bandana, the husband, talks on a phone while the dog with a green bow sits beside him and wants to hear. Her near ear grows huge toward him, with her eyes narrowed. When he turns and looks her way the ear is normal size and she sits as if minding her own business, and once he is back into the call the ear grows again. The camera is fixed in front of the sofa, across a wooden table, and the line reads \"When my husband is on a phone call...\"",
       "shots": [
-        "0-1.5s: wide side view of both standing face to face; pink has angry brows and an open shouting mouth, stepping and stamping; green stands still with round eyes",
-        "1.5-3.5s: medium two-shot; pink leans in yelling with eyes narrowed, green looks on with lowered lids and then wide eyes",
-        "3.5-5s: closer on pink shouting with mouth wide open and red cheeks; only the edge of green's face, staring, unbothered",
-        "5-7.5s: medium two-shot; pink stamps and keeps yelling, green slowly raises both arms",
-        "7.5-8.5s: green steps in until their noses nearly touch; pink's mouth shuts into a frown",
-        "8.5-9.5s: close-up as green wraps their arms around pink; pink goes from a scowl to closed eyes with worried brows, then side-eyes with a sulky pout",
-        "9.5-10s: held close-up of the hug; pink's eyes close and a small content smile appears, green's face is hidden behind"
+        "0-3.5s: fixed medium-wide view of both on the sofa; he holds the phone to his ear, busy talking; she has one giant ear aimed at him, eyes half shut, concentrating",
+        "3.5-4s: he starts to turn toward her; the giant ear is still out",
+        "4-6s: her ear is suddenly normal; he turns his head and body, checking; she keeps her eyes narrowed, innocent and unbothered",
+        "6-8.5s: he goes back to facing front with the phone; she stays normal, waiting, eyes half shut",
+        "8.5-10.1s: her giant ear pops out again toward him; he keeps talking and doesn't notice; she looks smug and focused"
       ],
-      "seconds": 10.2
+      "seconds": 10.1
     },
     "numbers": {
-      "views": 15688934,
-      "likes": 352695,
-      "comments": 1012,
-      "posted": "2026-10-18",
+      "views": 18255536,
+      "likes": 256134,
+      "comments": 4644,
+      "posted": "2026-10-09",
       "rank": 10
-    },
-    "prompts": {
-      "video_prompt": "A funny, very expressive 3D animated film scene, cut like an action movie: SIX DIFFERENT SHOTS with hard cuts, a new camera view each time. Real-time speed.\n\nThe two characters are the puppies in the reference images. HIM: the chubby milk-chocolate brown puppy with cream face and two cream eyebrow dots, in plain rust-orange pyjama trousers, bare fluffy cream chest. HER: the chubby snow-white puppy with rosy cheeks, in a plain rust-orange pyjama shirt. Same size. They look exactly the same in every shot. Place: a sunny sage-green playroom with a big yellow beanbag and a soft cream rug. The space above their heads is always plain wall.\n\n[0-1.5s] Shot 1, huge close-up of HER face. From frame one she is furious, mid-shout: mouth wide open, eyes fierce slits, brows slammed down, cheeks puffed. She lunges at camera with wordless squeaks.\n[1.5-3s] Shot 2, huge close-up of HIS baby face. Her squeak blows his ears back, eyes huge, mouth open in shock. Then his cheeks puff into a tiny sweet pout, eyes still big.\n[3-4s] Shot 3, close chest-up two-shot, faces large, angled to camera, beanbag behind HIM. SHE bounces, shouting, eyes narrow. HE opens both arms very wide, pout turning soft and brave.\n[4-5.5s] Shot 4, front view. HE hugs HER tight and flops backwards into the beanbag with one big bounce. SHE lands tummy-down on his tummy, face to camera and uncovered, eyes huge, ears up, mouth a surprised O.\n[5.5-7s] Shot 5, tight close-up of HER face, one cheek squished into his cream tummy, his brown arm behind her head so her white face stands out. Her last big shout shrinks into a tiny sulky pout, cheeks huge, eyes sliding sideways.\n[7-10s] Shot 6, close front view, cheek to cheek in the beanbag, faces filling the picture. HIS eyes are worried, brows tilted up; she pouts. She nuzzles him, melting into a big closed-eye smile. His eyes turn sparkling, with a huge joyful smile. They stay snuggled.\n\nEach shot shows only the puppies named in it. Real soft fur and glossy, natural 3D eyes in every shot, never flat drawn or sticker-like faces. Each puppy has two arms, two legs and one tail. Clothes and colours never change.\nSounds: fast angry puppy squeaks, a small surprised gulp, little bouncing thuds, a big soft beanbag flumph, a muffled grumbly squeak, a happy hum. No music. No spoken words. No text, letters or logos on the picture.",
-      "sound": {
-        "music_stop": 4.0,
-        "music_back": 7.0,
-        "snore": null
-      },
-      "words_until": 3.0,
-      "changes": [
-        "Fixed the hug contradiction: she now lands tummy-down on his tummy with her face towards the camera, which leads into the squish in shot 5.",
-        "Shot 1 starts furious and mid-shout from the first frame, with no wide-eyed start.",
-        "Shot 2 shows the cause, as her squeak blows his ears back, and keeps his pout small and sweet.",
-        "Shot 3 is now a close chest-up two-shot with larger faces.",
-        "Shot 5 adds his brown arm behind her head for contrast and gives her a last shout that shrinks into the pout.",
-        "Shot 6 drops the extra wink and squeak and ends on a held happy snuggle."
-      ]
     }
   },
   "scripts": 1,
   "tried": [
-    "https://www.instagram.com/reel/DeowW0UO5OB/"
+    "https://www.instagram.com/reel/DeRr0NAIPbN/"
   ],
-  "code": "TZ0101-E549",
-  "write_tries": 1,
-  "raw_sha": "f3dbedbba17613667bfc4f9bd9ea12bccc757c2a",
-  "finish_tries": 1,
-  "check": {
-    "ok": true,
-    "score": 7,
-    "issues": [
-      "The big hug and flop is weak: by 4.5s they already sit in the beanbag, shown small in a wide shot.",
-      "She sits beside him instead of landing on his tummy, so the squish at 5.5-7s reads more like a hug with a paw at her chin.",
-      "His face is mostly cut off at 5.5-7s, so only her feeling reads there.",
-      "Her pointed teeth at 0.5-1s look a bit sharp for a sweet puppy."
-    ],
-    "until": 10,
-    "sound": {
-      "music_stop": 4.0,
-      "music_back": 7.8,
-      "snore": null
-    },
-    "words_until": 3.0,
-    "best_cover_second": 9.0,
-    "summary": "The dogs stay consistent and the story from angry shouting to a happy cuddle is clear with big faces, though the hug-flop is less punchy than planned."
-  },
-  "actual_seconds": 10.0,
-  "video_sha": "71784758639dec395a6f6202ebfe5b2ca2973fca",
-  "post_tries": 1,
-  "post": {
-    "media_id": "18363798667270251",
-    "permalink": "https://www.instagram.com/reel/Dhp6s1xsxih/",
-    "timestamp": "2027-01-01T13:32:51+0000"
-  },
-  "crosspost": {
-    "Facebook": "https://www.facebook.com/reel/1035754169606562",
-    "YouTube": "https://youtube.com/shorts/yiU6qivaVts"
-  },
-  "collected_on": "2027-01-01"
+  "code": "TZ0102-1360"
 }
